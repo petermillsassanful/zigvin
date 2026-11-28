@@ -314,3 +314,32 @@ function init() {
   }, 300);
 }
 runPageInit('shop', init);
+
+// ── Mobile filter toggle ──────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const toggleBtn = document.getElementById('shop-filter-toggle');
+  const sidebar = document.getElementById('shop-sidebar');
+  if (!toggleBtn || !sidebar) return;
+  // Only activate on mobile
+  const isMobile = () => window.innerWidth <= 700;
+  toggleBtn.addEventListener('click', () => {
+    if (!isMobile()) return;
+    const open = sidebar.classList.toggle('is-open');
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.textContent = '';
+    toggleBtn.innerHTML = open
+      ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" stroke-width="2"/></svg> Close Filters`
+      : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke-linecap="round" stroke-width="2"/></svg> Filters`;
+  });
+  // Close sidebar when a filter form is submitted on mobile
+  const filterForm = document.getElementById('shop-filter-form');
+  filterForm?.addEventListener('submit', () => {
+    if (isMobile()) { sidebar.classList.remove('is-open'); toggleBtn.setAttribute('aria-expanded', 'false'); }
+  });
+  // Hide toggle on desktop
+  const updateVisibility = () => {
+    toggleBtn.style.display = isMobile() ? '' : 'none';
+  };
+  updateVisibility();
+  window.addEventListener('resize', updateVisibility);
+});

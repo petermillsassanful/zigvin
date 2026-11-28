@@ -225,3 +225,33 @@ function init() {
   window.addEventListener('currency:changed', () => { if (product) updatePrice(); });
 }
 runPageInit('product', init);
+
+// ── Mobile sticky "Add to Cart" bar ──────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.innerWidth > 760) return;
+  const actionsEl = document.querySelector('.product-actions');
+  const infoEl = document.querySelector('.product-info');
+  if (!actionsEl || !infoEl) return;
+
+  // Create sticky bar
+  const bar = document.createElement('div');
+  bar.className = 'product-sticky-bar';
+  bar.innerHTML = `
+    <button class="btn btn-primary" id="sticky-add-cart">Add to Cart</button>
+  `;
+  document.body.appendChild(bar);
+
+  // Wire sticky button to the main Add to Cart button
+  const stickyBtn = bar.querySelector('#sticky-add-cart');
+  const mainCartBtn = document.querySelector('[data-action="add-to-cart"]') || document.querySelector('.btn-add-cart');
+  if (stickyBtn && mainCartBtn) {
+    stickyBtn.addEventListener('click', () => mainCartBtn.click());
+  }
+
+  // Show bar only after scrolling past the add-to-cart button
+  const observer = new IntersectionObserver(
+    ([entry]) => { bar.style.display = entry.isIntersecting ? 'none' : ''; },
+    { rootMargin: '0px 0px -80px 0px' }
+  );
+  if (mainCartBtn) observer.observe(mainCartBtn);
+});

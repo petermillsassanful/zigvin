@@ -1,0 +1,291 @@
+/* =================================================================
+   ZIGVIN MOBILE.CSS — Comprehensive mobile fixes (≤ 768 px)
+   Applied globally on top of all page-specific stylesheets.
+   ================================================================= */
+
+/* ── 1. SHOP PAGE — collapsible sidebar filter on mobile ────────── */
+@media (max-width: 700px) {
+  /* Filter toggle button — shown only on mobile */
+  .shop-filter-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 18px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: #fff;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 16px;
+  }
+  .shop-filter-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  /* Sidebar hidden by default on mobile, shown when .is-open */
+  .shop-sidebar {
+    display: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+    background: #fff;
+    margin-bottom: 16px;
+  }
+  .shop-sidebar.is-open { display: block; }
+
+  /* Products grid goes full-width */
+  .shop-layout { grid-template-columns: 1fr; gap: 0; }
+
+  /* Active filters chip row wraps nicely */
+  .active-filters { gap: 6px; }
+  .filter-pill { font-size: var(--text-xs); padding: 5px 10px; }
+
+  /* Sort row: label hidden, only dropdown shown */
+  .shop-sort-wrap label { display: none; }
+  .shop-sort-wrap { grid-template-columns: 1fr; }
+  .shop-results { grid-column: 1; }
+}
+
+/* ── 2. SHOP PAGE — 2-col grid on mobile ──────────────────────── */
+@media (max-width: 480px) {
+  .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-card-body { padding: 12px 12px 8px; }
+  .product-card-name { font-size: 13px; }
+  .price-current { font-size: var(--text-base); }
+}
+
+/* ── 3. PRODUCT PAGE — full-width gallery + sticky buy bar ──────── */
+@media (max-width: 760px) {
+  /* Gallery thumbs scroll horizontally */
+  .product-gallery-thumbs {
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    gap: 8px;
+  }
+  .product-gallery-thumbs::-webkit-scrollbar { display: none; }
+  .product-gallery-thumb { width: 64px; height: 64px; flex-shrink: 0; }
+
+  /* Price block stacks */
+  .product-price-block {
+    grid-template-columns: auto 1fr;
+    gap: 6px 10px;
+  }
+
+  /* Quantity + actions full-width */
+  .quantity-control { gap: 12px; }
+  .product-actions .btn { width: 100%; }
+
+  /* Tabs overflow scroll */
+  .tab-list { overflow-x: auto; gap: 0; padding-bottom: 2px; }
+  .tab-list::-webkit-scrollbar { display: none; }
+  .tab-list button { flex-shrink: 0; padding: 14px 16px; font-size: var(--text-sm); }
+
+  /* Spec table scrolls */
+  .spec-table { display: block; overflow-x: auto; }
+
+  /* Review summary */
+  .review-summary > strong { font-size: 3rem; }
+  .rating-breakdown { grid-template-columns: 1fr 1fr; }
+}
+
+/* ── 4. PRODUCT PAGE — sticky "Add to Cart" bar on mobile ────────── */
+@media (max-width: 760px) {
+  .product-sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #fff;
+    border-top: 1px solid var(--color-border-light);
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.10);
+    animation: slideUpBar 0.3s ease both;
+  }
+  .product-sticky-bar .btn { flex: 1; min-height: 48px; font-size: var(--text-base); }
+  @keyframes slideUpBar { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+  /* Add extra padding to page so sticky bar doesn't cover content */
+  .product-tabs { padding-bottom: 100px; }
+}
+
+/* ── 5. HOMEPAGE — hero on small phones ──────────────────────────── */
+@media (max-width: 420px) {
+  .hero { height: auto; min-height: 580px; }
+  .hero-title { font-size: 2.4rem; }
+  .hero-label { font-size: 11px; }
+  .hero-desc { font-size: 14px; }
+  .hero-actions { flex-direction: column; gap: 10px; align-items: flex-start; }
+  .hero-image-side { display: none; } /* hide image on very small screens to avoid crunch */
+  .hero-inner { grid-template-columns: 1fr; padding-block: 40px 72px; }
+
+  /* Category cards */
+  .category-grid { grid-template-columns: 1fr; gap: 10px; }
+  .category-card { min-height: 180px; padding: 20px; }
+}
+
+/* ── 6. HOMEPAGE — product cards horizontal scroll snap ──────────── */
+@media (max-width: 560px) {
+  .products-scroll-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+  }
+  .products-scroll-row::-webkit-scrollbar { display: none; }
+  .products-scroll-row .product-card {
+    min-width: min(72vw, 280px);
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+  /* Section header */
+  .section-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* ── 7. HOMEPAGE — newsletter section on mobile ───────────────────── */
+@media (max-width: 560px) {
+  .newsletter-signup { flex-direction: column; gap: 10px; }
+  .newsletter-signup .form-input { border-radius: var(--radius-md); }
+  .newsletter-signup .btn { width: 100%; border-radius: var(--radius-md); }
+  .newsletter h2 { font-size: 1.8rem; }
+
+  /* Promo confirmation card */
+  .newsletter-confirmation { padding: 24px 16px; gap: 16px; }
+  .promo-badge { font-size: 1.6rem; }
+  .promo-code-row { flex-direction: column; gap: 10px; }
+  .copy-promo-btn { width: 100%; }
+  .confirm-cta { width: 100%; text-align: center; }
+}
+
+/* ── 8. CART PAGE — sticky order summary on mobile ───────────────── */
+@media (max-width: 760px) {
+  .cart-layout { grid-template-columns: 1fr; }
+  .order-summary { position: static; }
+
+  /* Item row adjustments */
+  .cart-item { grid-template-columns: 68px minmax(0, 1fr); gap: 10px 12px; padding: 14px 0; }
+  .cart-item-image { width: 68px; height: 68px; }
+  .cart-item-total { grid-column: 2; grid-row: 2; justify-self: start; }
+  .cart-quantity { grid-column: 2; grid-row: 3; justify-self: start; }
+  .cart-item-links { grid-column: 2; grid-row: 4; }
+  .cart-actions-row { flex-direction: column; gap: 10px; }
+  .cart-actions-row .btn { width: 100%; }
+}
+
+/* ── 9. CHECKOUT PAGE — form & steps ─────────────────────────────── */
+@media (max-width: 620px) {
+  .checkout-step .step-label { display: none; }
+  .step-circle { width: 28px; height: 28px; font-size: 12px; }
+  .checkout-panel { padding: 18px 14px; }
+  .checkout-fields { grid-template-columns: 1fr; }
+  .delivery-option { padding: 12px; gap: 8px; }
+  .payment-tabs { gap: 4px; }
+  .payment-tabs button { font-size: 11px; padding: 8px 6px; }
+}
+
+/* ── 10. WISHLIST PAGE ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .wishlist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .wishlist-heading h1 { font-size: 2rem; }
+  .wishlist-actions { flex-direction: column; }
+  .wishlist-actions .btn { width: 100%; }
+}
+
+/* ── 11. FOOTER — mobile stacking ────────────────────────────────── */
+@media (max-width: 640px) {
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 20px;
+    padding-block: 40px;
+  }
+  .footer-brand-column { grid-column: 1 / -1; }
+  .footer-bottom {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    text-align: center;
+  }
+  .footer-legal { justify-content: center; }
+  .payment-types { justify-content: center; }
+  .newsletter-form { flex-direction: column; gap: 8px; }
+  .newsletter-form input { border-radius: var(--radius-sm); }
+  .newsletter-form button { width: 100%; padding: 12px; border-radius: var(--radius-sm); }
+}
+
+@media (max-width: 400px) {
+  .footer-main { grid-template-columns: 1fr; }
+}
+
+/* ── 12. NAVBAR — search bar full-width on mobile ────────────────── */
+@media (max-width: 767px) {
+  /* Search bar fills a second row below logo+actions */
+  .navbar-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 10px;
+  }
+  .search-form {
+    order: 10;
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  /* Reduce action icon sizes */
+  .nav-action { width: 36px; height: 36px; }
+}
+
+/* ── 13. TRACK ORDER page ─────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .track-form { flex-direction: column; gap: 10px; }
+  .track-form .btn { width: 100%; }
+  .order-timeline { overflow-x: auto; gap: 0; padding-bottom: 8px; scrollbar-width: none; }
+  .order-timeline::-webkit-scrollbar { display: none; }
+  .timeline-step { min-width: 80px; }
+}
+
+/* ── 14. AUTH pages ──────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .auth-form-panel { padding: 32px 16px; }
+  .auth-name-row { flex-direction: column; gap: 12px; }
+  .social-login { flex-direction: column; }
+  .social-login .btn { width: 100%; }
+}
+
+/* ── 15. GENERAL — tap target minimum size (HCI) ─────────────────── */
+@media (max-width: 768px) {
+  /* Every interactive element should be at least 44×44px */
+  .btn, button, a.btn, input[type="submit"] {
+    min-height: 44px;
+  }
+  /* Prevent zoom on input focus (iOS) */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  /* Better body readability */
+  body { -webkit-text-size-adjust: 100%; }
+  /* Remove hover effects (they persist on touch) */
+  .product-card-actions { opacity: 1; transform: none; }
+  .product-card-footer {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    padding: 0 14px 14px;
+  }
+}
+
+/* ── 16. BRANDS SLIDESHOW — mobile already in home.css; reinforce ── */
+@media (max-width: 480px) {
+  .brand-logo-item { padding: 0 22px; height: 52px; }
+  .brand-img { height: 24px; }
+  .brands-fade { width: 40px; }
+}
