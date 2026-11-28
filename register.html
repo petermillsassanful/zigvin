@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create a ZIGVIN account for faster checkout, order tracking, and member-only deals.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#E8192C">
+  <link rel="canonical" href="register.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZIGVIN">
+  <meta property="og:title" content="Create an Account | ZIGVIN">
+  <meta property="og:description" content="Create your ZIGVIN account and discover member benefits.">
+  <meta property="og:image" content="assets/images/og-image.svg">
+  <meta property="og:url" content="register.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Create an Account | ZIGVIN">
+  <meta name="twitter:description" content="Create your ZIGVIN account and discover member benefits.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/zigvin-mark.svg">
+  <meta name="theme-color" content="#ffffff">
+  <title>Create an Account | ZIGVIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- CSS: Global -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <!-- CSS: Components -->
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/currency-selector.css">
+  <link rel="stylesheet" href="css/components/cart-drawer.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/badge.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/modal.css">
+  <link rel="stylesheet" href="css/components/toast.css">
+  <link rel="stylesheet" href="css/components/breadcrumb.css">
+  <!-- CSS: Page-specific -->
+  <link rel="stylesheet" href="css/pages/auth.css">
+</head>
+
+<body class="auth-body" data-page="register"><a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="auth-topbar"><a class="auth-wordmark" href="index.html" aria-label="ZIGVIN home"><img
+        class="brand-logo" src="assets/images/logo.png" alt="ZIGVIN - your shop Partner"></a>
+    <p>Need help? <a href="mailto:support@zigvin.com">support@zigvin.com</a></p>
+  </header>
+  <main id="main-content" class="auth-layout">
+    <aside class="auth-brand-panel"><span class="auth-ghost" aria-hidden="true">ZIGVIN</span>
+      <div class="auth-brand-content"><a class="auth-panel-logo" href="index.html" aria-label="ZIGVIN home"><img
+            class="brand-logo" src="assets/images/logo-white.png" alt="ZIGVIN - your shop Partner"></a>
+        <h1>Electronics for every need.</h1>
+        <p class="auth-brand-copy">Shop the latest headphones, laptops, smartwatches and more. Exclusive deals for
+          members.</p>
+        <ul class="auth-trust-list">
+          <li><span aria-hidden="true"></span>Free shipping on orders over GH₵ 500</li>
+          <li><span aria-hidden="true"></span>30-day hassle-free returns</li>
+          <li><span aria-hidden="true"></span>Exclusive member deals and early access</li>
+        </ul>
+        <div class="auth-product-markers" aria-hidden="true"><span>◆</span><span>◉</span><span>▲</span><span>⌘</span>
+        </div>
+        <p class="auth-product-count">10,000+ products</p>
+      </div>
+    </aside>
+    <section class="auth-form-panel">
+      <div class="auth-form-wrap">
+        <p class="auth-eyebrow">MEMBERSHIP, MADE SIMPLE</p>
+        <h2>Create your account</h2>
+        <p class="auth-subtitle">Join ZIGVIN and unlock exclusive member benefits</p>
+        <form class="auth-form register-form" id="register-form" novalidate>
+          <div class="auth-name-row">
+            <div class="form-group"><label class="form-label" for="register-first">First Name</label><input
+                class="form-input" id="register-first" name="firstName" autocomplete="given-name" required></div>
+            <div class="form-group"><label class="form-label" for="register-last">Last Name</label><input
+                class="form-input" id="register-last" name="lastName" autocomplete="family-name" required></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="register-email">Email Address</label><input
+              class="form-input" id="register-email" name="email" type="email" placeholder="you@example.com"
+              autocomplete="email" required></div>
+          <div class="form-group"><label class="form-label" for="register-password">Password</label>
+            <div class="password-field"><input class="form-input" id="register-password" name="password" type="password"
+                autocomplete="new-password" required><button type="button" class="password-toggle"
+                data-password-toggle="register-password" aria-label="Show password"><svg viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg></button></div>
+            <div class="password-strength"><span class="strength-fill" id="strength-fill"></span></div>
+            <p class="strength-label" id="strength-label" aria-live="polite">Password strength: <span>Enter a
+                password</span></p>
+          </div>
+          <div class="form-group"><label class="form-label" for="register-confirm">Confirm Password</label><input
+              class="form-input" id="register-confirm" name="confirmPassword" type="password"
+              autocomplete="new-password" required>
+            <p class="match-feedback" id="match-feedback" aria-live="polite"></p>
+          </div><label class="auth-check"><input class="form-checkbox" id="accept-terms" type="checkbox"
+              required><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of
+                Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy
+                Policy</a></span></label><label class="auth-check"><input class="form-checkbox" id="newsletter-optin"
+              type="checkbox"><span>Send me deals, new arrivals and exclusive offers</span></label>
+          <p class="auth-feedback" id="register-feedback" role="alert" aria-live="polite"></p><button
+            class="btn btn-primary btn-xl btn-block auth-submit" type="submit">Create Account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="login.html">Sign in <span
+              aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+  </main>
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+  <script type="module" src="js/pages/auth.js"></script>
+  <script type="module" src="js/components/polish.js"></script>
+  <script type="module" src="js/components/search.js"></script>
+  <script type="module" src="js/components/modal.js"></script>
+</body>
+
+</html>

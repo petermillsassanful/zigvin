@@ -1,0 +1,30 @@
+#site-footer { color: rgba(255,255,255,.68); background: var(--color-bg-dark); }
+.footer-main { display: grid; grid-template-columns: 1fr 1fr 1.15fr 1fr 1.5fr; gap: 40px; padding-block: var(--space-16); }
+.footer-brand { display: inline-flex; align-items: center; margin-bottom: 16px; text-decoration: none; }
+.footer-brand:hover { text-decoration: none; }
+.footer-logo { height: 42px; width: auto; max-width: 180px; object-fit: contain; display: block; transition: opacity var(--transition-fast); }
+.footer-brand:hover .footer-logo { opacity: .9; }
+.footer-brand .brand-mark { color: var(--color-primary); }
+.footer-tagline { max-width: 230px; margin-bottom: 20px; color: rgba(255,255,255,.65); font-size: var(--text-sm); }
+.footer-heading { margin-bottom: var(--space-5); color: #fff; font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.footer-links { display: flex; flex-direction: column; }
+.footer-links a { display: block; padding: 4px 0; color: rgba(255,255,255,.6); font-size: var(--text-sm); transition: color var(--transition-fast), padding-left var(--transition-fast); }
+.footer-links a:hover { padding-left: 4px; color: #fff; text-decoration: none; }
+.footer-socials { display: flex; gap: 12px; margin-bottom: 22px; }
+.footer-socials a { width: 32px; height: 32px; display: grid; place-items: center; color: #fff; transition: color var(--transition-fast); }
+.footer-socials a:hover { color: var(--color-primary); }.footer-socials svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.app-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.app-badge { min-height: 42px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid rgba(255,255,255,.3); border-radius: 7px; color: #fff; background: rgba(255,255,255,.06); }
+.app-badge small { display: block; font-size: 9px; line-height: 1.2; }.app-badge strong { display: block; font-size: 12px; line-height: 1.25; }
+.newsletter-form { display: flex; margin-bottom: 20px; }
+.newsletter-form input { width: 100%; min-width: 0; padding: 12px; border: 1px solid rgba(255,255,255,.2); border-radius: var(--radius-sm) 0 0 var(--radius-sm); color: #fff; background: rgba(255,255,255,.08); }
+.newsletter-form input::placeholder { color: rgba(255,255,255,.55); }
+.newsletter-form button { padding: 0 15px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: #fff; background: var(--color-primary); font-size: var(--text-sm); font-weight: 600; }
+.footer-contact { display: flex; flex-direction: column; gap: 7px; font-size: var(--text-sm); }.footer-contact a { color: inherit; }.footer-contact a:hover { color: #fff; }
+.footer-bottom { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding-block: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: var(--text-xs); }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 16px; }.footer-legal a { color: inherit; }.footer-legal a:hover { color: #fff; }
+.payment-types { display: flex; justify-content: flex-end; gap: 6px; }.payment-types span { padding: 3px 7px; border: 1px solid rgba(255,255,255,.2); border-radius: 4px; color: #fff; font-size: 10px; font-weight: 700; }
+@media (max-width: 1024px) { .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }.footer-column:last-child { grid-column: span 2; }.footer-bottom { grid-template-columns: 1fr 1fr; }.footer-legal { grid-row: 2; }.payment-types { grid-column: 2; grid-row: 1; } }
+@media (max-width: 640px) { .footer-main { grid-template-columns: 1fr; gap: 32px; padding-block: 48px; }.footer-column:last-child { grid-column: auto; }.footer-bottom { grid-template-columns: 1fr; gap: 14px; }.footer-legal, .payment-types { grid-column: auto; grid-row: auto; justify-content: flex-start; } }
+.footer-socials .social-icon { width:32px;height:32px;display:grid;place-items:center;color:#fff; }
+.footer-newsletter-feedback { min-height:1.4em;margin:-12px 0 12px;color:rgba(255,255,255,.8);font-size:var(--text-xs); }

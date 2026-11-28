@@ -1,0 +1,1760 @@
+// ZIGVIN Product Database | Phase 3
+// 43 Products | 7 Categories | Version 1.3
+
+const categoryLabels = {
+  headphones: 'Headphones',
+  earphones: 'Earphones',
+  smartwatches: 'Smartwatches',
+  laptops: 'Laptops',
+  gaming: 'Gaming',
+  speakers: 'Speakers',
+  iphones: 'iPhones'
+};
+
+const jijiPricesGHS = {
+  'zgv-001': 3900, 'zgv-002': 3600, 'zgv-003': 1675, 'zgv-004': 5990,
+  'zgv-005': 3290, 'zgv-006': 2000, 'zgv-007': 3200, 'zgv-008': 1500,
+  'zgv-009': 4500, 'zgv-010': 3800, 'zgv-011': 9000, 'zgv-012': 3000,
+  'zgv-013': 17800, 'zgv-014': 12500, 'zgv-015': 20000, 'zgv-016': 17500,
+  'zgv-017': 8500, 'zgv-018': 7500, 'zgv-019': 6500, 'zgv-020': 13000,
+  'zgv-021': 4900, 'zgv-022': 2300, 'zgv-023': 4500, 'zgv-024': 6500,
+  'zgv-025': 5900, 'zgv-026': 8500, 'zgv-029': 4800, 'zgv-030': 3600,
+  'zgv-031': 4650, 'zgv-032': 8525, 'zgv-033': 54250, 'zgv-034': 3800,
+  'zgv-035': 3200, 'zgv-036': 2800, 'zgv-037': 2400, 'zgv-038': 1800,
+  'zgv-058': 7800, 'zgv-059': 5200, 'zgv-060': 4400, 'zgv-061': 8999
+};
+
+const mappedImages = {
+  'zgv-002': ['Amazon_com_ Bose QuietComfort 45 Wireless….jpeg'],
+  'zgv-003': ['JBL Tune 770NC _ Wireless Headphone with….jpeg'],
+  'zgv-004': ['AirPods Max 2♡.jpeg'],
+  'zgv-005': ['Apple Airpods Pro (2nd Generation).jpeg'],
+  'zgv-008': ['JBL Vibe Beam 2 Wireless In-the-Ear Earbuds - Black _ Curacao.jpeg'],
+  'zgv-009': [
+    'Apple Watch Series 10 [GPS 42mm case] Smartwatch with Rose Gold Aluminum Case with Light Blush Sport Band - S_M_ Fitness Tracker, ECG App, Always-On Retina Display, Water Resistant.jpeg',
+    'Apple Watch Series 10 [GPS 42mm] with Silver Aluminium Case + Denim Sport Band (M_L).jpeg'
+  ],
+  'zgv-010': ['Samsung Galaxy Watch 7 44mm Bluetooth AI Smartwatch w_Energy Score, Wellness Tips, Heart Rate Tracking, Sleep Monitor, Fitness Tracker, 2024, Green [US Version, 1Yr Manufacturer Warranty].jpeg'],
+  'zgv-011': [
+    'Garmin fēnix 8 – 47 mm, AMOLED, Sapphire, Premium Multisport GPS Smartwatch, Long-Lasting Battery Life, Dive-Rated, Built-in LED Flashlight, Carbon Gray DLC Titanium with Pebble Gray Band.jpeg',
+    'Garmin fenix 8 47 mm, AMOLED Smart Watch - Sapphire, Carbon Gray DLC Titanium with Black_Pebble Silicone Band, Watches _ 010-02904-20 _ P_C. Richard & Son',
+    'Garmin fenix 8 AMOLED GPS Watch Long-term Review.jpeg'
+  ],
+  'zgv-012': [
+    'Fitbit Sense 2.jpeg',
+    'Fitbit Sense 2 Advanced Health Smartwatch - Shadow Grey_Graphite.jpeg',
+    'Fitbit Sense 2 Health & Fitness Watch.jpeg'
+  ],
+  'zgv-013': [
+    'space black M3 Pro MacBook.jpeg',
+    'Apple MacBook Pro 14_ (512GB SSD, M1 Pro, 16GB) Laptop - Space Grey - MKGP3B_A (October, 2021) for sale online _ eBay UK.jpeg'
+  ],
+  'zgv-014': [
+    'Macbook Pro M1.jpeg',
+    'Macbook Pro M1 (1).jpeg'
+  ],
+  'zgv-015': [
+    'ASUS ROG Zephyrus G16   U9-386H   32 1 5080   GU606AW-TB009W W11H.jpeg',
+    'ASUS ROG Strix G16 (2025) _ Ryzen 9, RTX 5070 Ti Gaming Laptop For Gamers, Designers & Architects.jpeg'
+  ],
+  'zgv-016': [
+    'Lenovo ThinkPad X1 Carbon Gen 12 Laptop (14 Inch) Brand New Sealed.jpeg',
+    'Lenovo ThinkPad X1 Carbon Gen 12 Review.jpeg'
+  ],
+  'zgv-019': ['Beats Solo3 Wireless On-Ear Headphones - Black_Red.jpeg']
+};
+
+const discountsFor = (price, discount) => Math.round((price * (1 + discount / 100)) / 5) * 5;
+
+const makeProduct = ({
+  id, name, slug, category, brand, price, originalPrice, discount, rating,
+  reviewCount, stock, isNew, isFeatured, isBestSeller, description,
+  shortDescription, specs, variants, tags, weight, dateAdded,
+  images: customImages, thumbnail: customThumbnail, shipping: customShipping, warranty: customWarranty, returnPolicy: customReturnPolicy
+}) => {
+  const images = customImages ?? mappedImages[id]?.map((filename) => filename.startsWith('assets/') ? filename : `assets/products/${filename}`)
+    ?? ['assets/images/product-unavailable.svg'];
+  const ghPrice = jijiPricesGHS[id] ?? Number(price);
+  const ghOriginalPrice = (originalPrice !== undefined && Number(originalPrice) > 0) ? Number(originalPrice) : (discount > 0 ? discountsFor(ghPrice, discount) : ghPrice);
+  return {
+    id,
+    name,
+    slug,
+    category,
+    categoryLabel: categoryLabels[category],
+    brand,
+    price: ghPrice,
+    originalPrice: ghOriginalPrice,
+    discount,
+    rating,
+    reviewCount,
+    stock,
+    isNew,
+    isFeatured,
+    isBestSeller,
+    images,
+    thumbnail: images[0],
+    description,
+    shortDescription,
+    specs,
+    variants,
+    tags,
+    shipping: customShipping ?? { free: true, estimatedDays: '2-4 business days', weight: weight || '0.2kg' },
+    warranty: customWarranty ?? '1 Year Apple Warranty',
+    returnPolicy: customReturnPolicy ?? '30-day free returns',
+    dateAdded
+  };
+};
+
+const products = [
+  makeProduct({
+    id: 'zgv-025',
+    name: 'Apple iPhone 16',
+    slug: 'apple-iphone-16',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 5900,
+    originalPrice: 5900,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 2841,
+    stock: 25,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: [
+      'assets/products/iphones/Apple iPhone 16, iPhone 16 Plus, iPhone 16 Pro and iPhone 16 Pro Max launched, Price and Specifications.jpeg',
+      'assets/products/iphones/iPhone 16.jpeg'
+    ],
+    thumbnail: 'assets/products/iphones/Apple iPhone 16, iPhone 16 Plus, iPhone 16 Pro and iPhone 16 Pro Max launched, Price and Specifications.jpeg',
+    description: 'The Apple iPhone 16 features the A18 chip engineered for Apple Intelligence, a 6.1-inch Super Retina XDR OLED display, and the versatile 48MP Fusion dual-camera system with 2x optical-quality telephoto. The tactile Camera Control button offers immediate access to photographic tools, while the Action button brings customizable shortcuts. Built with an aerospace-grade aluminum enclosure and durable color-infused back glass.',
+    shortDescription: 'A18 chip, 6.1-inch Super Retina XDR, dual 48MP cameras, Camera Control',
+    specs: {
+      Display: '6.1-inch Super Retina XDR OLED (2556 x 1179 at 460 ppi), Dynamic Island, 2000 nits peak',
+      Chip: 'Apple A18 chip — 6-core CPU, 5-core GPU, 16-core Neural Engine',
+      'Storage Options': '128GB, 256GB, 512GB',
+      'Main Camera': '48MP Fusion (26 mm, f/1.6, sensor-shift OIS)',
+      'Ultra Wide': '12MP (13 mm, f/2.2, 120° FOV, Macro support)',
+      Telephoto: '2x optical-quality via 48MP quad-pixel sensor',
+      'Front Camera': '12MP TrueDepth (f/1.9)',
+      'Camera Control': 'Tactile switch with high-precision force sensor and capacitive sensor',
+      'Action Button': 'Customizable shortcut button',
+      Battery: 'Up to 22 hours video playback',
+      Connectivity: '5G, Wi-Fi 7, Bluetooth 5.3, USB-C',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68 (6m up to 30 minutes)',
+      'Operating System': 'iOS 18',
+      Build: 'Aerospace-grade aluminum frame, latest-gen Ceramic Shield, color-infused glass back'
+    },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'white', label: 'White', type: 'color', available: true, priceModifier: 0 },
+      { id: 'pink', label: 'Pink', type: 'color', available: true, priceModifier: 0 },
+      { id: 'teal', label: 'Teal', type: 'color', available: true, priceModifier: 0 },
+      { id: 'ultramarine', label: 'Ultramarine', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 600 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 1200 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'new', 'camera-control', 'a18'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.170kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-11-01'
+  }),
+  makeProduct({
+    id: 'zgv-002', name: 'Bose QuietComfort 45', slug: 'bose-quietcomfort-45', category: 'headphones', brand: 'Bose',
+    price: 279.99, originalPrice: 329.99, discount: 15, rating: 4.7, reviewCount: 2187, stock: 31,
+    isNew: false, isFeatured: true, isBestSeller: true,
+    description: 'Comfortable over-ear headphones with quiet and aware listening modes, balanced sound and a lightweight fit. Enjoy up to 24 hours of listening and simple Bluetooth pairing for work or travel.',
+    shortDescription: 'All-day comfort with quiet and aware modes',
+    specs: { 'Driver Size': '40mm', 'Frequency Response': '20Hz - 20,000Hz', 'Battery Life': '24 hours', 'Charging Time': '2.5 hours', Weight: '238g', Connectivity: 'Bluetooth 5.1, 3.5mm', 'Noise Cancellation': 'Active noise cancellation', Microphone: 'Built-in voice pickup system' },
+    variants: [
+      { id: 'triple-black', label: 'Triple Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'white-smoke', label: 'White Smoke', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['wireless', 'noise-canceling', 'comfortable', 'premium'], weight: '0.24kg', dateAdded: '2024-08-20'
+  }),
+  makeProduct({
+    id: 'zgv-003', name: 'JBL Tune 770NC', slug: 'jbl-tune-770nc', category: 'headphones', brand: 'JBL',
+    price: 99.99, originalPrice: 99.99, discount: 0, rating: 4.3, reviewCount: 876, stock: 58,
+    isNew: true, isFeatured: false, isBestSeller: false,
+    description: 'Lightweight wireless headphones with JBL Pure Bass sound, adaptive noise cancelling and an impressive battery for long listening sessions. Ambient Aware and TalkThru help you stay connected to your surroundings.',
+    shortDescription: 'JBL Pure Bass sound with up to 70-hour playtime',
+    specs: { 'Driver Size': '40mm', 'Frequency Response': '20Hz - 20,000Hz', 'Battery Life': 'Up to 70 hours', 'Charging Time': '2 hours', Weight: '221g', Connectivity: 'Bluetooth 5.3, USB-C audio', 'Noise Cancellation': 'Adaptive noise cancelling', Microphone: 'Built-in microphone with VoiceAware' },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'white', label: 'White', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue', label: 'Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'pink', label: 'Pink', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['wireless', 'noise-canceling', 'budget', 'colorful'], weight: '0.22kg', dateAdded: '2025-02-10'
+  }),
+  makeProduct({
+    id: 'zgv-004', name: 'Apple AirPods Max', slug: 'apple-airpods-max', category: 'headphones', brand: 'Apple',
+    price: 5990, originalPrice: 5990, discount: 0, rating: 4.6, reviewCount: 1893, stock: 12,
+    isNew: false, isFeatured: true, isBestSeller: false,
+    description: 'Premium over-ear headphones with high-fidelity audio, active noise cancellation and spatial audio with dynamic head tracking. The knit mesh canopy and memory foam ear cushions are designed for a close, comfortable fit.',
+    shortDescription: 'High-fidelity listening with immersive spatial audio',
+    specs: { 'Driver Size': '40mm Apple-designed dynamic driver', Processor: 'Apple H1 chip in each ear cup', 'Battery Life': 'Up to 20 hours', 'Charging Time': 'About 2 hours', Weight: '385g', Connectivity: 'Bluetooth 5.0, USB-C', 'Noise Cancellation': 'Active noise cancellation with Transparency mode', Microphone: 'Nine microphones total' },
+    variants: [
+      { id: 'midnight', label: 'Midnight', type: 'color', available: true, priceModifier: 0 },
+      { id: 'starlight', label: 'Starlight', type: 'color', available: true, priceModifier: 0 },
+      { id: 'space-gray', label: 'Space Gray', type: 'color', available: true, priceModifier: 0 },
+      { id: 'sky-blue', label: 'Sky Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'pink', label: 'Pink', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['wireless', 'noise-canceling', 'apple', 'premium', 'luxury'], weight: '0.90kg', dateAdded: '2024-10-01'
+  }),
+  makeProduct({
+    id: 'zgv-005', name: 'Apple AirPods Pro (2nd Gen)', slug: 'apple-airpods-pro-2nd-gen', category: 'earphones', brand: 'Apple',
+    price: 3290, originalPrice: 3290, discount: 0, rating: 4.9, reviewCount: 4800, stock: 43,
+    isNew: false, isFeatured: true, isBestSeller: true,
+    description: 'Compact wireless earbuds with Apple H2-powered noise cancellation, adaptive audio and a MagSafe USB-C charging case. Personalized Spatial Audio and multiple ear tips help make everyday listening feel tailored.',
+    shortDescription: 'Adaptive audio, powerful ANC and a USB-C case',
+    specs: { Processor: 'Apple H2 chip', 'Battery Life': '6 hours (up to 30 hours with case)', 'Noise Cancellation': 'Active noise cancellation and Transparency', 'Water Resistance': 'IPX4 earbuds and case', Charging: 'USB-C MagSafe charging case', Connectivity: 'Bluetooth 5.3', Microphone: 'Dual beamforming microphones', Weight: '5.3g per earbud' },
+    variants: [{ id: 'white', label: 'White', type: 'color', available: true, priceModifier: 0 }],
+    tags: ['wireless', 'earbuds', 'apple', 'noise-canceling', 'bestseller'], weight: '0.06kg', dateAdded: '2024-09-20'
+  }),
+  makeProduct({
+    id: 'zgv-026',
+    name: 'Apple iPhone 16 Pro',
+    slug: 'apple-iphone-16-pro',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 8500,
+    originalPrice: 8500,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 1923,
+    stock: 18,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/products/iphones/Apple iPhone 16 Pro 256 GB_.jpeg'],
+    thumbnail: 'assets/products/iphones/Apple iPhone 16 Pro 256 GB_.jpeg',
+    description: 'iPhone 16 Pro features the A18 Pro chip, a 6.3-inch Super Retina XDR ProMotion display with always-on capability, and a titanium design. The triple camera system includes a 48MP Fusion camera, 48MP Ultra Wide, and 12MP 5x Telephoto. Camera Control gives you an intuitive new way to use the camera. Up to 27 hours video playback.',
+    shortDescription: 'A18 Pro chip, 6.3-inch ProMotion, 48MP triple camera, titanium',
+    specs: {
+      Display: '6.3-inch Super Retina XDR ProMotion',
+      Chip: 'A18 Pro — 6-core CPU, 6-core GPU',
+      'Storage Options': '128GB, 256GB, 512GB, 1TB',
+      'Main Camera': '48MP Fusion (f/1.78)',
+      'Ultra Wide': '48MP (f/2.2)',
+      Telephoto: '12MP 5x optical zoom',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 27 hours video playback',
+      Connectivity: '5G, Wi-Fi 7, Bluetooth 5.3',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68 — 6m for 30 minutes',
+      'Operating System': 'iOS 18',
+      Build: 'Titanium frame, textured matte glass'
+    },
+    variants: [
+      { id: 'black-titanium', label: 'Black Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: 'white-titanium', label: 'White Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: 'natural-titanium', label: 'Natural Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: 'desert-titanium', label: 'Desert Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 800 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 1600 },
+      { id: '1tb', label: '1TB', type: 'storage', available: true, priceModifier: 2400 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'pro', 'new', 'camera'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.199kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-11-01'
+  }),
+  makeProduct({
+    id: 'zgv-008', name: 'JBL Vibe Beam 2 Wireless Earbuds', slug: 'jbl-vibe-beam-2', category: 'earphones', brand: 'JBL',
+    price: 1500, originalPrice: 1500, discount: 0, rating: 4.5, reviewCount: 634, stock: 41,
+    isNew: true, isFeatured: false, isBestSeller: false,
+    description: 'True wireless earbuds with JBL Deep Bass Sound, ergonomic stick-closed design, up to 32 hours total playtime, and IP54 dust and water resistance. Hands-free stereo calls with VoiceAware.',
+    shortDescription: 'JBL Deep Bass sound, 32-hour total battery, IP54 dust and water resistance',
+    specs: { 'Driver Size': '8mm dynamic drivers', 'Sound': 'JBL Deep Bass Sound', 'Battery Life': 'Up to 8 hours (earbuds) + 24 hours (charging case)', 'Charging Time': '2 hours via USB-C (10-min fast charge gives 2 hours)', 'Water & Dust Resistance': 'IP54 earbuds, IPX2 charging case', 'Bluetooth': 'Bluetooth 5.2', 'Microphone': 'Built-in microphone with VoiceAware', 'Weight': '4.4g per earbud, 39.5g case' },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'white', label: 'White', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue', label: 'Blue', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['wireless', 'earbuds', 'jbl', 'deep-bass'], weight: '0.06kg', dateAdded: '2025-03-05'
+  }),
+  makeProduct({
+    id: 'zgv-009', name: 'Apple Watch Series 10', slug: 'apple-watch-series-10', category: 'smartwatches', brand: 'Apple',
+    price: 399.99, originalPrice: 399.99, discount: 0, rating: 4.8, reviewCount: 3102, stock: 22,
+    isNew: true, isFeatured: true, isBestSeller: true,
+    description: 'A thinner Apple Watch with a wide-angle Always-On Retina display, advanced workout features and health insights. Track heart health, sleep and activity, then stay connected with calls, messages and apps from your wrist.',
+    shortDescription: 'A brighter display with advanced health and fitness tools',
+    specs: { Processor: 'S10 SiP', Display: 'Always-On Retina LTPO3 OLED', Sensors: 'ECG, heart rate, temperature, depth and water temperature', GPS: 'Built-in GPS', 'Battery Life': 'Up to 18 hours', 'Water Resistance': 'WR50, swimproof', Connectivity: 'Bluetooth 5.3, Wi-Fi, NFC', Sizes: '42mm and 46mm' },
+    variants: [
+      { id: '42mm', label: '42mm', type: 'size', available: true, priceModifier: 0 },
+      { id: '46mm', label: '46mm', type: 'size', available: true, priceModifier: 450 },
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'rose-gold', label: 'Rose Gold', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['smartwatch', 'apple', 'health', 'premium', 'new'], weight: '0.04kg', dateAdded: '2025-01-12'
+  }),
+  makeProduct({
+    id: 'zgv-010', name: 'Samsung Galaxy Watch 7', slug: 'samsung-galaxy-watch-7', category: 'smartwatches', brand: 'Samsung',
+    price: 3800, originalPrice: 3800, discount: 0, rating: 4.6, reviewCount: 1478, stock: 35,
+    isNew: true, isFeatured: true, isBestSeller: false,
+    description: 'A versatile Galaxy smartwatch with a fast processor, personalized wellness insights and daily sleep coaching. Track workouts, heart rate and body composition, with built-in GPS and a durable water-resistant design.',
+    shortDescription: 'Daily wellness insights and accurate workout tracking',
+    specs: { Processor: 'Exynos W1000', 'Battery Life': 'Up to 40 hours', Sensors: 'BioActive sensor with BIA', GPS: 'Built-in dual-frequency GPS', 'Water Resistance': '5ATM + IP68', Health: 'Sleep tracking and coaching', Display: 'Super AMOLED sapphire crystal', Connectivity: 'Bluetooth 5.3, Wi-Fi, NFC' },
+    variants: [
+      { id: '40mm', label: '40mm', type: 'size', available: true, priceModifier: 0 },
+      { id: '44mm', label: '44mm', type: 'size', available: true, priceModifier: 450 },
+      { id: 'green', label: 'Green', type: 'color', available: true, priceModifier: 0 },
+      { id: 'cream', label: 'Cream', type: 'color', available: true, priceModifier: 0 },
+      { id: 'graphite', label: 'Graphite', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['smartwatch', 'samsung', 'health', 'android', 'new'], weight: '0.03kg', dateAdded: '2025-02-04'
+  }),
+  makeProduct({
+    id: 'zgv-011', name: 'Garmin Fenix 8', slug: 'garmin-fenix-8', category: 'smartwatches', brand: 'Garmin',
+    price: 799.99, originalPrice: 899.99, discount: 11, rating: 4.7, reviewCount: 892, stock: 9,
+    isNew: false, isFeatured: false, isBestSeller: false,
+    description: 'A rugged multisport watch built for demanding training and outdoor navigation. Multi-band GPS, an AMOLED display, advanced performance tools and a dive-rated case support long expeditions and everyday fitness alike.',
+    shortDescription: 'Rugged GPS watch with AMOLED and dive features',
+    specs: { GPS: 'Multi-band GNSS with SatIQ', 'Battery Life': 'Up to 16 days in smartwatch mode', Display: 'AMOLED touchscreen', Navigation: 'Multi-band GPS, ABC sensors and maps', Bezel: 'Stainless steel or titanium by configuration', 'Water Resistance': '10 ATM, dive-rated', Connectivity: 'Bluetooth, ANT+, Wi-Fi', Weight: '80g with silicone band' },
+    variants: [
+      { id: 'carbon-gray', label: 'Carbon Gray', type: 'color', available: true, priceModifier: 0 },
+      { id: 'slate-gray', label: 'Slate Gray', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['smartwatch', 'garmin', 'outdoor', 'premium', 'fitness', 'gps'], weight: '0.08kg', dateAdded: '2024-11-08'
+  }),
+  makeProduct({
+    id: 'zgv-012', name: 'Fitbit Sense 2', slug: 'fitbit-sense-2', category: 'smartwatches', brand: 'Fitbit',
+    price: 199.99, originalPrice: 249.99, discount: 20, rating: 4.1, reviewCount: 1203, stock: 47,
+    isNew: false, isFeatured: false, isBestSeller: false,
+    description: 'A health-focused smartwatch with continuous stress tracking, ECG, sleep insights and built-in GPS. Its lightweight design and multi-day battery make it a practical daily companion for building healthier routines.',
+    shortDescription: 'Stress, sleep and heart-health insights in one watch',
+    specs: { Sensors: 'cEDA, ECG, optical heart rate and SpO2', 'Battery Life': 'Up to 6 days', GPS: 'Built-in GPS', Health: 'Stress management and sleep tracking', Display: 'AMOLED touchscreen', Connectivity: 'Bluetooth 5.0, NFC', 'Water Resistance': '50m', Weight: '37g' },
+    variants: [
+      { id: 'shadow-gray', label: 'Shadow Gray', type: 'color', available: true, priceModifier: 0 },
+      { id: 'lunar-white', label: 'Lunar White', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue-mist', label: 'Blue Mist', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['smartwatch', 'fitbit', 'health', 'budget', 'fitness'], weight: '0.04kg', dateAdded: '2024-07-18'
+  }),
+  makeProduct({
+    id: 'zgv-013', name: 'Apple MacBook Pro 14-inch (M3 Pro)', slug: 'apple-macbook-pro-14-m3-pro', category: 'laptops', brand: 'Apple',
+    price: 17800, originalPrice: 17800, discount: 0, rating: 4.9, reviewCount: 2341, stock: 8,
+    isNew: true, isFeatured: true, isBestSeller: true,
+    description: 'A powerful 14-inch MacBook Pro engineered for demanding creative workflows. Powered by the Apple M3 Pro chip with an advanced Liquid Retina XDR display, pro connectivity, and up to 18 hours of battery life.',
+    shortDescription: 'Apple M3 Pro chip, 14.2-inch Liquid Retina XDR, Space Black',
+    specs: { Processor: 'Apple M3 Pro, 11-core CPU and 14-core GPU', Memory: '18GB unified memory', Display: '14.2-inch Liquid Retina XDR (3024 x 1964), ProMotion 120Hz', 'Battery Life': 'Up to 18 hours video playback', Ports: '3x Thunderbolt 4, MagSafe 3, HDMI, SDXC, headphone jack', 'Operating System': 'macOS Sequoia', Storage: '512GB SSD base', Weight: '1.61kg' },
+    variants: [
+      { id: '512gb-18gb', label: '512GB SSD · 18GB RAM', type: 'configuration', available: true, priceModifier: 0 },
+      { id: '1tb-18gb', label: '1TB SSD · 18GB RAM', type: 'configuration', available: true, priceModifier: 3000 },
+      { id: '1tb-36gb', label: '1TB SSD · 36GB RAM', type: 'configuration', available: true, priceModifier: 6000 }
+    ],
+    tags: ['laptop', 'apple', 'macbook', 'premium', 'professional', 'new'], weight: '1.61kg', dateAdded: '2025-01-22'
+  }),
+  makeProduct({
+    id: 'zgv-014', name: 'Apple MacBook Pro 13-inch (M1)', slug: 'apple-macbook-pro-13-m1', category: 'laptops', brand: 'Apple',
+    price: 12500, originalPrice: 13800, discount: 9, rating: 4.7, reviewCount: 987, stock: 14,
+    isNew: false, isFeatured: true, isBestSeller: false,
+    description: 'The 13-inch MacBook Pro with the Apple M1 chip delivers remarkable speed and efficiency. Featuring a brilliant 13.3-inch Retina display with P3 wide color, active cooling system for sustained performance, Magic Keyboard with Touch Bar and Touch ID, and up to 20 hours of battery life.',
+    shortDescription: 'Apple M1 chip, 13.3-inch Retina display, Touch Bar, up to 20-hour battery',
+    specs: { Processor: 'Apple M1 chip — 8-core CPU, 8-core GPU, 16-core Neural Engine', Display: '13.3-inch Retina display (2560 x 1600), 500 nits, P3 wide color', Memory: '8GB unified memory', Storage: '256GB / 512GB SSD', Battery: 'Up to 20 hours video playback', Keyboard: 'Magic Keyboard with Touch Bar and Touch ID', Ports: 'Two Thunderbolt / USB 4 ports, 3.5mm headphone jack', 'Operating System': 'macOS Sequoia', Weight: '1.4kg' },
+    variants: [
+      { id: 'space-gray', label: 'Space Gray', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB SSD', type: 'storage', available: true, priceModifier: 0 },
+      { id: '512gb', label: '512GB SSD', type: 'storage', available: true, priceModifier: 1500 }
+    ],
+    tags: ['laptop', 'apple', 'macbook', 'm1', 'retina'], weight: '1.40kg', dateAdded: '2024-10-17'
+  }),
+  makeProduct({
+    id: 'zgv-015', name: 'ASUS ROG Zephyrus G16', slug: 'asus-rog-zephyrus-g16', category: 'laptops', brand: 'ASUS',
+    price: 20000, originalPrice: 20000, discount: 0, rating: 4.7, reviewCount: 743, stock: 11,
+    isNew: true, isFeatured: false, isBestSeller: false,
+    description: 'A slim gaming laptop pairing high-refresh OLED visuals with dedicated graphics and fast AMD processing. Customizable per-key lighting, a MUX switch and a portable chassis suit competitive play and demanding creative sessions.',
+    shortDescription: 'High-refresh OLED gaming in a slim 16-inch chassis',
+    specs: { Processor: 'AMD Ryzen 9 8945HS', Graphics: 'NVIDIA GeForce RTX 4080', Display: '16-inch QHD+ OLED, 240Hz', Battery: '90Wh battery', Memory: '16GB DDR5 base', Storage: '1TB PCIe SSD base', Connectivity: 'Wi-Fi 6E, Bluetooth 5.3', 'Operating System': 'Windows 11' },
+    variants: [
+      { id: '1tb-16gb', label: '1TB SSD · 16GB RAM', type: 'configuration', available: true, priceModifier: 0 },
+      { id: '2tb-16gb', label: '2TB SSD · 16GB RAM', type: 'configuration', available: true, priceModifier: 3000 },
+      { id: '1tb-32gb', label: '1TB SSD · 32GB RAM', type: 'configuration', available: true, priceModifier: 2250 }
+    ],
+    tags: ['laptop', 'asus', 'gaming', 'rog', 'rtx', 'amd'], weight: '2.40kg', dateAdded: '2025-02-22'
+  }),
+  makeProduct({
+    id: 'zgv-016', name: 'Lenovo ThinkPad X1 Carbon Gen 12', slug: 'lenovo-thinkpad-x1-carbon-gen-12', category: 'laptops', brand: 'Lenovo',
+    price: 17500, originalPrice: 17500, discount: 0, rating: 4.5, reviewCount: 612, stock: 19,
+    isNew: false, isFeatured: false, isBestSeller: false,
+    description: 'A lightweight business laptop with a durable carbon-fiber chassis, comfortable keyboard and strong security features. The 14-inch display and Intel Core Ultra platform make it a capable companion for travel and office work.',
+    shortDescription: 'An ultralight business laptop built for travel',
+    specs: { Processor: 'Intel Core Ultra 7 165U', Graphics: 'Intel Arc integrated graphics', Display: '14-inch 2.8K OLED option', Battery: '57Wh, up to 15 hours', Connectivity: 'Wi-Fi 6E, optional 4G LTE', Durability: 'MIL-STD-810H tested', 'Operating System': 'Windows 11 Pro', Weight: '1.12kg' },
+    variants: [
+      { id: '512gb-16gb', label: '512GB SSD · 16GB RAM', type: 'configuration', available: true, priceModifier: 0 },
+      { id: '1tb-16gb', label: '1TB SSD · 16GB RAM', type: 'configuration', available: true, priceModifier: 1500 },
+      { id: '512gb-32gb', label: '512GB SSD · 32GB RAM', type: 'configuration', available: true, priceModifier: 3000 }
+    ],
+    tags: ['laptop', 'lenovo', 'thinkpad', 'business', 'ultralight', 'professional'], weight: '1.50kg', dateAdded: '2024-09-05'
+  }),
+
+
+  makeProduct({
+    id: 'zgv-029',
+    name: 'Apple iPhone 15',
+    slug: 'apple-iphone-15',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 4800,
+    originalPrice: 5333,
+    discount: 10,
+    rating: 4.6,
+    reviewCount: 3102,
+    stock: 32,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/iphones/Apple iPhone 15 (256 GB) - Blue.jpeg'],
+    thumbnail: 'assets/products/iphones/Apple iPhone 15 (256 GB) - Blue.jpeg',
+    description: 'iPhone 15 features the A16 Bionic chip, a 6.1-inch Super Retina XDR display, and a 48MP main camera that captures stunning photos and video. USB-C connector. Dynamic Island. All-day battery life. Available in five beautiful colors.',
+    shortDescription: 'A16 Bionic, 48MP camera, USB-C, Dynamic Island',
+    specs: {
+      Display: '6.1-inch Super Retina XDR',
+      Chip: 'A16 Bionic',
+      'Storage Options': '128GB, 256GB, 512GB',
+      'Main Camera': '48MP (f/1.6)',
+      'Ultra Wide': '12MP (f/2.4)',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 20 hours video playback',
+      Connectivity: '5G, Wi-Fi 6, Bluetooth 5.3, USB-C',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68',
+      'Operating System': 'iOS 17, upgradeable to iOS 18',
+      Build: 'Aluminum frame, color-infused glass'
+    },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'yellow', label: 'Yellow', type: 'color', available: true, priceModifier: 0 },
+      { id: 'green', label: 'Green', type: 'color', available: true, priceModifier: 0 },
+      { id: 'pink', label: 'Pink', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue', label: 'Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 500 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 1000 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'usb-c', 'camera'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.171kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-09-20'
+  }),
+  makeProduct({
+    id: 'zgv-030',
+    name: 'Apple iPhone 14',
+    slug: 'apple-iphone-14',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 3600,
+    originalPrice: 4235,
+    discount: 15,
+    rating: 4.5,
+    reviewCount: 4201,
+    stock: 41,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/iphones/Apple iPhone 14.jpeg'],
+    thumbnail: 'assets/products/iphones/Apple iPhone 14.jpeg',
+    description: 'iPhone 14 features the A15 Bionic chip, a 6.1-inch Super Retina XDR display, and an advanced dual camera system. Crash Detection and Emergency SOS via satellite. All-day battery life with up to 20 hours video playback.',
+    shortDescription: 'A15 Bionic, 12MP dual camera, Crash Detection, all-day battery',
+    specs: {
+      Display: '6.1-inch Super Retina XDR',
+      Chip: 'A15 Bionic',
+      'Storage Options': '128GB, 256GB, 512GB',
+      'Main Camera': '12MP (f/1.5)',
+      'Ultra Wide': '12MP (f/2.4)',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 20 hours video playback',
+      Connectivity: '5G, Wi-Fi 6, Bluetooth 5.3',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68',
+      'Crash Detection': 'Yes',
+      'Emergency SOS': 'Via satellite',
+      'Operating System': 'iOS 16, upgradeable to iOS 18',
+      Build: 'Aerospace-grade aluminum, glass back'
+    },
+    variants: [
+      { id: 'midnight', label: 'Midnight', type: 'color', available: true, priceModifier: 0 },
+      { id: 'starlight', label: 'Starlight', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue', label: 'Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'purple', label: 'Purple', type: 'color', available: true, priceModifier: 0 },
+      { id: 'product-red', label: 'Product Red', type: 'color', available: true, priceModifier: 0 },
+      { id: 'yellow', label: 'Yellow', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 400 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 800 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'value'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.172kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-05-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-031',
+    name: 'Meta Quest 3S',
+    slug: 'meta-quest-3s',
+    category: 'gaming',
+    categoryLabel: 'Gaming & VR',
+    brand: 'Meta',
+    price: 4650,
+    originalPrice: 4650,
+    discount: 0,
+    rating: 4.5,
+    reviewCount: 743,
+    stock: 14,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/VR/Meta Quest 3S.jpeg'],
+    thumbnail: 'assets/VR/Meta Quest 3S.jpeg',
+    description: "The Quest 3S is Meta's most affordable mixed reality headset. It runs the full Meta Horizon Store library — thousands of games, apps and fitness titles. The Snapdragon XR2 Gen 2 chip keeps things smooth, and mixed reality lets you see your room while virtual objects sit in it. Battery lasts about 2.5 hours of gaming before you need a break. Comes with two Touch Plus controllers. Good starting point if you want to try VR without spending a lot.",
+    shortDescription: 'Affordable VR headset. Full game library access. Mixed reality. 128GB or 256GB.',
+    specs: {
+      'Processor': 'Snapdragon XR2 Gen 2',
+      'Resolution': '1832 x 1920 per eye',
+      'Refresh Rate': '90Hz (120Hz experimental)',
+      'Storage': '128GB / 256GB',
+      'Battery': 'Approx. 2.2 – 2.5 hrs gaming',
+      'Weight': '514g',
+      'Controllers': 'Touch Plus (2 included)',
+      'Mixed Reality': 'Full colour passthrough',
+      'Hand Tracking': 'Yes (no controller needed)',
+      'Audio': 'Built-in speakers + 3.5mm jack',
+      'Requires': 'Wi-Fi, Meta account'
+    },
+    variants: [
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 400 }
+    ],
+    tags: ['vr', 'gaming', 'meta', 'mixed-reality', 'affordable', 'new'],
+    shipping: { free: true, estimatedDays: '3-5 business days', weight: '0.72kg' },
+    warranty: '1 Year Manufacturer Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-10-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-032',
+    name: 'Sony PlayStation VR2',
+    slug: 'sony-playstation-vr2',
+    category: 'gaming',
+    categoryLabel: 'Gaming & VR',
+    brand: 'Sony',
+    price: 8525,
+    originalPrice: 9472,
+    discount: 10,
+    rating: 4.6,
+    reviewCount: 892,
+    stock: 8,
+    isNew: false,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/VR/Sony PlayStation VR2img1.jpeg'],
+    thumbnail: 'assets/VR/Sony PlayStation VR2img1.jpeg',
+    description: 'PS VR2 is built specifically for PlayStation 5 — one USB-C cable connects it and that is all the setup you need. The OLED display runs at 4K HDR and the field of view feels wide enough that you stop thinking about the headset after a few minutes. Eye tracking works well for menu navigation. The Sense controllers have haptic feedback and adaptive triggers, same as the DualSense. Only works with PS5, not PC or mobile.',
+    shortDescription: 'PS5-only VR. 4K HDR OLED. One cable setup. Sense controllers included.',
+    specs: {
+      'Display': 'OLED, 2000 x 2040 per eye',
+      'HDR': 'Yes — 4K HDR',
+      'Refresh Rate': '90Hz / 120Hz',
+      'Field of View': '110 degrees',
+      'Eye Tracking': 'Yes',
+      'Connection': 'Single USB-C to PS5',
+      'Controllers': 'PS VR2 Sense (2 included)',
+      'Haptic Feedback': 'Yes — headset + controllers',
+      'Adaptive Triggers': 'Yes',
+      'Compatible With': 'PlayStation 5 only',
+      'Weight': '560g',
+      'Requires': 'PlayStation 5'
+    },
+    variants: [
+      { id: 'standard', label: 'Standard Edition', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'horizon', label: 'Horizon Bundle', type: 'edition', available: true, priceModifier: 800 }
+    ],
+    tags: ['vr', 'gaming', 'sony', 'ps5', 'playstation', '4k'],
+    shipping: { free: true, estimatedDays: '3-5 business days', weight: '1.2kg' },
+    warranty: '1 Year Sony Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-09-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-033',
+    name: 'Apple Vision Pro',
+    slug: 'apple-vision-pro',
+    category: 'gaming',
+    categoryLabel: 'Gaming & VR',
+    brand: 'Apple',
+    price: 54250,
+    originalPrice: 54250,
+    discount: 0,
+    rating: 4.7,
+    reviewCount: 412,
+    stock: 3,
+    isNew: false,
+    isFeatured: true,
+    isBestSeller: false,
+    images: [
+      'assets/VR/Apple Vision Pro img1.jpeg',
+      'assets/VR/Apple Vision Pro img2.jpeg'
+    ],
+    thumbnail: 'assets/VR/Apple Vision Pro img1.jpeg',
+    description: "Vision Pro is Apple's spatial computer. You wear it on your face and your Mac apps, photos, and videos float in the space around you. The micro-OLED screens are genuinely sharp — watching a film on it feels like sitting in front of a large screen. You control everything with your eyes, hands, and voice — no controller. Battery lasts about 2 hours from the external pack. It is expensive, it is heavy after an hour, and the app library is still growing. But nothing else feels like this yet.",
+    shortDescription: 'Spatial computer. Eye, hand and voice control. No controller needed. M2 + R1 chips.',
+    specs: {
+      'Chips': 'M2 + R1 co-processor',
+      'Display': 'Micro-OLED, 23 million pixels per eye',
+      'Input': 'Eyes, hands, voice — no controller',
+      'Eye Tracking': 'Yes — high precision',
+      'Audio': 'Spatial Audio, works with AirPods',
+      'Battery': 'Approx. 2 hrs (external pack included)',
+      'Storage': '256GB / 512GB / 1TB',
+      'Operating System': 'visionOS 2',
+      'Weight': '600 – 650g with Light Seal',
+      'Compatible Apps': 'visionOS + iPad apps',
+      'Requires': 'Wi-Fi, Apple ID'
+    },
+    variants: [
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 4000 },
+      { id: '1tb', label: '1TB', type: 'storage', available: true, priceModifier: 8000 }
+    ],
+    tags: ['vr', 'spatial-computing', 'apple', 'premium', 'vision-pro', 'no-controller'],
+    shipping: { free: true, estimatedDays: '3-5 business days', weight: '0.65kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '14-day returns (opened)',
+    dateAdded: '2026-07-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-061',
+    name: 'Sony PlayStation 5 Slim',
+    slug: 'sony-playstation-5-slim',
+    category: 'gaming',
+    categoryLabel: 'Gaming & VR',
+    brand: 'Sony',
+    price: 8999,
+    originalPrice: 8999,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 1540,
+    stock: 12,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: [
+      'assets/products/Sony PlayStation 5 Slim Digital Edition 1TB with DualSense Wireless Controller – PS5 Console -Int_.jpeg',
+      'assets/products/hero-ps5.jpg'
+    ],
+    thumbnail: 'assets/products/Sony PlayStation 5 Slim Digital Edition 1TB with DualSense Wireless Controller – PS5 Console -Int_.jpeg',
+    description: 'The PlayStation 5 Slim gives you next-gen console gaming in a sleeker, more compact design. Built with an ultra-fast 1TB custom SSD and 10.3 TFLOPS AMD RDNA 2 graphics, games load almost instantly with smooth 4K 120fps visuals, Ray Tracing, and 3D audio. Includes the DualSense wireless controller with adaptive triggers and haptic feedback.',
+    shortDescription: '1TB SSD storage. 4K 120fps gaming. DualSense wireless controller. Slim compact build.',
+    specs: {
+      'Storage': '1TB Custom SSD',
+      'Resolution': '4K up to 120Hz, 8K output support',
+      'Processor': 'AMD Zen 2, 8 cores / 16 threads at 3.5GHz',
+      'Graphics': 'AMD RDNA 2, 10.3 TFLOPS',
+      'Audio': 'Tempest 3D AudioTech',
+      'Controller': 'DualSense Wireless Controller included',
+      'Connectivity': 'Wi-Fi 6, Bluetooth 5.1, Gigabit Ethernet, HDMI 2.1',
+      'Ports': '2x USB Type-C, 2x USB Type-A, HDMI 2.1',
+      'In The Box': 'PS5 Console, DualSense Controller, HDMI cable, Power cord, Base'
+    },
+    variants: [
+      { id: 'digital', label: 'Digital Edition 1TB', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'disc', label: 'Disc Edition 1TB', type: 'edition', available: true, priceModifier: 1200 }
+    ],
+    tags: ['ps5', 'playstation', 'gaming', 'console', 'sony', '4k', 'bestseller'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '2.6kg' },
+    warranty: '1 Year Sony Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-10-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-058',
+    name: 'Apple iPhone 15 Pro Max',
+    slug: 'apple-iphone-15-pro-max',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 7800,
+    originalPrice: 8667,
+    discount: 10,
+    rating: 4.8,
+    reviewCount: 2450,
+    stock: 14,
+    isNew: false,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/products/iphones/Apple iPhone 15 Pro Max (256 GB) - Black Titanium.jpeg'],
+    thumbnail: 'assets/products/iphones/Apple iPhone 15 Pro Max (256 GB) - Black Titanium.jpeg',
+    description: 'iPhone 15 Pro Max forged in aerospace-grade titanium, featuring the groundbreaking A17 Pro chip, customizable Action button, and a versatile 5x Telephoto camera. USB 3 speeds for lightning-fast transfers.',
+    shortDescription: 'A17 Pro chip, titanium design, 5x Telephoto, Action button',
+    specs: {
+      Display: '6.7-inch Super Retina XDR ProMotion',
+      Chip: 'A17 Pro — 6-core CPU, 6-core GPU',
+      'Storage Options': '256GB, 512GB, 1TB',
+      'Main Camera': '48MP (f/1.78)',
+      'Ultra Wide': '12MP (f/2.2)',
+      Telephoto: '12MP 5x optical zoom',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 29 hours video playback',
+      Connectivity: '5G, Wi-Fi 6E, Bluetooth 5.3, USB-C 3.0',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68',
+      'Operating System': 'iOS 17, upgradeable to iOS 18',
+      Build: 'Titanium frame, textured matte glass back'
+    },
+    variants: [
+      { id: 'black-titanium', label: 'Black Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: 'white-titanium', label: 'White Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: 'natural-titanium', label: 'Natural Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue', label: 'Blue Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 700 },
+      { id: '1tb', label: '1TB', type: 'storage', available: true, priceModifier: 1400 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'pro', 'flagship'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.221kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-09-20'
+  }),
+  makeProduct({
+    id: 'zgv-059',
+    name: 'Apple iPhone 14 Pro',
+    slug: 'apple-iphone-14-pro',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 5200,
+    originalPrice: 6118,
+    discount: 15,
+    rating: 4.7,
+    reviewCount: 3120,
+    stock: 22,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: [
+      'assets/products/iphones/iPhone 14 pro black.jpeg',
+      'assets/products/iphones/iPhone 14 Pro, iPhone 14 Pro Max.jpeg'
+    ],
+    thumbnail: 'assets/products/iphones/iPhone 14 pro black.jpeg',
+    description: 'iPhone 14 Pro introduces the Dynamic Island, an innovative way to interact with activities and alerts. Featuring a 48MP Main camera for breathtaking detail and the superfast A16 Bionic chip.',
+    shortDescription: 'A16 Bionic, 48MP pro camera, Dynamic Island, Always-On display',
+    specs: {
+      Display: '6.1-inch Super Retina XDR ProMotion Always-On',
+      Chip: 'A16 Bionic',
+      'Storage Options': '128GB, 256GB, 512GB, 1TB',
+      'Main Camera': '48MP (f/1.78)',
+      'Ultra Wide': '12MP (f/2.2)',
+      Telephoto: '12MP 3x optical zoom',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 23 hours video playback',
+      Connectivity: '5G, Wi-Fi 6, Bluetooth 5.3',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68',
+      'Operating System': 'iOS 16, upgradeable to iOS 18',
+      Build: 'Surgical-grade stainless steel, textured matte glass'
+    },
+    variants: [
+      { id: 'space-gray', label: 'Space Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: 'gold', label: 'Gold', type: 'color', available: true, priceModifier: 0 },
+      { id: 'purple', label: 'Deep Purple', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 500 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 1000 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'pro', 'dynamic-island'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.206kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-04-15'
+  }),
+  makeProduct({
+    id: 'zgv-060',
+    name: 'Apple iPhone 13 Pro Max',
+    slug: 'apple-iphone-13-pro-max',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 4400,
+    originalPrice: 5500,
+    discount: 20,
+    rating: 4.7,
+    reviewCount: 3950,
+    stock: 19,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/iphones/iPhone 13 Pro Max - Starter Pack - Blue _ 128GB _ Excellent.jpeg'],
+    thumbnail: 'assets/products/iphones/iPhone 13 Pro Max - Starter Pack - Blue _ 128GB _ Excellent.jpeg',
+    description: 'iPhone 13 Pro Max features the largest camera sensor upgrade ever, a 6.7-inch Super Retina XDR display with ProMotion 120Hz, lightning-fast A15 Bionic chip, and incredible battery life.',
+    shortDescription: 'A15 Bionic, 6.7-inch ProMotion 120Hz, triple pro cameras',
+    specs: {
+      Display: '6.7-inch Super Retina XDR ProMotion',
+      Chip: 'A15 Bionic with 5-core GPU',
+      'Storage Options': '128GB, 256GB, 512GB, 1TB',
+      'Main Camera': '12MP (f/1.5)',
+      'Ultra Wide': '12MP (f/1.8)',
+      Telephoto: '12MP 3x optical zoom',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 28 hours video playback',
+      Connectivity: '5G, Wi-Fi 6, Bluetooth 5.0',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68',
+      'Operating System': 'iOS 15, upgradeable to iOS 18',
+      Build: 'Stainless steel frame, ceramic shield front'
+    },
+    variants: [
+      { id: 'sierra-blue', label: 'Sierra Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'graphite', label: 'Graphite', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: 'gold', label: 'Gold', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 400 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 800 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'pro-max', 'camera'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.240kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-03-01'
+  }),
+  makeProduct({
+    id: 'zgv-034',
+    name: 'Apple iPhone 13 Pro',
+    slug: 'apple-iphone-13-pro',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 3800,
+    originalPrice: 4750,
+    discount: 20,
+    rating: 4.6,
+    reviewCount: 2780,
+    stock: 16,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: false,
+    images: ['assets/products/iphones/iPhone 13 Pro, Sierra Blue, 128gb.jpeg'],
+    thumbnail: 'assets/products/iphones/iPhone 13 Pro, Sierra Blue, 128gb.jpeg',
+    description: 'iPhone 13 Pro delivers ProMotion 120Hz display refresh, macro photography, Cinematic mode in 1080p 30fps, and massive leaps in battery life powered by the A15 Bionic chip.',
+    shortDescription: 'A15 Bionic, 6.1-inch ProMotion, pro camera system with Macro',
+    specs: {
+      Display: '6.1-inch Super Retina XDR ProMotion',
+      Chip: 'A15 Bionic with 5-core GPU',
+      'Storage Options': '128GB, 256GB, 512GB, 1TB',
+      'Main Camera': '12MP (f/1.5)',
+      'Ultra Wide': '12MP (f/1.8)',
+      Telephoto: '12MP 3x optical zoom',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 22 hours video playback',
+      Connectivity: '5G, Wi-Fi 6, Bluetooth 5.0',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68',
+      'Operating System': 'iOS 15, upgradeable to iOS 18',
+      Build: 'Stainless steel frame, textured matte glass'
+    },
+    variants: [
+      { id: 'sierra-blue', label: 'Sierra Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'graphite', label: 'Graphite', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 400 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 800 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'pro', 'compact-pro'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.204kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-03-01'
+  }),
+  makeProduct({
+    id: 'zgv-035',
+    name: 'Apple iPhone 13',
+    slug: 'apple-iphone-13',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 3200,
+    originalPrice: 4000,
+    discount: 20,
+    rating: 4.6,
+    reviewCount: 3890,
+    stock: 28,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/iphones/Apple iPhone 13 and iPhone 13 Mini.jpeg'],
+    thumbnail: 'assets/products/iphones/Apple iPhone 13 and iPhone 13 Mini.jpeg',
+    description: 'iPhone 13 features Apple’s dual-camera system in a diagonal arrangement, Ceramic Shield front, Cinematic mode for depth-of-field video, and the high-performance A15 Bionic chip.',
+    shortDescription: 'A15 Bionic, dual 12MP cameras, Cinematic mode, all-day battery',
+    specs: {
+      Display: '6.1-inch Super Retina XDR OLED',
+      Chip: 'A15 Bionic 4-core GPU',
+      'Storage Options': '128GB, 256GB, 512GB',
+      'Main Camera': '12MP (f/1.6)',
+      'Ultra Wide': '12MP (f/2.4)',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 19 hours video playback',
+      Connectivity: '5G, Wi-Fi 6, Bluetooth 5.0',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68',
+      'Operating System': 'iOS 15, upgradeable to iOS 18',
+      Build: 'Aluminum frame, glass back'
+    },
+    variants: [
+      { id: 'midnight', label: 'Midnight', type: 'color', available: true, priceModifier: 0 },
+      { id: 'starlight', label: 'Starlight', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue', label: 'Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'pink', label: 'Pink', type: 'color', available: true, priceModifier: 0 },
+      { id: 'product-red', label: 'Product Red', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 350 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 700 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'popular'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.174kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-02-10'
+  }),
+  makeProduct({
+    id: 'zgv-036',
+    name: 'Apple iPhone 12 Pro',
+    slug: 'apple-iphone-12-pro',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 2800,
+    originalPrice: 3733,
+    discount: 25,
+    rating: 4.5,
+    reviewCount: 3410,
+    stock: 24,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: false,
+    images: ['assets/products/iphones/Apple-iPhone 12 Pro, 128 Go, 256 Go.jpeg'],
+    thumbnail: 'assets/products/iphones/Apple-iPhone 12 Pro, 128 Go, 256 Go.jpeg',
+    description: 'iPhone 12 Pro with 5G speed, A14 Bionic chip, LiDAR scanner for enhanced AR and Night mode portraits, and triple camera system with Dolby Vision HDR recording.',
+    shortDescription: 'A14 Bionic, LiDAR scanner, triple cameras, MagSafe',
+    specs: {
+      Display: '6.1-inch Super Retina XDR OLED',
+      Chip: 'A14 Bionic',
+      'Storage Options': '128GB, 256GB, 512GB',
+      'Main Camera': '12MP (f/1.6)',
+      'Ultra Wide': '12MP (f/2.4)',
+      Telephoto: '12MP 2x optical zoom',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 17 hours video playback',
+      Connectivity: '5G, Wi-Fi 6, Bluetooth 5.0',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68',
+      'Operating System': 'iOS 14, upgradeable to iOS 18',
+      Build: 'Stainless steel frame, textured matte glass'
+    },
+    variants: [
+      { id: 'graphite', label: 'Graphite', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: 'gold', label: 'Gold', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue', label: 'Pacific Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 300 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 600 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'pro', 'lidar'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.189kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-01-15'
+  }),
+  makeProduct({
+    id: 'zgv-037',
+    name: 'Apple iPhone 12',
+    slug: 'apple-iphone-12',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 2400,
+    originalPrice: 3200,
+    discount: 25,
+    rating: 4.5,
+    reviewCount: 4620,
+    stock: 35,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/iphones/iPhone 12 - Like New - The iOutlet - Ireland.jpeg'],
+    thumbnail: 'assets/products/iphones/iPhone 12 - Like New - The iOutlet - Ireland.jpeg',
+    description: 'iPhone 12 features a flat-edge aerospace-grade aluminum design, 6.1-inch Super Retina XDR display, A14 Bionic processor, 5G cellular speed, and MagSafe accessory compatibility.',
+    shortDescription: 'A14 Bionic, 5G speed, Super Retina XDR OLED, MagSafe',
+    specs: {
+      Display: '6.1-inch Super Retina XDR OLED',
+      Chip: 'A14 Bionic',
+      'Storage Options': '64GB, 128GB, 256GB',
+      'Main Camera': '12MP (f/1.6)',
+      'Ultra Wide': '12MP (f/2.4)',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 17 hours video playback',
+      Connectivity: '5G, Wi-Fi 6, Bluetooth 5.0',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68',
+      'Operating System': 'iOS 14, upgradeable to iOS 18',
+      Build: 'Aluminum frame, glass back'
+    },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'white', label: 'White', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue', label: 'Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'green', label: 'Green', type: 'color', available: true, priceModifier: 0 },
+      { id: 'product-red', label: 'Product Red', type: 'color', available: true, priceModifier: 0 },
+      { id: 'purple', label: 'Purple', type: 'color', available: true, priceModifier: 0 },
+      { id: '64gb', label: '64GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 250 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 500 }
+    ],
+    tags: ['iphone', 'apple', '5g', 'magsafe', 'value'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.164kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2024-01-10'
+  }),
+  makeProduct({
+    id: 'zgv-038',
+    name: 'Apple iPhone 11',
+    slug: 'apple-iphone-11',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 1800,
+    originalPrice: 2571,
+    discount: 30,
+    rating: 4.5,
+    reviewCount: 5210,
+    stock: 30,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: [
+      'assets/products/iphones/256GB iPhone 11 Teal.jpeg',
+      'assets/products/iphones/pple iPhone 11 (64 GB).jpeg'
+    ],
+    thumbnail: 'assets/products/iphones/256GB iPhone 11 Teal.jpeg',
+    description: 'iPhone 11 features a 6.1-inch Liquid Retina HD display, dual 12MP Ultra Wide and Wide cameras with Night mode, 4K video recording, and the capable A13 Bionic chip.',
+    shortDescription: 'A13 Bionic, 6.1-inch Liquid Retina, dual 12MP cameras with Night mode',
+    specs: {
+      Display: '6.1-inch Liquid Retina HD',
+      Chip: 'A13 Bionic',
+      'Storage Options': '64GB, 128GB, 256GB',
+      'Main Camera': '12MP (f/1.8)',
+      'Ultra Wide': '12MP (f/2.4)',
+      'Front Camera': '12MP TrueDepth',
+      Battery: 'Up to 17 hours video playback',
+      Connectivity: '4G LTE, Wi-Fi 6, Bluetooth 5.0',
+      'Face ID': 'Yes',
+      'Water Resistance': 'IP68',
+      'Operating System': 'iOS 13, upgradeable to iOS 18',
+      Build: 'Aluminum and glass design'
+    },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'white', label: 'White', type: 'color', available: true, priceModifier: 0 },
+      { id: 'teal', label: 'Teal / Green', type: 'color', available: true, priceModifier: 0 },
+      { id: 'yellow', label: 'Yellow', type: 'color', available: true, priceModifier: 0 },
+      { id: 'purple', label: 'Purple', type: 'color', available: true, priceModifier: 0 },
+      { id: 'product-red', label: 'Product Red', type: 'color', available: true, priceModifier: 0 },
+      { id: '64gb', label: '64GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 200 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 400 }
+    ],
+    tags: ['iphone', 'apple', 'affordable', 'popular', 'camera'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.194kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2023-11-01'
+  }),
+
+  /* ── SONY SPEAKERS ──────────────────────────────── */
+  makeProduct({
+    id: 'zgv-039', name: 'Sony SRS-XB100', slug: 'sony-srs-xb100',
+    category: 'speakers', brand: 'Sony',
+    price: 420, originalPrice: 480, discount: 12,
+    rating: 4.4, reviewCount: 1832, stock: 28,
+    isNew: false, isFeatured: false, isBestSeller: true,
+    images: ['assets/SONY/Sony SRS-XB100 Bluetooth Speaker.jpeg'],
+    thumbnail: 'assets/SONY/Sony SRS-XB100 Bluetooth Speaker.jpeg',
+    description: 'Compact and colourful, the Sony SRS-XB100 punches above its size with 16 hours of battery life, IP67 dust and water resistance, and a hands-free calling mic. Pairs wirelessly over Bluetooth 5.3.',
+    shortDescription: 'Compact IP67 speaker, 16-hour battery, Bluetooth 5.3',
+    specs: {
+      'Driver': '46mm full-range',
+      'Battery Life': 'Up to 16 hours',
+      'Waterproof': 'IP67',
+      'Bluetooth': '5.3',
+      'Charging': 'USB-C',
+      'Weight': '162g',
+      'Dimensions': '78.4 × 78.4 × 78.2mm'
+    },
+    variants: [],
+    tags: ['speaker', 'sony', 'portable', 'bluetooth', 'waterproof', 'compact'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.25kg' },
+    warranty: '1 Year Sony Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-06-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-040', name: 'Sony SRS-XB33', slug: 'sony-srs-xb33',
+    category: 'speakers', brand: 'Sony',
+    price: 1100, originalPrice: 1350, discount: 18,
+    rating: 4.5, reviewCount: 3410, stock: 20,
+    isNew: false, isFeatured: true, isBestSeller: true,
+    images: ['assets/SONY/Sony SRS-XB33 — Extra Bass, 24H Battery, Party Lights, IP67.jpeg'],
+    thumbnail: 'assets/SONY/Sony SRS-XB33 — Extra Bass, 24H Battery, Party Lights, IP67.jpeg',
+    description: 'The SRS-XB33 delivers Extra Bass sound, colourful party lights, and up to 24 hours of battery life. IP67 waterproof and shockproof casing makes it ideal for outdoor use.',
+    shortDescription: 'Extra Bass, party lights, 24-hour battery, IP67',
+    specs: {
+      'Battery Life': 'Up to 24 hours',
+      'Waterproof': 'IP67',
+      'Bluetooth': '5.0',
+      'Party Lights': 'Multi-colour line light + speaker light',
+      'Charging': 'Micro-USB',
+      'Weight': '680g'
+    },
+    variants: [],
+    tags: ['speaker', 'sony', 'portable', 'extra-bass', 'party', 'waterproof', 'lights'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.85kg' },
+    warranty: '1 Year Sony Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-04-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-041', name: 'Sony SRS-XG300', slug: 'sony-srs-xg300',
+    category: 'speakers', brand: 'Sony',
+    price: 2100, originalPrice: 2400, discount: 12,
+    rating: 4.6, reviewCount: 1245, stock: 14,
+    isNew: false, isFeatured: true, isBestSeller: false,
+    images: ['assets/SONY/Sony SRS-XG300 - Tragbarer kabelloser Bluetooth-Lautsprecher.jpeg'],
+    thumbnail: 'assets/SONY/Sony SRS-XG300 - Tragbarer kabelloser Bluetooth-Lautsprecher.jpeg',
+    description: 'The Sony SRS-XG300 is a large portable speaker with X-Balanced Speaker Unit, 25 hours battery, IP67, Party Connect for up to 100 speakers, and Ambient Sound Mode for outdoor awareness.',
+    shortDescription: 'Large portable speaker, 25-hour battery, IP67, Party Connect',
+    specs: {
+      'Driver': 'X-Balanced Speaker Unit',
+      'Battery Life': 'Up to 25 hours',
+      'Waterproof': 'IP67',
+      'Bluetooth': '5.0',
+      'Party Connect': 'Up to 100 speakers',
+      'Charging': 'USB-C',
+      'Weight': '1.7kg'
+    },
+    variants: [],
+    tags: ['speaker', 'sony', 'portable', 'large', 'party', 'waterproof'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '2.0kg' },
+    warranty: '1 Year Sony Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-03-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-042', name: 'Sony SRS-XB Portable Speaker', slug: 'sony-srs-xb-portable',
+    category: 'speakers', brand: 'Sony',
+    price: 680, originalPrice: 680, discount: 0,
+    rating: 4.3, reviewCount: 872, stock: 22,
+    isNew: false, isFeatured: false, isBestSeller: false,
+    images: ['assets/SONY/Sony Portable Bluetooth Wireless Speaker, IP67, Shock Resistant, 12H Battery, Black.jpeg'],
+    thumbnail: 'assets/SONY/Sony Portable Bluetooth Wireless Speaker, IP67, Shock Resistant, 12H Battery, Black.jpeg',
+    description: 'A rugged Sony portable speaker with IP67 waterproofing and shock resistance built for rough outdoor conditions. 12-hour battery and simple Bluetooth pairing.',
+    shortDescription: 'IP67, shock resistant, 12-hour battery',
+    specs: {
+      'Battery Life': 'Up to 12 hours',
+      'Waterproof': 'IP67',
+      'Shock Resistant': 'Yes',
+      'Bluetooth': 'Yes',
+      'Charging': 'USB-C',
+      'Weight': '320g'
+    },
+    variants: [],
+    tags: ['speaker', 'sony', 'portable', 'rugged', 'waterproof', 'shockproof'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.45kg' },
+    warranty: '1 Year Sony Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-05-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-043', name: 'Sony ULT FIELD 5', slug: 'sony-ult-field-5',
+    category: 'speakers', brand: 'Sony',
+    price: 2800, originalPrice: 3100, discount: 10,
+    rating: 4.7, reviewCount: 654, stock: 10,
+    isNew: true, isFeatured: true, isBestSeller: false,
+    images: ['assets/SONY/Sony Speaker – ULT FIELD 5 Bluetooth Speaker for Classrooms.jpeg'],
+    thumbnail: 'assets/SONY/Sony Speaker – ULT FIELD 5 Bluetooth Speaker for Classrooms.jpeg',
+    description: 'The Sony ULT FIELD 5 features ULT POWER SOUND technology for deep bass, IP67 waterproofing, 30-hour battery, and multi-device pairing. Designed for big sound outdoors.',
+    shortDescription: 'ULT POWER SOUND, 30-hour battery, IP67, multi-device pairing',
+    specs: {
+      'Battery Life': 'Up to 30 hours',
+      'Waterproof': 'IP67',
+      'Bluetooth': '5.3',
+      'ULT Button': 'Enhanced deep bass mode',
+      'Charging': 'USB-C',
+      'Weight': '1.9kg'
+    },
+    variants: [],
+    tags: ['speaker', 'sony', 'portable', 'ult', 'deep-bass', 'waterproof', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '2.2kg' },
+    warranty: '1 Year Sony Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-09-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-044', name: 'Sony ULT FIELD 7', slug: 'sony-ult-field-7',
+    category: 'speakers', brand: 'Sony',
+    price: 4200, originalPrice: 4700, discount: 10,
+    rating: 4.8, reviewCount: 421, stock: 8,
+    isNew: true, isFeatured: true, isBestSeller: true,
+    images: [
+      'assets/SONY/SONY ULT FIELD 7 Portable Bluetooth Speaker - Black - 4548736157323.jpeg',
+      'assets/SONY/Sony ULT Field 7.jpeg'
+    ],
+    thumbnail: 'assets/SONY/SONY ULT FIELD 7 Portable Bluetooth Speaker - Black - 4548736157323.jpeg',
+    description: 'Sony\'s flagship portable speaker. ULT POWER SOUND with dual passive radiators, 30-hour battery, IP67 waterproofing, and shoulder strap carry. Delivers concert-level bass in a portable form.',
+    shortDescription: 'Flagship portable speaker, dual passive radiators, 30-hour battery, IP67',
+    specs: {
+      'Battery Life': 'Up to 30 hours',
+      'Waterproof': 'IP67',
+      'Bluetooth': '5.3',
+      'Passive Radiators': 'Dual',
+      'Charging': 'USB-C',
+      'Weight': '3.3kg'
+    },
+    variants: [],
+    tags: ['speaker', 'sony', 'portable', 'ult', 'flagship', 'deep-bass', 'waterproof', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '3.8kg' },
+    warranty: '1 Year Sony Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-10-01'
+  }),
+
+  /* ── JBL SPEAKERS ───────────────────────────────── */
+  makeProduct({
+    id: 'zgv-045', name: 'JBL Flip 6', slug: 'jbl-flip-6',
+    category: 'speakers', brand: 'JBL',
+    price: 1750, originalPrice: 1750, discount: 0,
+    rating: 4.6, reviewCount: 7820, stock: 30,
+    isNew: false, isFeatured: true, isBestSeller: true,
+    images: [
+      'assets/JBL/JBL Flip 6.jpeg',
+      'assets/JBL/Bocina Jbl Flip 6 Bluetooth Ip67 Negro _ Coppel_com.jpeg'
+    ],
+    thumbnail: 'assets/JBL/JBL Flip 6.jpeg',
+    description: 'The JBL Flip 6 produces powerful JBL Original Pro Sound with a 2-way speaker system and separate tweeters. IP67 waterproof and dustproof, 12-hour battery, and PartyBoost for speaker pairing.',
+    shortDescription: 'JBL Pro Sound, IP67, 12-hour battery, PartyBoost',
+    specs: {
+      'Driver': '2-way speaker with separate tweeters',
+      'Battery Life': 'Up to 12 hours',
+      'Waterproof': 'IP67',
+      'Bluetooth': '5.1',
+      'PartyBoost': 'Yes — pair with compatible JBL speakers',
+      'Charging': 'USB-C',
+      'Weight': '550g'
+    },
+    variants: [],
+    tags: ['speaker', 'jbl', 'portable', 'waterproof', 'partyboost', 'compact'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.7kg' },
+    warranty: '1 Year JBL Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-02-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-046', name: 'JBL Charge 5', slug: 'jbl-charge-5-portable',
+    category: 'speakers', brand: 'JBL',
+    price: 1450, originalPrice: 1650, discount: 12,
+    rating: 4.7, reviewCount: 9340, stock: 25,
+    isNew: false, isFeatured: true, isBestSeller: true,
+    images: ['assets/JBL/JBL Charge 5 Portable Bluetooth Speaker – Deep Bass, 20-Hour Playtime & IP67 Waterproof.jpeg'],
+    thumbnail: 'assets/JBL/JBL Charge 5 Portable Bluetooth Speaker – Deep Bass, 20-Hour Playtime & IP67 Waterproof.jpeg',
+    description: 'The JBL Charge 5 brings 20 hours of deep bass sound, IP67 waterproof, built-in power bank to charge your devices, and PartyBoost for connecting multiple speakers.',
+    shortDescription: 'Deep bass, 20-hour battery, IP67, built-in power bank',
+    specs: {
+      'Battery Life': 'Up to 20 hours',
+      'Waterproof': 'IP67',
+      'Bluetooth': '5.1',
+      'Power Bank': 'USB-A output for device charging',
+      'PartyBoost': 'Yes',
+      'Charging': 'USB-C',
+      'Weight': '960g'
+    },
+    variants: [],
+    tags: ['speaker', 'jbl', 'portable', 'power-bank', 'waterproof', 'deep-bass'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '1.2kg' },
+    warranty: '1 Year JBL Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-03-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-047', name: 'JBL Xtreme 4', slug: 'jbl-xtreme-4',
+    category: 'speakers', brand: 'JBL',
+    price: 3599, originalPrice: 3599, discount: 0,
+    rating: 4.7, reviewCount: 2180, stock: 12,
+    isNew: true, isFeatured: true, isBestSeller: false,
+    images: ['assets/JBL/Open Box JBL Xtreme 4 Portable Speaker With Bluetooth, Built-in Battery, IP67 and Charge Out Black _ Guitar Center.jpeg'],
+    thumbnail: 'assets/JBL/Open Box JBL Xtreme 4 Portable Speaker With Bluetooth, Built-in Battery, IP67 and Charge Out Black _ Guitar Center.jpeg',
+    description: 'The JBL Xtreme 4 delivers powerful audio with Auracast broadcast audio, 24-hour playtime, IP67 waterproofing, and a built-in shoulder strap for easy carrying. Charge Out function lets you charge other devices.',
+    shortDescription: 'Powerful sound, Auracast, 24-hour battery, IP67, Charge Out',
+    specs: {
+      'Battery Life': 'Up to 24 hours',
+      'Waterproof': 'IP67',
+      'Bluetooth': '5.3 with Auracast',
+      'Charge Out': 'USB-A charge port',
+      'Charging': 'USB-C',
+      'Weight': '1.82kg'
+    },
+    variants: [],
+    tags: ['speaker', 'jbl', 'portable', 'xtreme', 'auracast', 'waterproof', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '2.2kg' },
+    warranty: '1 Year JBL Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-09-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-048', name: 'JBL Boombox 3', slug: 'jbl-boombox-3',
+    category: 'speakers', brand: 'JBL',
+    price: 3900, originalPrice: 4400, discount: 11,
+    rating: 4.8, reviewCount: 3760, stock: 9,
+    isNew: false, isFeatured: true, isBestSeller: true,
+    images: ['assets/JBL/Caixa de Som JBL Boombox 3, Wi-Fi e Bluetooth, Preto.jpeg'],
+    thumbnail: 'assets/JBL/Caixa de Som JBL Boombox 3, Wi-Fi e Bluetooth, Preto.jpeg',
+    description: 'The JBL Boombox 3 offers 24 hours of deep bass sound with Wi-Fi and Bluetooth connectivity. IP67 waterproof, USB charging output, and support for streaming over Wi-Fi make it a premium home and outdoor speaker.',
+    shortDescription: 'Wi-Fi + Bluetooth, 24-hour battery, IP67, USB charge out',
+    specs: {
+      'Battery Life': 'Up to 24 hours',
+      'Waterproof': 'IP67',
+      'Connectivity': 'Wi-Fi + Bluetooth 5.3',
+      'Charging': 'DC power',
+      'USB Charge Out': 'Yes',
+      'Weight': '5.25kg'
+    },
+    variants: [],
+    tags: ['speaker', 'jbl', 'boombox', 'wifi', 'bluetooth', 'portable', 'deep-bass'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '6.0kg' },
+    warranty: '1 Year JBL Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-01-20'
+  }),
+
+  makeProduct({
+    id: 'zgv-049', name: 'JBL PartyBox 310', slug: 'jbl-partybox-310',
+    category: 'speakers', brand: 'JBL',
+    price: 4800, originalPrice: 5500, discount: 13,
+    rating: 4.7, reviewCount: 2940, stock: 7,
+    isNew: false, isFeatured: false, isBestSeller: true,
+    images: ['assets/JBL/Jbl Speaker party box 310.jpeg'],
+    thumbnail: 'assets/JBL/Jbl Speaker party box 310.jpeg',
+    description: 'The JBL PartyBox 310 delivers 240W of powerful JBL Original Pro Sound with stunning built-in light effects. 18-hour battery, mic and guitar inputs, and IPX4 splashproof design.',
+    shortDescription: '240W, light show, 18-hour battery, mic and guitar inputs',
+    specs: {
+      'Output Power': '240W RMS',
+      'Battery Life': 'Up to 18 hours',
+      'Splashproof': 'IPX4',
+      'Inputs': '3.5mm aux, mic, guitar',
+      'Light Show': 'Built-in dynamic light show',
+      'Bluetooth': '4.2',
+      'Weight': '16.8kg'
+    },
+    variants: [],
+    tags: ['speaker', 'jbl', 'partybox', 'party', 'powerful', 'lights', 'mic-input'],
+    shipping: { free: true, estimatedDays: '3-5 business days', weight: '18kg' },
+    warranty: '1 Year JBL Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-02-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-050', name: 'JBL PartyBox 330', slug: 'jbl-partybox-330',
+    category: 'speakers', brand: 'JBL',
+    price: 5500, originalPrice: 6200, discount: 11,
+    rating: 4.7, reviewCount: 1680, stock: 6,
+    isNew: false, isFeatured: false, isBestSeller: false,
+    images: ['assets/JBL/JBL PartyBox 330 Portable Party Speaker with AI Sound Boost _ Curacao.jpeg'],
+    thumbnail: 'assets/JBL/JBL PartyBox 330 Portable Party Speaker with AI Sound Boost _ Curacao.jpeg',
+    description: 'JBL PartyBox 330 with AI Sound Boost automatically optimises sound for your environment. 240W output, built-in light show, mic and guitar inputs, and up to 18 hours of playtime.',
+    shortDescription: '240W, AI Sound Boost, light show, 18-hour battery',
+    specs: {
+      'Output Power': '240W RMS',
+      'Battery Life': 'Up to 18 hours',
+      'AI Sound Boost': 'Yes — auto-optimises sound',
+      'Splashproof': 'IPX4',
+      'Inputs': '3.5mm aux, mic, guitar',
+      'Weight': '17.1kg'
+    },
+    variants: [],
+    tags: ['speaker', 'jbl', 'partybox', 'party', 'ai', 'powerful', 'lights'],
+    shipping: { free: true, estimatedDays: '3-5 business days', weight: '19kg' },
+    warranty: '1 Year JBL Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-04-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-051', name: 'JBL PartyBox Stage 320', slug: 'jbl-partybox-stage-320',
+    category: 'speakers', brand: 'JBL',
+    price: 6749, originalPrice: 6749, discount: 0,
+    rating: 4.8, reviewCount: 890, stock: 5,
+    isNew: true, isFeatured: false, isBestSeller: false,
+    images: ['assets/JBL/JBL PartyBox Stage 320 Portable Party Speaker with Wheels.jpeg'],
+    thumbnail: 'assets/JBL/JBL PartyBox Stage 320 Portable Party Speaker with Wheels.jpeg',
+    description: 'The JBL PartyBox Stage 320 is a pole-mountable DJ speaker with built-in wheels, 240W, dynamic light show, 18-hour battery, and Bluetooth. Move the party anywhere.',
+    shortDescription: '240W, wheels, pole-mountable, 18-hour battery, DJ-ready',
+    specs: {
+      'Output Power': '240W RMS',
+      'Battery Life': 'Up to 18 hours',
+      'Transport': 'Built-in wheels and retractable handle',
+      'Pole Mount': 'Yes',
+      'Splashproof': 'IPX4',
+      'Bluetooth': '5.1',
+      'Weight': '20.5kg'
+    },
+    variants: [],
+    tags: ['speaker', 'jbl', 'partybox', 'stage', 'dj', 'powerful', 'wheels', 'new'],
+    shipping: { free: true, estimatedDays: '3-5 business days', weight: '22kg' },
+    warranty: '1 Year JBL Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-08-20'
+  }),
+
+  makeProduct({
+    id: 'zgv-052', name: 'JBL PartyBox 720', slug: 'jbl-partybox-720',
+    category: 'speakers', brand: 'JBL',
+    price: 9500, originalPrice: 10800, discount: 12,
+    rating: 4.9, reviewCount: 1120, stock: 4,
+    isNew: true, isFeatured: true, isBestSeller: false,
+    images: ['assets/JBL/JBL JBL PartyBox 720 Portable Bluetooth Speaker, 800W Powerful Sound, Dynamic Light Show, IPX4 Splashproof, 15H Battery, Black JBLPARTYBOX720BLK Black _ Best Price Egypt _ Cairo, Giza.jpeg'],
+    thumbnail: 'assets/JBL/JBL JBL PartyBox 720 Portable Bluetooth Speaker, 800W Powerful Sound, Dynamic Light Show, IPX4 Splashproof, 15H Battery, Black JBLPARTYBOX720BLK Black _ Best Price Egypt _ Cairo, Giza.jpeg',
+    description: 'The JBL PartyBox 720 delivers an earth-shaking 800W of JBL Original Pro Sound with a full-panel light show. 15-hour battery, IPX4 splashproof, dual mic and guitar inputs for professional performance.',
+    shortDescription: '800W, full-panel light show, 15-hour battery, dual inputs',
+    specs: {
+      'Output Power': '800W RMS',
+      'Battery Life': 'Up to 15 hours',
+      'Splashproof': 'IPX4',
+      'Light Show': 'Full-panel dynamic light show',
+      'Inputs': 'Dual mic, guitar, 3.5mm aux',
+      'Bluetooth': '5.1',
+      'Weight': '44kg'
+    },
+    variants: [],
+    tags: ['speaker', 'jbl', 'partybox', 'party', '800w', 'powerful', 'lights', 'new'],
+    shipping: { free: true, estimatedDays: '3-5 business days', weight: '46kg' },
+    warranty: '1 Year JBL Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-10-01'
+  }),
+
+
+  /* ── ANKER SPEAKERS ─────────────────────────────── */
+  makeProduct({
+    id: 'zgv-054', name: 'Anker Soundcore Motion B', slug: 'anker-soundcore-motion-b',
+    category: 'speakers', brand: 'Anker',
+    price: 580, originalPrice: 680, discount: 15,
+    rating: 4.4, reviewCount: 4820, stock: 24,
+    isNew: false, isFeatured: false, isBestSeller: true,
+    images: ['assets/ANKER/Anker SoundCore Motion B Bluetooth Speaker 12 W, IPX7.jpeg'],
+    thumbnail: 'assets/ANKER/Anker SoundCore Motion B Bluetooth Speaker 12 W, IPX7.jpeg',
+    description: 'The Anker Soundcore Motion B delivers 12W stereo sound with BassUp technology. IPX7 waterproof for full submersion protection. 12-hour battery life and a compact build make it easy to take anywhere.',
+    shortDescription: '12W BassUp stereo, IPX7, 12-hour battery',
+    specs: {
+      'Output Power': '12W',
+      'BassUp': 'Yes',
+      'Waterproof': 'IPX7',
+      'Battery Life': 'Up to 12 hours',
+      'Bluetooth': '5.0',
+      'Charging': 'Micro-USB',
+      'Weight': '500g'
+    },
+    variants: [],
+    tags: ['speaker', 'anker', 'soundcore', 'portable', 'waterproof', 'bass'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.65kg' },
+    warranty: '18-Month Anker Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-02-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-055', name: 'Anker Soundcore Rave Mini', slug: 'anker-soundcore-rave-mini',
+    category: 'speakers', brand: 'Anker',
+    price: 850, originalPrice: 1000, discount: 15,
+    rating: 4.5, reviewCount: 3120, stock: 18,
+    isNew: false, isFeatured: false, isBestSeller: true,
+    images: ['assets/ANKER/Anker Soundcore Rave Mini Bluetooth Party Speaker _ Gadgetsin.jpeg'],
+    thumbnail: 'assets/ANKER/Anker Soundcore Rave Mini Bluetooth Party Speaker _ Gadgetsin.jpeg',
+    description: 'The Soundcore Rave Mini brings party energy with colour-changing lighting modes, 50W total output, and a durable IPX7 waterproof build. 18 hours of playtime keeps the music going all day.',
+    shortDescription: '50W, colour-changing lights, IPX7, 18-hour battery',
+    specs: {
+      'Output Power': '50W',
+      'Waterproof': 'IPX7',
+      'Battery Life': 'Up to 18 hours',
+      'Bluetooth': '5.0',
+      'Lights': 'Multi-colour LED party lights',
+      'Charging': 'USB-C',
+      'Weight': '1.4kg'
+    },
+    variants: [],
+    tags: ['speaker', 'anker', 'soundcore', 'rave', 'party', 'lights', 'waterproof'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '1.7kg' },
+    warranty: '18-Month Anker Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-03-25'
+  }),
+
+  makeProduct({
+    id: 'zgv-056', name: 'Anker Soundcore Rave Neo SE', slug: 'anker-soundcore-rave-neo-se',
+    category: 'speakers', brand: 'Anker',
+    price: 1200, originalPrice: 1400, discount: 14,
+    rating: 4.6, reviewCount: 1840, stock: 14,
+    isNew: true, isFeatured: false, isBestSeller: false,
+    images: ['assets/ANKER/Anker Soundcore Rave Neo Se Bluetooth speakers - Black _ Back Market.jpeg'],
+    thumbnail: 'assets/ANKER/Anker Soundcore Rave Neo Se Bluetooth speakers - Black _ Back Market.jpeg',
+    description: 'The Soundcore Rave Neo SE delivers 60W output with PartyCast 2.0 to sync up to 100 speakers. IPX7 waterproof, BassUp technology, and 18-hour battery for non-stop outdoor parties.',
+    shortDescription: '60W, PartyCast 2.0, IPX7, BassUp, 18-hour battery',
+    specs: {
+      'Output Power': '60W',
+      'Waterproof': 'IPX7',
+      'Battery Life': 'Up to 18 hours',
+      'PartyCast 2.0': 'Sync up to 100 speakers',
+      'BassUp': 'Yes',
+      'Bluetooth': '5.3',
+      'Charging': 'USB-C',
+      'Weight': '1.9kg'
+    },
+    variants: [],
+    tags: ['speaker', 'anker', 'soundcore', 'rave', 'party', 'partycast', 'waterproof', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '2.3kg' },
+    warranty: '18-Month Anker Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-07-12'
+  }),
+
+  makeProduct({
+    id: 'zgv-057', name: 'Anker Soundcore Boom 2', slug: 'anker-soundcore-boom-2',
+    category: 'speakers', brand: 'Anker',
+    price: 2200, originalPrice: 2600, discount: 15,
+    rating: 4.7, reviewCount: 2410, stock: 10,
+    isNew: true, isFeatured: true, isBestSeller: false,
+    images: ['assets/ANKER/Anker soundcore Boom 2 80W Outdoor Portable Bluetooth Speaker Strong Bass IPX7 Waterproof 24H Playtime A3138.jpeg'],
+    thumbnail: 'assets/ANKER/Anker soundcore Boom 2 80W Outdoor Portable Bluetooth Speaker Strong Bass IPX7 Waterproof 24H Playtime A3138.jpeg',
+    description: 'The Soundcore Boom 2 is an 80W outdoor speaker built for serious bass. IPX7 waterproof, 24-hour playtime, PartyCast 2.0 to chain up to 100 speakers, and BassUp 3.0 for thumping low-end performance.',
+    shortDescription: '80W, BassUp 3.0, IPX7, 24-hour battery, PartyCast 2.0',
+    specs: {
+      'Output Power': '80W',
+      'Waterproof': 'IPX7',
+      'Battery Life': 'Up to 24 hours',
+      'BassUp 3.0': 'Yes',
+      'PartyCast 2.0': 'Sync up to 100 speakers',
+      'Bluetooth': '5.3',
+      'Charging': 'USB-C',
+      'Weight': '3.8kg'
+    },
+    variants: [],
+    tags: ['speaker', 'anker', 'soundcore', 'boom', 'outdoor', 'bass', 'waterproof', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '4.5kg' },
+    warranty: '18-Month Anker Warranty', returnPolicy: '30-day free returns',
+    dateAdded: '2024-10-10'
+  })
+
+];
+
+// Get all products
+function getAllProducts() {
+  return products;
+}
+
+// Get product by ID
+function getProductById(id) {
+  return products.find((product) => product.id === id) || null;
+}
+
+// Get product by slug
+function getProductBySlug(slug) {
+  return products.find((product) => product.slug === slug) || null;
+}
+
+// Get products by category
+function getProductsByCategory(category) {
+  return products.filter((product) => product.category === category);
+}
+
+// Get featured products (for homepage)
+function getFeaturedProducts(limit = 8) {
+  return products.filter((product) => product.isFeatured).slice(0, limit);
+}
+
+// Get best sellers (with category diversity and top review prioritization)
+function getBestSellers(limit = 8) {
+  const best = products
+    .filter((product) => product.isBestSeller)
+    .sort((a, b) => (b.reviewCount || 0) - (a.reviewCount || 0));
+  const selected = [];
+  const categoriesSeen = new Set();
+  
+  // First pass: 1 top best seller from each distinct category
+  for (const product of best) {
+    if (!categoriesSeen.has(product.category)) {
+      selected.push(product);
+      categoriesSeen.add(product.category);
+      if (selected.length >= limit) return selected;
+    }
+  }
+  // Second pass: fill remaining slots with highest-reviewed best sellers
+  for (const product of best) {
+    if (!selected.includes(product)) {
+      selected.push(product);
+      if (selected.length >= limit) return selected;
+    }
+  }
+  return selected.slice(0, limit);
+}
+
+// Get new arrivals (with category diversity and recency prioritization)
+function getNewArrivals(limit = 8) {
+  const newProds = products
+    .filter((product) => product.isNew)
+    .sort((a, b) => new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0));
+  const selected = [];
+  const categoriesSeen = new Set();
+  
+  // First pass: 1 newest arrival from each distinct category
+  for (const product of newProds) {
+    if (!categoriesSeen.has(product.category)) {
+      selected.push(product);
+      categoriesSeen.add(product.category);
+      if (selected.length >= limit) return selected;
+    }
+  }
+  // Second pass: fill remaining slots with newest items
+  for (const product of newProds) {
+    if (!selected.includes(product)) {
+      selected.push(product);
+      if (selected.length >= limit) return selected;
+    }
+  }
+  return selected.slice(0, limit);
+}
+
+// Get on-sale products
+function getOnSale(limit = 8) {
+  return products.filter((product) => product.discount > 0).slice(0, limit);
+}
+
+// Get related products (same category, exclude self)
+function getRelatedProducts(productId, limit = 4) {
+  const product = getProductById(productId);
+  if (!product) return [];
+  return products
+    .filter((item) => item.category === product.category && item.id !== productId)
+    .slice(0, limit);
+}
+
+// Search products by query
+function searchProducts(query) {
+  const normalizedQuery = String(query ?? '').toLowerCase().trim();
+  if (!normalizedQuery) return [];
+  return products.filter((product) =>
+    product.name.toLowerCase().includes(normalizedQuery)
+    || product.brand.toLowerCase().includes(normalizedQuery)
+    || product.category.toLowerCase().includes(normalizedQuery)
+    || product.tags.some((tag) => tag.includes(normalizedQuery))
+    || product.description.toLowerCase().includes(normalizedQuery)
+  );
+}
+
+// Filter and sort products
+function filterProducts({ category, minPrice, maxPrice, brand, minRating, onSale, isNew, sort } = {}) {
+  let result = [...products];
+  if (category && category !== 'all') result = result.filter((product) => product.category === category);
+  if (minPrice !== undefined) result = result.filter((product) => product.price >= minPrice);
+  if (maxPrice !== undefined) result = result.filter((product) => product.price <= maxPrice);
+  if (brand) result = result.filter((product) => product.brand.toLowerCase() === brand.toLowerCase());
+  if (minRating !== undefined) result = result.filter((product) => product.rating >= minRating);
+  if (onSale) result = result.filter((product) => product.discount > 0);
+  if (isNew) result = result.filter((product) => product.isNew);
+
+  switch (sort) {
+    case 'price-asc': result.sort((a, b) => a.price - b.price); break;
+    case 'price-desc': result.sort((a, b) => b.price - a.price); break;
+    case 'rating': result.sort((a, b) => b.rating - a.rating); break;
+    case 'newest': result.sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded)); break;
+    case 'popular': result.sort((a, b) => b.reviewCount - a.reviewCount); break;
+    case 'discount': result.sort((a, b) => b.discount - a.discount); break;
+    default: result.sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured));
+  }
+  return result;
+}
+
+// Get all unique brands
+function getAllBrands() {
+  return [...new Set(products.map((product) => product.brand))].sort();
+}
+
+// Get all unique categories
+function getAllCategories() {
+  return [...new Set(products.map((product) => product.category))];
+}
+
+// Get price range
+function getPriceRange() {
+  const prices = products.map((product) => product.price);
+  return { min: Math.min(...prices), max: Math.max(...prices) };
+}
+
+// Paginate results
+function paginate(array, page = 1, perPage = 12) {
+  const safePerPage = Math.max(1, Math.floor(Number(perPage) || 12));
+  const total = array.length;
+  const totalPages = Math.ceil(total / safePerPage);
+  const safePage = Math.max(1, Math.floor(Number(page) || 1));
+  const start = (safePage - 1) * safePerPage;
+  const end = start + safePerPage;
+  return {
+    data: array.slice(start, end),
+    page: safePage,
+    perPage: safePerPage,
+    total,
+    totalPages,
+    hasNext: safePage < totalPages,
+    hasPrev: safePage > 1
+  };
+}
+
+const ZigvinProducts = {
+  getAllProducts,
+  getProductById,
+  getProductBySlug,
+  getProductsByCategory,
+  getFeaturedProducts,
+  getBestSellers,
+  getNewArrivals,
+  getOnSale,
+  getRelatedProducts,
+  searchProducts,
+  filterProducts,
+  getAllBrands,
+  getAllCategories,
+  getPriceRange,
+  paginate
+};
+
+export {
+  products,
+  getAllProducts,
+  getProductById,
+  getProductBySlug,
+  getProductsByCategory,
+  getFeaturedProducts,
+  getBestSellers,
+  getNewArrivals,
+  getOnSale,
+  getRelatedProducts,
+  searchProducts,
+  filterProducts,
+  getAllBrands,
+  getAllCategories,
+  getPriceRange,
+  paginate
+};
+export default products;
+
+if (typeof window !== 'undefined') window.ZigvinProducts = ZigvinProducts;

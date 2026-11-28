@@ -1,0 +1,203 @@
+import { getCartCount, getCartTotal, getWishlistCount, getUser, setStorageItem } from '../core/store.js';
+import { formatPrice, getUserCurrency, CURRENCY_SYMBOLS } from '../core/utils.js';
+import { initSearch } from './search.js';
+import { initCartDrawer } from './cart-drawer.js';
+import { initQuickViewModal } from './modal.js';
+import { showToast } from './toast.js';
+import { initCurrencySelector } from './currency-selector.js';
+
+const initNavbar = () => {
+  const header = document.querySelector('#site-header');
+  const sticky = document.querySelector('.main-nav');
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const closeButton = document.querySelector('[data-menu-close]');
+  const drawer = document.querySelector('#mobile-drawer');
+  const overlay = document.querySelector('#mobile-drawer-overlay');
+
+  const updateBadges = () => {
+    const cartCount = getCartCount();
+    const wishlistCount = getWishlistCount();
+    document.querySelectorAll('[data-cart-count], .cart-badge').forEach((badge) => {
+      badge.textContent = String(cartCount);
+      badge.hidden = cartCount === 0;
+      badge.style.display = cartCount === 0 ? 'none' : 'flex';
+    });
+    document.querySelectorAll('[data-wishlist-count], .wishlist-badge').forEach((badge) => {
+      badge.textContent = String(wishlistCount);
+      badge.hidden = wishlistCount === 0;
+      badge.style.display = wishlistCount === 0 ? 'none' : 'flex';
+    });
+    document.querySelectorAll('[data-cart-total], .cart-total').forEach((total) => {
+      total.textContent = formatPrice(getCartTotal());
+    });
+  };
+
+
+  const updateNavbarUserState = () => {
+    const accountEl = document.querySelector('.navbar-account');
+    if (!accountEl) return;
+    const user = getUser();
+    accountEl.replaceChildren();
+    accountEl.classList.add('navbar-account');
+    accountEl.href = user ? 'account.html' : 'login.html';
+    accountEl.setAttribute('aria-label', user ? `Account for ${user.firstName || 'member'}` : 'Sign in to your account');
+    if (user) {
+      const avatar = document.createElement('span');
+      avatar.className = 'nav-avatar';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = `${user.firstName?.[0] || 'Z'}${user.lastName?.[0] || ''}`.toUpperCase();
+      accountEl.append(avatar);
+      const copy = document.createElement('span');
+      copy.className = 'nav-account-text';
+      const greeting = document.createElement('span'); greeting.className = 'nav-account-greeting'; greeting.textContent = `Hello, ${user.firstName || 'Member'}`;
+      const sub = document.createElement('span'); sub.className = 'nav-account-sub'; sub.textContent = 'Account & Orders';
+      copy.append(greeting, sub); accountEl.append(copy);
+    } else {
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('viewBox', '0 0 24 24'); icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
+      accountEl.append(icon);
+      const copy = document.createElement('span'); copy.className = 'nav-account-text';
+      const greeting = document.createElement('span'); greeting.className = 'nav-account-greeting'; greeting.textContent = 'Hello, Sign In';
+      const sub = document.createElement('span'); sub.className = 'nav-account-sub'; sub.textContent = 'Account & Orders';
+      copy.append(greeting, sub); accountEl.append(copy);
+    }
+    const mobileUser = document.querySelector('[data-mobile-user]');
+    if (mobileUser) mobileUser.innerHTML = user
+      ? `<span class="mobile-user-greeting">Signed in as <strong>${user.firstName || 'ZIGVIN member'}</strong></span><a href="account.html">My account</a><a href="wishlist.html">Wishlist</a><a href="cart.html">Cart</a>`
+      : '<a href="login.html">Sign in</a><a href="wishlist.html">Wishlist</a><a href="cart.html">Cart</a>';
+  };
+
+  const updateCurrencyDisplay = () => {
+    const currency = getUserCurrency();
+    const symbol = CURRENCY_SYMBOLS[currency] || 'GH₵';
+    document.querySelectorAll('.nav-currency-label')
+      .forEach(el => el.textContent = symbol);
+  };
+
+  const onScroll = () => {
+    const isStuck = window.scrollY > 36;
+    sticky?.classList.toggle('is-stuck', isStuck);
+    header?.classList.toggle('is-scrolled', isStuck);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('cart:updated', updateBadges);
+  window.addEventListener('wishlist:updated', updateBadges);
+  window.addEventListener('currency:changed', () => {
+    updateCurrencyDisplay();
+    updateBadges();
+  });
+  updateBadges();
+  updateNavbarUserState();
+  updateCurrencyDisplay();
+  initCurrencySelector();
+  window.addEventListener('user:login', updateNavbarUserState);
+  window.addEventListener('user:logout', updateNavbarUserState);
+  const mobileUser = document.querySelector('[data-mobile-user]');
+  if (mobileUser) {
+    const user = getUser();
+    mobileUser.innerHTML = user
+      ? `<span class="mobile-user-greeting">Signed in as <strong>${user.firstName || 'ZIGVIN member'}</strong></span><a href="account.html">My account</a><a href="wishlist.html">Wishlist</a><a href="cart.html">Cart</a>`
+      : '<a href="login.html">Sign in</a><a href="wishlist.html">Wishlist</a><a href="cart.html">Cart</a>';
+  }
+
+  const closeDrawer = (restoreFocus = false) => {
+    drawer?.classList.remove('is-open');
+    overlay?.classList.remove('is-open');
+    drawer?.setAttribute('aria-hidden', 'true');
+    overlay?.setAttribute('aria-hidden', 'true');
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Open navigation');
+    document.body.classList.remove('drawer-open');
+    if (restoreFocus) toggle?.focus();
+  };
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    drawer?.setAttribute('aria-hidden', String(!open));
+    overlay?.setAttribute('aria-hidden', String(!open));
+    drawer?.classList.toggle('is-open', open);
+    overlay?.classList.toggle('is-open', open);
+    document.body.classList.toggle('drawer-open', open);
+    if (open) closeButton?.focus();
+  });
+  closeButton?.addEventListener('click', () => closeDrawer(true));
+  overlay?.addEventListener('click', () => closeDrawer(true));
+  drawer?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeDrawer()));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') closeDrawer(true);
+  });
+
+  const pathname = window.location.pathname.split('/').pop() || 'index.html';
+  const searchParams = new URLSearchParams(window.location.search);
+  if (pathname === 'product.html' && window.ZigvinProducts) {
+    const product = window.ZigvinProducts.getProductById(searchParams.get('id'));
+    if (product) searchParams.set('category', product.category);
+  }
+  document.querySelectorAll('.category-link').forEach((link) => {
+    const url = new URL(link.href, window.location.href);
+    const linkParams = url.searchParams;
+    const isAllLink = url.pathname.split('/').pop() === 'shop.html' && !linkParams.has('category') && !linkParams.has('new') && !linkParams.has('sale');
+    const isShopContext = pathname === 'shop.html' || pathname === 'product.html';
+    let isActive = pathname === 'index.html' && isAllLink;
+    if (isShopContext) {
+      const category = searchParams.get('category');
+      if (category) isActive = linkParams.get('category') === category;
+      else if (searchParams.get('new') === 'true') isActive = linkParams.get('new') === 'true';
+      else if (searchParams.get('sale') === 'true') isActive = linkParams.get('sale') === 'true';
+      else isActive = isAllLink;
+    }
+    if (isActive) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+
+  document.querySelectorAll('[data-category-scroll]').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.querySelector('#category-scroll')?.scrollBy({
+        left: Number(button.dataset.categoryScroll) * 240,
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  document.querySelectorAll('.newsletter-form').forEach((form) => form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const input = form.querySelector('input[type="email"]');
+    const email = input?.value.trim();
+    if (!input || !email || !input.checkValidity()) { input?.reportValidity(); return; }
+    try {
+      setStorageItem('zigvin_newsletter', email);
+      const feedback = form.parentElement.querySelector('.footer-newsletter-feedback');
+      if (feedback) feedback.textContent = 'You’re on the list. Watch your inbox.';
+      form.reset();
+      showToast('You’re subscribed to the ZIGVIN note.', 'success');
+    } catch {
+      showToast('We could not save your subscription. Please try again.', 'error');
+    }
+  }));
+  function setActiveNavLink() {
+    const page = document.body.dataset.page;
+    document.querySelectorAll('.nav-link, .category-link, .mobile-drawer-links a').forEach(link => {
+      link.classList.remove('active');
+      if (link.dataset.page === page) {
+        link.classList.add('active');
+      }
+    });
+  }
+  setActiveNavLink();
+
+  initSearch();
+  initCartDrawer();
+  initQuickViewModal();
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initNavbar, { once: true });
+} else {
+  initNavbar();
+}
+
+export default initNavbar;

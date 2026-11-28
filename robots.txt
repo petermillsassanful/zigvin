@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /tracking-server/
+Disallow: /js/core/
+Disallow: /js/data/
+
+Sitemap: https://zigvin.com/sitemap.xml
+

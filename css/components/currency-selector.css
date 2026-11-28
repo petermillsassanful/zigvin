@@ -1,0 +1,623 @@
+/* ==========================================================================
+   Currency Selector — ZIGVIN
+   Component: currency-selector.css
+   Covers: utility-bar trigger, mobile drawer row, modal dialog, chips, list
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. UTILITY BAR TRIGGER BUTTON
+   -------------------------------------------------------------------------- */
+
+.currency-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: var(--text-xs, 11px);
+  font-family: inherit;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity var(--transition-fast, 0.15s ease);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.currency-trigger:hover,
+.currency-trigger:focus {
+  opacity: 1;
+  color: #fff;
+}
+
+.currency-trigger:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Chevron icon inside trigger */
+.currency-trigger .currency-trigger-chevron {
+  width: 10px;
+  height: 10px;
+  opacity: 0.7;
+  flex-shrink: 0;
+  transition: opacity var(--transition-fast, 0.15s ease);
+}
+
+.currency-trigger:hover .currency-trigger-chevron {
+  opacity: 1;
+}
+
+/* Flag emoji & code label */
+.currency-trigger-flag {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.currency-trigger-code {
+  font-size: var(--text-xs, 11px);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. MOBILE DRAWER — CURRENCY ROW
+   -------------------------------------------------------------------------- */
+
+.mobile-currency-row {
+  padding: 14px var(--container-padding, 20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobile-currency-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: var(--text-sm, 13px);
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  gap: 10px;
+}
+
+.mobile-currency-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.mobile-currency-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-currency-flag {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.mobile-currency-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.mobile-currency-code {
+  font-weight: 600;
+  font-size: var(--text-sm, 13px);
+}
+
+.mobile-currency-name {
+  font-size: var(--text-xs, 11px);
+  opacity: 0.65;
+}
+
+.mobile-currency-chevron {
+  width: 14px;
+  height: 14px;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. CURRENCY MODAL — DIALOG ELEMENT
+   -------------------------------------------------------------------------- */
+
+#currency-modal {
+  /* Reset native <dialog> defaults */
+  all: unset;
+
+  /* Full-screen overlay */
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  /* Centre the panel */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Semi-transparent backdrop (fallback; ::backdrop also set below) */
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Hidden state — toggled by JS adding/removing [open] or a utility class */
+#currency-modal:not([open]) {
+  display: none;
+}
+
+/* Native backdrop pseudo-element */
+#currency-modal::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* Fallback backdrop element for browsers without ::backdrop support */
+.currency-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+
+/* --------------------------------------------------------------------------
+   4. MODAL PANEL
+   -------------------------------------------------------------------------- */
+
+.currency-modal-panel {
+  background: #fff;
+  border-radius: var(--radius-md, 12px);
+  max-width: 480px;
+  width: calc(100% - 32px);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg, 0 24px 64px rgba(0, 0, 0, 0.18));
+  overflow: hidden;
+  animation: currency-slide-up 0.2s ease both;
+  position: relative;
+  z-index: 10000;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. MODAL HEADER
+   -------------------------------------------------------------------------- */
+
+.currency-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.currency-modal-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.currency-modal-header h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: #111;
+  line-height: 1.2;
+}
+
+.currency-rates-info {
+  font-size: 11px;
+  color: #888;
+  line-height: 1.3;
+}
+
+.currency-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  flex-shrink: 0;
+  transition: background var(--transition-fast, 0.15s ease),
+              color var(--transition-fast, 0.15s ease);
+}
+
+.currency-modal-close:hover {
+  background: #f5f5f5;
+  color: #111;
+}
+
+.currency-modal-close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.currency-modal-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. SEARCH INPUT
+   -------------------------------------------------------------------------- */
+
+.currency-modal-search {
+  padding: 14px 16px 10px;
+  flex-shrink: 0;
+}
+
+.currency-modal-search input {
+  display: block;
+  width: 100%;
+  height: 40px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #111;
+  background: #fafafa;
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast, 0.15s ease),
+              background var(--transition-fast, 0.15s ease);
+}
+
+.currency-modal-search input::placeholder {
+  color: #aaa;
+}
+
+.currency-modal-search input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: #fff;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. SECTION LABEL
+   -------------------------------------------------------------------------- */
+
+.currency-section-label {
+  display: block;
+  padding: 8px 20px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  flex-shrink: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. POPULAR CURRENCY CHIPS
+   -------------------------------------------------------------------------- */
+
+.currency-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 16px 14px;
+  flex-shrink: 0;
+}
+
+.currency-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: 1.5px solid #e0e0e0;
+  background: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  color: #333;
+  cursor: pointer;
+  transition: border-color var(--transition-fast, 0.15s ease),
+              background var(--transition-fast, 0.15s ease),
+              color var(--transition-fast, 0.15s ease);
+  line-height: 1;
+}
+
+.currency-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: #fafafa;
+}
+
+.currency-chip:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.currency-chip.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+
+/* --------------------------------------------------------------------------
+   9. SCROLLABLE CURRENCY LIST
+   -------------------------------------------------------------------------- */
+
+.currency-list {
+  overflow-y: auto;
+  flex-grow: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Custom thin scrollbar (WebKit) */
+.currency-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.currency-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.currency-list::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 4px;
+}
+
+.currency-list::-webkit-scrollbar-thumb:hover {
+  background: #bbb;
+}
+
+
+/* --------------------------------------------------------------------------
+   10. CURRENCY LIST ITEMS
+   -------------------------------------------------------------------------- */
+
+.currency-list-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  text-align: left;
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background var(--transition-fast, 0.15s ease);
+  box-sizing: border-box;
+}
+
+.currency-list-item:hover {
+  background: #f7f7f7;
+}
+
+.currency-list-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.currency-list-item.is-active {
+  background: #f0f7ff;
+}
+
+/* Flag column */
+.cli-flag {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 26px;
+  text-align: center;
+}
+
+/* Code + name stack */
+.cli-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cli-code {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111;
+  line-height: 1.2;
+}
+
+.cli-name {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Rate column (pushed right by auto margin) */
+.cli-rate {
+  margin-left: auto;
+  font-size: 11px;
+  color: #999;
+  flex-shrink: 0;
+  padding-left: 8px;
+  white-space: nowrap;
+}
+
+/* Active checkmark */
+.currency-list-item .cli-check {
+  margin-left: 8px;
+  color: var(--color-primary);
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.currency-list-item:not(.is-active) .cli-check {
+  display: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   11. NO-RESULTS STATE
+   -------------------------------------------------------------------------- */
+
+.currency-no-results {
+  padding: 32px 20px;
+  text-align: center;
+  color: #aaa;
+  font-size: 13px;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. KEYFRAME ANIMATIONS
+   -------------------------------------------------------------------------- */
+
+@keyframes currency-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes currency-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Fade-in for the backdrop overlay itself */
+#currency-modal {
+  animation: currency-fade-in 0.15s ease both;
+}
+
+#currency-modal:not([open]) {
+  animation: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   13. RESPONSIVE — MOBILE BOTTOM SHEET (max-width: 640px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  #currency-modal {
+    align-items: flex-end;
+    justify-content: stretch;
+  }
+
+  .currency-modal-panel {
+    max-width: 100%;
+    width: 100%;
+    max-height: 90vh;
+    border-radius: 16px 16px 0 0;
+    animation: currency-slide-up-sheet 0.25s ease both;
+  }
+
+  @keyframes currency-slide-up-sheet {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .currency-modal-header {
+    padding: 16px 20px 14px;
+  }
+
+  /* Drag handle hint */
+  .currency-modal-panel::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    background: #ddd;
+    border-radius: 2px;
+    margin: 10px auto 0;
+    flex-shrink: 0;
+  }
+
+  .currency-chips {
+    padding-bottom: 10px;
+  }
+
+  .currency-list-item {
+    padding: 12px 20px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   14. REDUCED MOTION
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .currency-modal-panel,
+  #currency-modal {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. CHECKOUT CURRENCY PAYMENT NOTICE
+   -------------------------------------------------------------------------- */
+
+.currency-payment-notice {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 3px solid #2563eb;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #334155;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.currency-payment-notice[hidden] {
+  display: none !important;
+}
+
+.currency-payment-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #2563eb;
+  width: 16px;
+  height: 16px;
+}
+
+.currency-payment-notice strong {
+  color: #0f172a;
+}

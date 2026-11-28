@@ -1,0 +1,9 @@
+.DS_Store
+*.bak
+.vercel
+node_modules/
+tracking-server/node_modules/
+tracking-server/.env
+tracking-server/orders-db.json
+tracking-server/subscribers-db.json
+

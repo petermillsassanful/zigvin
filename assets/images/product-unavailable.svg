@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Product image unavailable">
+  <rect width="400" height="400" rx="32" fill="#f5f5f5"/>
+  <circle cx="200" cy="186" r="86" fill="#fff" stroke="#e0e0e0" stroke-width="5"/>
+  <path d="M151 174h98a14 14 0 0 1 14 14v57a14 14 0 0 1-14 14h-98a14 14 0 0 1-14-14v-57a14 14 0 0 1 14-14Z" fill="none" stroke="#aaa" stroke-width="9" stroke-linejoin="round"/>
+  <path d="m156 242 29-31 22 22 16-17 35 34" fill="none" stroke="#aaa" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="225" cy="197" r="8" fill="#e8192c"/>
+  <text x="200" y="321" text-anchor="middle" fill="#888" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">ZIGVIN PRODUCT</text>
+</svg>

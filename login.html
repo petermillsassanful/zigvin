@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your ZIGVIN account to track orders, manage your wishlist and access exclusive deals.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#E8192C">
+<link rel="canonical" href="login.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZIGVIN">
+<meta property="og:title" content="Sign In | ZIGVIN">
+<meta property="og:description" content="Sign in to your ZIGVIN account.">
+<meta property="og:image" content="assets/images/og-image.svg">
+<meta property="og:url" content="login.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sign In | ZIGVIN">
+<meta name="twitter:description" content="Sign in to your ZIGVIN account.">
+<link rel="icon" type="image/svg+xml" href="assets/images/zigvin-mark.svg">
+  <meta name="theme-color" content="#ffffff">
+  <title>Sign In | ZIGVIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- CSS: Global -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <!-- CSS: Components -->
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/currency-selector.css">
+  <link rel="stylesheet" href="css/components/cart-drawer.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/cards.css">
+  <link rel="stylesheet" href="css/components/badge.css">
+  <link rel="stylesheet" href="css/components/forms.css">
+  <link rel="stylesheet" href="css/components/modal.css">
+  <link rel="stylesheet" href="css/components/toast.css">
+  <link rel="stylesheet" href="css/components/breadcrumb.css">
+  <!-- CSS: Page-specific -->
+  <link rel="stylesheet" href="css/pages/auth.css">
+</head><body class="auth-body" data-page="login"><a class="skip-link" href="#main-content">Skip to main content</a><header class="auth-topbar"><a class="auth-wordmark" href="index.html" aria-label="ZIGVIN home"><img class="brand-logo" src="assets/images/logo.png" alt="ZIGVIN - your shop Partner"></a><p>Need help? <a href="mailto:support@zigvin.com">support@zigvin.com</a></p></header><main id="main-content" class="auth-layout"><aside class="auth-brand-panel"><span class="auth-ghost" aria-hidden="true">ZIGVIN</span><div class="auth-brand-content"><a class="auth-panel-logo" href="index.html" aria-label="ZIGVIN home"><img class="brand-logo" src="assets/images/logo-white.png" alt="ZIGVIN - your shop Partner"></a><h1>Electronics for every need.</h1><p class="auth-brand-copy">Shop the latest headphones, laptops, smartwatches and more. Exclusive deals for members.</p><ul class="auth-trust-list"><li><span aria-hidden="true"></span>Free shipping on orders over GH₵ 500</li><li><span aria-hidden="true"></span>30-day hassle-free returns</li><li><span aria-hidden="true"></span>Exclusive member deals and early access</li></ul><div class="auth-product-markers" aria-hidden="true"><span>◆</span><span>◉</span><span>▲</span><span>⌘</span></div><p class="auth-product-count">10,000+ products</p></div></aside><section class="auth-form-panel"><div class="auth-form-wrap"><p class="auth-eyebrow">YOUR ZIGVIN ACCOUNT</p><h2>Welcome back</h2><p class="auth-subtitle">Sign in to your ZIGVIN account</p><form class="auth-form" id="login-form" novalidate><div class="form-group"><label class="form-label" for="login-email">Email Address</label><input class="form-input" id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div><div class="form-group"><label class="form-label" for="login-password">Password</label><div class="password-field"><input class="form-input" id="login-password" name="password" type="password" placeholder="Your password" autocomplete="current-password" required><button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div><div class="auth-options"><label><input class="form-checkbox" type="checkbox" id="remember-me"> Remember me</label><a href="#" id="forgot-password-link">Forgot password?</a></div><button class="btn btn-primary btn-xl btn-block auth-submit" type="submit">Sign In</button><p class="auth-feedback" id="login-feedback" role="alert" aria-live="polite"></p></form>
+<!-- Forgot password inline panel -->
+<div id="forgot-panel" hidden style="margin-top:24px;padding:20px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:#fafafa">
+  <h3 style="margin:0 0 8px;font-size:1rem">Reset your password</h3>
+  <p style="margin:0 0 14px;font-size:.875rem;color:#666">Enter your account email and we'll reset your password instantly (this is a local demo — no email is sent).</p>
+  <form id="forgot-form" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="forgot-email">Email Address</label>
+      <input class="form-input" id="forgot-email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="forgot-new-password">New Password</label>
+      <input class="form-input" id="forgot-new-password" type="password" placeholder="Choose a new password" autocomplete="new-password" required minlength="6">
+    </div>
+    <div style="display:flex;gap:10px;margin-top:4px">
+      <button class="btn btn-primary" type="submit">Reset Password</button>
+      <button class="btn btn-ghost" type="button" id="forgot-cancel">Cancel</button>
+    </div>
+    <p class="auth-feedback" id="forgot-feedback" role="alert" aria-live="polite"></p>
+  </form>
+</div><p class="auth-switch">Don’t have an account? <a href="register.html">Create one <span aria-hidden="true">→</span></a></p><p class="auth-demo-note">Demo access: demo@zigvin.com · zigvin123</p></div></section></main><div id="toast-container" aria-live="polite" aria-atomic="false"></div><script type="module" src="js/pages/auth.js"></script><script type="module" src="js/components/polish.js"></script>  <script type="module" src="js/components/search.js"></script>
+  <script type="module" src="js/components/modal.js"></script>
+</body></html>
