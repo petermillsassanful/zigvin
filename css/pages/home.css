@@ -188,22 +188,23 @@
 .category-card:hover .category-art { transform: translateY(-5px) scale(1.035); }
 .category-browse { position: relative; z-index: 2; gap: 8px; border-radius: var(--radius-full); font-weight: 600; }
 .category-card--earphones { grid-column: 1; grid-row: 1; background: #111; }
-.category-card--earphones .category-art { right: 0; bottom: 0; width: clamp(170px, 19vw, 240px); height: 100%; object-fit: contain; object-position: right bottom; filter: none !important; }
+.category-card--earphones .category-art { right: -4px; bottom: 0; width: clamp(180px, 20vw, 250px); height: 100%; object-fit: contain; object-position: right bottom; filter: none !important; }
 .category-card--watch { grid-column: 2; grid-row: 1; color: #111; background: #F5C518; }
 .category-card--watch .category-browse { color: #111; background: #fff; }
-.category-card--watch .category-art { right: -8px; bottom: -8px; width: clamp(155px, 17vw, 215px); height: auto; filter: none !important; box-shadow: none !important; }
+.category-card--watch .category-art { right: -22px; top: 50%; transform: translateY(-50%); width: clamp(165px, 18.5vw, 225px); height: auto; filter: none !important; box-shadow: none !important; }
+.category-card--watch:hover .category-art { transform: translateY(calc(-50% - 5px)) scale(1.035); }
 .category-card--laptop { grid-column: 3 / span 2; grid-row: 1; background: var(--color-primary); }
 .category-card--laptop .category-browse { color: var(--color-primary); background: #fff; }
-.category-card--laptop .category-art { right: 0; bottom: 0; width: clamp(230px, 26vw, 360px); height: auto; filter: none !important; }
-.category-card--console { grid-column: 1 / span 2; grid-row: 2; color: #111; background: #fff; box-shadow: var(--shadow-md); }
+.category-card--laptop .category-art { right: -4px; bottom: -4px; width: clamp(240px, 27vw, 375px); height: auto; filter: none !important; }
+.category-card--console { grid-column: 1 / span 2; grid-row: 2; color: #111; background: linear-gradient(105deg, #EFEFEF 0%, #F7F7F7 55%, #FFFFFF 100%); box-shadow: 0 2px 12px rgba(17,17,17,.04); }
 .category-card--console .category-browse { color: #fff; background: var(--color-primary); }
-.category-card--console .category-art { right: 15px; bottom: 0; width: clamp(210px, 24vw, 320px); height: auto; filter: none !important; }
+.category-card--console .category-art { right: 12px; bottom: 0; width: clamp(220px, 25vw, 330px); height: auto; filter: none !important; }
 .category-card--vr { grid-column: 3; grid-row: 2; background: #22C55E; }
 .category-card--vr .category-browse { color: #16A34A; background: #fff; }
-.category-card--vr .category-art { right: 0; bottom: 0; width: clamp(170px, 19vw, 240px); height: 100%; object-fit: cover; object-position: right top; filter: none !important; }
+.category-card--vr .category-art { right: -8px; bottom: 0; width: clamp(185px, 21vw, 260px); height: 100%; object-fit: cover; object-position: center top; filter: none !important; }
 .category-card--speaker { grid-column: 4; grid-row: 2; background: #3B82F6; }
 .category-card--speaker .category-browse { color: #2563EB; background: #fff; }
-.category-card--speaker .category-art { right: 0; bottom: 0; width: clamp(120px, 13.5vw, 175px); height: auto; filter: none !important; }
+.category-card--speaker .category-art { right: -10px; bottom: -14px; width: clamp(180px, 20.5vw, 255px); height: auto; filter: none !important; }
 .category-iphone-banner {
   background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
   grid-column: 1 / -1;
@@ -703,6 +704,9 @@
   .category-card--earphones, .category-card--watch, .category-card--laptop, .category-card--console, .category-card--vr, .category-card--speaker { grid-column: 1; min-height: 210px; }
   .category-card { padding: 24px; }
   .category-type { font-size: 2.2rem; }
+  .category-card--watch .category-art { width: clamp(140px, 38vw, 185px); right: -12px; }
+  .category-card--laptop .category-art, .category-card--console .category-art { width: clamp(185px, 52vw, 260px); }
+  .category-card--speaker .category-art { width: clamp(145px, 38vw, 195px); right: -6px; bottom: -10px; }
   .section-header { align-items: flex-start; }
   .section-subtitle { max-width: 260px; }
   .products-scroll-row .product-card { min-width: min(78vw, 310px); }
