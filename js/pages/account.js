@@ -107,25 +107,7 @@ function init(){renderUser();renderOrders();renderWishlist();renderAddresses();r
    } catch (_) {}
  });
  if($('#pref-language')){$('#pref-language').addEventListener('change',()=>{const prefs=safeParse('zigvin_preferences',{});prefs.language=$('#pref-language').value;setStorageItem('zigvin_preferences',JSON.stringify(prefs));});}
- $('#download-data').addEventListener('click',()=>{
-  const user=currentUser();
-  const exportData={
-    exportedAt:new Date().toISOString(),
-    profile:{firstName:user.firstName,lastName:user.lastName,email:user.email,phone:user.phone||''},
-    orders:safeParse('zigvin_orders',[]).filter(o=>o.userEmail?.toLowerCase()===user.email?.toLowerCase()),
-    wishlist:safeParse('zigvin_wishlist',[]),
-    addresses:safeParse('zigvin_addresses',[]),
-    preferences:safeParse('zigvin_preferences',{})
-  };
-  const blob=new Blob([JSON.stringify(exportData,null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement('a');
-  link.href=url;
-  link.download=`zigvin-data-${user.email||'export'}.json`;
-  document.body.appendChild(link);link.click();document.body.removeChild(link);
-  URL.revokeObjectURL(url);
-  showToast('Your data has been downloaded','success');
-});$('#delete-account').addEventListener('click',()=>showModal($('#delete-modal'),$('#delete-account')));$('#confirm-delete').addEventListener('click',()=>{clearStoredData();window.dispatchEvent(new CustomEvent('user:logout'));showToast('Account data deleted','success');window.setTimeout(()=>location.href='index.html',700);});
+ $('#delete-account').addEventListener('click',()=>showModal($('#delete-modal'),$('#delete-account')));$('#confirm-delete').addEventListener('click',()=>{clearStoredData();window.dispatchEvent(new CustomEvent('user:logout'));showToast('Account data deleted','success');window.setTimeout(()=>location.href='index.html',700);});
  $('#add-address').addEventListener('click',()=>{setAddressFields();showModal($('#address-modal'),$('#add-address'));});$('#address-form').addEventListener('submit',event=>{event.preventDefault();let addresses=getAddresses();const id=$('#address-edit-id').value||`addr-${Date.now()}`;const isDefault=$('#address-default').checked||!addresses.length;addresses=addresses.map(item=>({...item,isDefault:isDefault?false:item.isDefault}));const address={id,fullName:$('#address-name').value.trim(),phone:$('#address-phone').value.trim(),street:$('#address-street').value.trim(),apartment:$('#address-apartment').value.trim(),city:$('#address-city').value.trim(),region:$('#address-region').value.trim(),postal:$('#address-postal').value.trim(),country:$('#address-country').value.trim(),isDefault};const index=addresses.findIndex(item=>item.id===id);if(index>=0)addresses[index]=address;else addresses.push(address);setStorageItem('zigvin_addresses',JSON.stringify(addresses));closeModal($('#address-modal'));renderAddresses();showToast('Address saved','success');});
  $$('.account-modal').forEach(modal=>{modal.querySelectorAll('[data-close-modal]').forEach(button=>button.addEventListener('click',()=>closeModal(modal)));modal.addEventListener('click',event=>{if(event.target===modal)closeModal(modal);});});document.addEventListener('keydown',event=>{const modal=$('.account-modal.active');if(!modal)return;if(event.key==='Escape'){closeModal(modal);return;}if(event.key==='Tab'){const focusable=$$('button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href]',modal).filter(node=>node.offsetParent!==null);if(!focusable.length)return;const first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
 }
