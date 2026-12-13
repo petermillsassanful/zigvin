@@ -257,8 +257,8 @@
 
 /* ── 15. GENERAL — tap target minimum size (HCI) ─────────────────── */
 @media (max-width: 768px) {
-  /* Every interactive element should be at least 44×44px */
-  .btn, button, a.btn, input[type="submit"] {
+  /* Primary action controls keep at least 44px tap height without distorting circular icon/swatch buttons */
+  .btn, a.btn, input[type="submit"] {
     min-height: 44px;
   }
   /* Prevent zoom on input focus (iOS) */

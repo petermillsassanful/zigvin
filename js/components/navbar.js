@@ -163,19 +163,32 @@ const initNavbar = () => {
     });
   });
 
-  document.querySelectorAll('.newsletter-form').forEach((form) => form.addEventListener('submit', (event) => {
+  document.querySelectorAll('.newsletter-form').forEach((form) => form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const input = form.querySelector('input[type="email"]');
     const email = input?.value.trim();
     if (!input || !email || !input.checkValidity()) { input?.reportValidity(); return; }
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn?.textContent;
+    if (submitBtn) { submitBtn.textContent = 'Sending...'; submitBtn.disabled = true; }
     try {
+      const apiBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? 'http://localhost:3001'
+        : '';
+      await fetch(`${apiBase}/api/newsletter/subscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      }).catch(() => {});
       setStorageItem('zigvin_newsletter', email);
       const feedback = form.parentElement.querySelector('.footer-newsletter-feedback');
-      if (feedback) feedback.textContent = 'You’re on the list. Watch your inbox.';
+      if (feedback) feedback.textContent = 'You’re on the list. Check your inbox for 10% off!';
       form.reset();
-      showToast('You’re subscribed to the ZIGVIN note.', 'success');
+      showToast('You’re subscribed! Check your inbox.', 'success');
     } catch {
       showToast('We could not save your subscription. Please try again.', 'error');
+    } finally {
+      if (submitBtn) { submitBtn.textContent = originalText; submitBtn.disabled = false; }
     }
   }));
   function setActiveNavLink() {

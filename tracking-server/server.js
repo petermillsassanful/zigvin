@@ -260,7 +260,7 @@ app.put('/api/orders/status', (req, res) => {
   
   // Simple admin key protection
   const validAdminKey = process.env.ZIGVIN_ADMIN_KEY || 'zigvin-admin-2024';
-  if (adminKey !== 'zigvin-admin-2024' && adminKey !== validAdminKey) {
+  if (adminKey !== validAdminKey) {
     return res.status(401).json({ 
       success: false, 
       message: 'Unauthorized' 
@@ -334,7 +334,7 @@ app.put('/api/orders/status', (req, res) => {
 app.get('/api/orders/all', (req, res) => {
   const { adminKey } = req.query;
   const validAdminKey = process.env.ZIGVIN_ADMIN_KEY || 'zigvin-admin-2024';
-  if (adminKey !== 'zigvin-admin-2024' && adminKey !== validAdminKey) {
+  if (adminKey !== validAdminKey) {
     return res.status(401).json({ 
       success: false, message: 'Unauthorized' 
     });
@@ -349,6 +349,7 @@ app.get('/api/orders/all', (req, res) => {
 
 // ─── Welcome email HTML template ────────────────────────────────────────────
 function getWelcomeEmailHtml(email) {
+  const siteUrl = (process.env.SITE_URL || 'https://zigvin.vercel.app').replace(/\/+$/, '');
   return `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -395,7 +396,7 @@ function getWelcomeEmailHtml(email) {
           <!-- CTA -->
           <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:32px;">
             <tr><td align="center">
-              <a href="http://127.0.0.1:5504/shop.html" style="display:inline-block;padding:16px 48px;background:#E8192C;color:#fff;font-size:16px;font-weight:700;text-decoration:none;border-radius:50px;">
+              <a href="${siteUrl}/shop.html" style="display:inline-block;padding:16px 48px;background:#E8192C;color:#fff;font-size:16px;font-weight:700;text-decoration:none;border-radius:50px;">
                 Start Shopping with 10% Off →
               </a>
             </td></tr>
