@@ -22,5 +22,6 @@ curl http://localhost:3001/api/orders/track?trackingNumber=ZGV-20241115-A3F9K2
 ```bash
 curl -X PUT http://localhost:3001/api/orders/status \
   -H "Content-Type: application/json" \
-  -d '{"trackingNumber":"ZGV-...", "status":"Shipped", "adminKey":"zigvin-admin-2024"}'
+  -H "x-admin-key: YOUR_ADMIN_API_KEY" \
+  -d '{"trackingNumber":"ZGV-...", "status":"Shipped"}'
 ```

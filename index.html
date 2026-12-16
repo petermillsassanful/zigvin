@@ -437,23 +437,22 @@
 
         <!-- Confirmation card — shown after successful subscribe -->
         <div class="newsletter-confirmation" id="newsletter-confirmation" hidden>
-          <div class="confirm-check-icon" aria-hidden="true">🎉</div>
-          <h3 class="confirm-heading">You're in! Check your inbox</h3>
-          <p class="confirm-email-text">We sent your welcome gift to <strong id="confirmed-email-address"></strong></p>
+          <h3 class="confirm-heading">You are subscribed. Check your inbox.</h3>
+          <p class="confirm-email-text">We sent your welcome voucher to <strong id="confirmed-email-address"></strong></p>
 
           <div class="promo-code-card">
             <span class="promo-code-label">YOUR EXCLUSIVE VOUCHER</span>
             <div class="promo-code-row">
-              <span class="promo-badge">ZIGVIN10</span>
+              <span class="promo-badge" id="welcome-promo-badge">Check email</span>
               <button type="button" class="copy-promo-btn" id="copy-promo-btn">Copy Code</button>
             </div>
-            <p class="promo-code-note">10% off your entire first order — applied at checkout</p>
+            <p class="promo-code-note">10% off your first order at checkout</p>
           </div>
 
           <ul class="confirm-benefits" aria-label="What you'll receive">
-            <li><span aria-hidden="true">⚡</span> Daily Flash Deals</li>
-            <li><span aria-hidden="true">🎧</span> New Tech Releases</li>
-            <li><span aria-hidden="true">🏷️</span> VIP Member-Only Pricing</li>
+            <li>Daily Flash Deals</li>
+            <li>New Tech Releases</li>
+            <li>VIP Member-Only Pricing</li>
           </ul>
 
           <a href="shop.html" class="btn btn-primary btn-lg confirm-cta">Start Shopping with 10% Off</a>

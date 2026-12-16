@@ -1,4 +1,5 @@
 import { getCartCount, getCartTotal, getWishlistCount, getUser, setStorageItem } from '../core/store.js';
+import { apiPost } from '../core/api.js';
 import { formatPrice, getUserCurrency, CURRENCY_SYMBOLS } from '../core/utils.js';
 import { initSearch } from './search.js';
 import { initCartDrawer } from './cart-drawer.js';
@@ -172,21 +173,22 @@ const initNavbar = () => {
     const originalText = submitBtn?.textContent;
     if (submitBtn) { submitBtn.textContent = 'Sending...'; submitBtn.disabled = true; }
     try {
-      const apiBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-        ? 'http://localhost:3001'
-        : '';
-      await fetch(`${apiBase}/api/newsletter/subscribe`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
-      }).catch(() => {});
+      await apiPost('/api/newsletter/subscribe', { email, source: 'footer' });
       setStorageItem('zigvin_newsletter', email);
       const feedback = form.parentElement.querySelector('.footer-newsletter-feedback');
-      if (feedback) feedback.textContent = 'You’re on the list. Check your inbox for 10% off!';
+      if (feedback) feedback.textContent = 'You are subscribed. Check your inbox for 10% off.';
       form.reset();
-      showToast('You’re subscribed! Check your inbox.', 'success');
-    } catch {
-      showToast('We could not save your subscription. Please try again.', 'error');
+      showToast('You are subscribed. Check your inbox.', 'success');
+    } catch (err) {
+      if (err.isNetworkError) {
+        setStorageItem('zigvin_newsletter', email);
+        const feedback = form.parentElement.querySelector('.footer-newsletter-feedback');
+        if (feedback) feedback.textContent = 'Saved locally. Check back when online.';
+        form.reset();
+        showToast('Subscription saved locally.', 'success');
+      } else {
+        showToast(err.message || 'We could not save your subscription. Please try again.', 'error');
+      }
     } finally {
       if (submitBtn) { submitBtn.textContent = originalText; submitBtn.disabled = false; }
     }

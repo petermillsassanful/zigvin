@@ -46,22 +46,18 @@
 <!-- Forgot password inline panel -->
 <div id="forgot-panel" hidden style="margin-top:24px;padding:20px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:#fafafa">
   <h3 style="margin:0 0 8px;font-size:1rem">Reset your password</h3>
-  <p style="margin:0 0 14px;font-size:.875rem;color:#666">Enter your account email and we'll reset your password instantly (this is a local demo — no email is sent).</p>
+  <p style="margin:0 0 14px;font-size:.875rem;color:#666">Enter your email address and we will send you a link to choose a new password.</p>
   <form id="forgot-form" novalidate>
     <div class="form-group">
       <label class="form-label" for="forgot-email">Email Address</label>
       <input class="form-input" id="forgot-email" type="email" placeholder="you@example.com" autocomplete="email" required>
     </div>
-    <div class="form-group">
-      <label class="form-label" for="forgot-new-password">New Password</label>
-      <input class="form-input" id="forgot-new-password" type="password" placeholder="Choose a new password" autocomplete="new-password" required minlength="6">
-    </div>
     <div style="display:flex;gap:10px;margin-top:4px">
-      <button class="btn btn-primary" type="submit">Reset Password</button>
+      <button class="btn btn-primary" type="submit">Request Reset</button>
       <button class="btn btn-ghost" type="button" id="forgot-cancel">Cancel</button>
     </div>
     <p class="auth-feedback" id="forgot-feedback" role="alert" aria-live="polite"></p>
   </form>
-</div><p class="auth-switch">Don’t have an account? <a href="register.html">Create one <span aria-hidden="true">→</span></a></p><p class="auth-demo-note">Demo access: demo@zigvin.com · zigvin123</p></div></section></main><div id="toast-container" aria-live="polite" aria-atomic="false"></div><script type="module" src="js/pages/auth.js"></script><script type="module" src="js/components/polish.js"></script>  <script type="module" src="js/components/search.js"></script>
+</div><p class="auth-switch">Don’t have an account? <a href="register.html">Create one <span aria-hidden="true">→</span></a></p></div></section></main><div id="toast-container" aria-live="polite" aria-atomic="false"></div><script type="module" src="js/pages/auth.js"></script><script type="module" src="js/components/polish.js"></script>  <script type="module" src="js/components/search.js"></script>
   <script type="module" src="js/components/modal.js"></script>
 </body></html>

@@ -1,3 +1,5 @@
+import { apiGet, apiPost } from './api.js';
+
 const readArray = (key) => {
   try {
     const value = JSON.parse(getStorageItem(key, '[]'));
@@ -24,6 +26,21 @@ export const clearStoredData = () => {
   catch { reportStorageFailure('clear', '*'); return false; }
 };
 const sameVariant = (left, right) => String(left ?? '') === String(right ?? '');
+
+let cachedUser = null;
+try {
+  const rawUser = localStorage.getItem('zigvin_user');
+  if (rawUser) {
+    const parsed = JSON.parse(rawUser);
+    if (parsed && typeof parsed === 'object' && parsed.email) {
+      cachedUser = parsed;
+    }
+  }
+} catch {
+  cachedUser = null;
+}
+
+let refreshPromise = null;
 
 const ZigvinStore = (() => {
   const getCart = () => readArray('zigvin_cart');
@@ -61,10 +78,67 @@ const ZigvinStore = (() => {
   const clearWishlist = () => saveWishlist([]);
   const getWishlistCount = () => getWishlist().length;
 
-  const getUser = () => { try { return JSON.parse(getStorageItem('zigvin_user', 'null')); } catch { return null; } };
-  const setUser = (userData) => write('zigvin_user', userData);
-  const clearUser = () => removeStorageItem('zigvin_user');
-  const isLoggedIn = () => Boolean(getUser());
+  const getUser = () => cachedUser;
+  const setUser = (userData) => {
+    if (!userData) {
+      clearUser();
+      return;
+    }
+    const safeUser = {
+      id: userData.id,
+      firstName: userData.firstName || '',
+      lastName: userData.lastName || '',
+      email: userData.email || '',
+      phone: userData.phone || '',
+      newsletterOptIn: Boolean(userData.newsletterOptIn),
+      createdAt: userData.createdAt || ''
+    };
+    cachedUser = safeUser;
+    write('zigvin_user', safeUser);
+  };
+  const clearUser = () => {
+    cachedUser = null;
+    removeStorageItem('zigvin_user');
+  };
+  const isLoggedIn = () => Boolean(cachedUser);
+
+  const refreshUser = async () => {
+    if (refreshPromise) return refreshPromise;
+    refreshPromise = (async () => {
+      try {
+        const data = await apiGet('/api/auth/me');
+        const nextUser = data?.user || null;
+        const hadUser = Boolean(cachedUser);
+        const prevEmail = cachedUser?.email || null;
+        if (nextUser) {
+          setUser(nextUser);
+          if (!hadUser || prevEmail !== nextUser.email) {
+            dispatch('user:login', cachedUser);
+          }
+        } else if (hadUser) {
+          clearUser();
+          dispatch('user:logout');
+        }
+        return cachedUser;
+      } catch {
+        return cachedUser;
+      } finally {
+        refreshPromise = null;
+      }
+    })();
+    return refreshPromise;
+  };
+
+  const logout = async () => {
+    try {
+      await apiPost('/api/auth/logout', {});
+    } catch {
+      // Clear local session cache even if the server cannot be reached
+    }
+    clearUser();
+    dispatch('user:logout');
+  };
+
   const addRecentSearch = (term) => {
     const normalized = String(term ?? '').trim();
     if (!normalized) return getRecentSearches();
@@ -73,14 +147,22 @@ const ZigvinStore = (() => {
   };
   const getRecentSearches = () => readArray('zigvin_recent_searches').filter((entry) => typeof entry === 'string');
 
-  return { getCart, saveCart, addToCart, removeFromCart, updateQuantity, clearCart, getCartCount, getCartTotal, getCartSubtotal,
+  return {
+    getCart, saveCart, addToCart, removeFromCart, updateQuantity, clearCart, getCartCount, getCartTotal, getCartSubtotal,
     getWishlist, addToWishlist, removeFromWishlist, toggleWishlist, clearWishlist, isInWishlist, getWishlistCount,
-    getUser, setUser, clearUser, isLoggedIn, addRecentSearch, getRecentSearches };
+    getUser, setUser, clearUser, isLoggedIn, refreshUser, logout, addRecentSearch, getRecentSearches
+  };
 })();
 
-export default ZigvinStore;
-export const { getCart, saveCart, addToCart, removeFromCart, updateQuantity, clearCart, getCartCount, getCartTotal, getCartSubtotal,
-  getWishlist, addToWishlist, removeFromWishlist, toggleWishlist, clearWishlist, isInWishlist, getWishlistCount,
-  getUser, setUser, clearUser, isLoggedIn, addRecentSearch, getRecentSearches } = ZigvinStore;
+if (typeof window !== 'undefined') {
+  window.ZigvinStore = ZigvinStore;
+  // Refresh the cached session against GET /api/auth/me on every page load
+  ZigvinStore.refreshUser();
+}
 
-if (typeof window !== 'undefined') window.ZigvinStore = ZigvinStore;
+export default ZigvinStore;
+export const {
+  getCart, saveCart, addToCart, removeFromCart, updateQuantity, clearCart, getCartCount, getCartTotal, getCartSubtotal,
+  getWishlist, addToWishlist, removeFromWishlist, toggleWishlist, clearWishlist, isInWishlist, getWishlistCount,
+  getUser, setUser, clearUser, isLoggedIn, refreshUser, logout, addRecentSearch, getRecentSearches
+} = ZigvinStore;

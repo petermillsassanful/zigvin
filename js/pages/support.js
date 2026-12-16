@@ -1,4 +1,5 @@
 import { getStorageItem, setStorageItem } from '../core/store.js';
+import { getApiBase } from '../core/api.js';
 import { formatPrice } from '../core/utils.js';
 import { showToast } from '../components/toast.js';
 
@@ -130,10 +131,9 @@ async function trackOrder(trackingNumber, email) {
     });
     if (!email) params.delete('email');
 
-    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    const apiBase = window.ZIGVIN_TRACKING_API || (isLocal ? 'http://localhost:3001' : '');
     const res = await fetch(
-      `${apiBase}/api/orders/track?${params.toString()}`
+      `${getApiBase()}/api/orders/track?${params.toString()}`,
+      { credentials: 'include' }
     );
     const data = await res.json();
 

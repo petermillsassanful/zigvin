@@ -1,20 +1,24 @@
 import { runPageInit } from '../core/page-safety.js';
 import { getStorageItem } from '../core/store.js';
+import { apiGet } from '../core/api.js';
 import { getFeaturedProducts } from '../data/products.js';
 import { renderProductCard, initProductActions, initProductImageFallbacks } from '../components/product-card.js';
 
-function init() {
+async function init() {
   const urlParams = new URLSearchParams(window.location.search);
   let orders = [];
   try {
     orders = JSON.parse(getStorageItem('zigvin_orders', '[]'));
     if (!Array.isArray(orders)) orders = [];
-  } catch { orders = []; }
+  } catch {
+    orders = [];
+  }
 
   const orderId = urlParams.get('order') || (orders[0]?.orderId ?? '');
-  const order = orders.find((item) => item.orderId === orderId) || orders[0] || null;
+  const order = orders.find((item) => item.orderId === orderId) || orders[orders.length - 1] || null;
   const trackingNumber = urlParams.get('tracking') || order?.trackingNumber || '';
   const estimatedDelivery = urlParams.get('delivery') || order?.estimatedDelivery || '';
+  const paymentMethod = urlParams.get('payment') || order?.payment?.method || '';
 
   const orderIdElement = document.querySelector('#success-order-id');
   const trackingElement = document.querySelector('#success-tracking-number');
@@ -24,24 +28,43 @@ function init() {
   if (orderIdElement) orderIdElement.textContent = orderId || '—';
   if (trackingElement) trackingElement.textContent = trackingNumber || '—';
   if (estimatedElement) {
-    if (estimatedDelivery) {
-      estimatedElement.textContent = `Estimated delivery: ${estimatedDelivery}`;
-      estimatedElement.style.fontWeight = '600';
-      estimatedElement.style.color = 'var(--color-text-primary, #111)';
-    } else {
-      estimatedElement.textContent = 'Estimated delivery: 5–7 business days';
-      estimatedElement.style.fontWeight = '600';
-      estimatedElement.style.color = 'var(--color-text-primary, #111)';
-    }
+    estimatedElement.textContent = estimatedDelivery
+      ? `Estimated delivery: ${estimatedDelivery}`
+      : 'Estimated delivery: Standard delivery';
+    estimatedElement.style.fontWeight = '600';
+    estimatedElement.style.color = 'var(--color-text-primary, #111)';
   }
 
-  const saved = (() => { try { return JSON.parse(getStorageItem('zigvin_saved_address', 'null')); } catch { return null; } })();
+  const saved = (() => {
+    try {
+      return JSON.parse(getStorageItem('zigvin_saved_address', 'null'));
+    } catch {
+      return null;
+    }
+  })();
   const firstName = order?.shipping?.firstName || saved?.firstName;
   const thanksEl = document.querySelector('#success-thanks');
   if (thanksEl) thanksEl.textContent = firstName ? `Thank you, ${firstName}.` : 'Thank you for your order.';
 
   const copyEl = document.querySelector('#success-copy');
-  if (copyEl) copyEl.textContent = 'Your order has been received. We will send an update when its status changes.';
+  if (copyEl) {
+    if (paymentMethod === 'bank_transfer') {
+      let bankLine = '';
+      try {
+        const cfg = await apiGet('/api/config/public');
+        const bank = cfg?.bankDetails;
+        if (bank?.bankName) {
+          bankLine = ` Transfer to ${bank.bankName} (${bank.accountName}${bank.accountNumber ? `, ${bank.accountNumber}` : ''}).`;
+        }
+      } catch {}
+      const holdHours = order?.payment?.holdExpiresAt ? '24 hours' : '24 hours';
+      copyEl.textContent = `Use ${orderId} as your payment reference. Your order is held for ${holdHours} while we confirm your transfer.${bankLine}`;
+    } else if (paymentMethod === 'pay_on_delivery') {
+      copyEl.textContent = 'Your order has been received. Payment will be collected when your items arrive.';
+    } else {
+      copyEl.textContent = 'Your order has been received. We will send an update when its status changes.';
+    }
+  }
 
   if (trackLink) {
     trackLink.href = trackingNumber

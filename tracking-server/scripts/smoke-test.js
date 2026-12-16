@@ -1,0 +1,1038 @@
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const crypto = require('crypto');
+
+process.env.NODE_ENV = 'test';
+process.env.JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
+process.env.ADMIN_API_KEY = process.env.ADMIN_API_KEY || crypto.randomBytes(32).toString('hex');
+process.env.MAIL_MODE = 'console';
+process.env.APP_BASE_URL = 'http://localhost:5504';
+
+const { createApp } = require('../server');
+const { getDb, closeDb } = require('../db');
+
+function extractCookie(res) {
+  const setCookie = res.headers.get('set-cookie');
+  if (!setCookie) return '';
+  return setCookie.split(';')[0];
+}
+
+function listOutbox(outboxDir) {
+  if (!fs.existsSync(outboxDir)) return [];
+  return fs.readdirSync(outboxDir).filter((f) => f.endsWith('.html')).sort();
+}
+
+async function main() {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'zigvin-smoke-'));
+  const dbPath = path.join(tempDir, 'smoke.db');
+  const outboxDir = path.join(tempDir, 'outbox');
+  process.env.OUTBOX_DIR = outboxDir;
+  const app = createApp({ dbPath });
+
+  const server = await new Promise((resolve) => {
+    const srv = app.listen(0, '127.0.0.1', () => resolve(srv));
+  });
+
+  const port = server.address().port;
+  const base = `http://127.0.0.1:${port}`;
+  let failures = 0;
+
+  async function check(name, fn) {
+    try {
+      await fn();
+      console.log(`PASS: ${name}`);
+    } catch (err) {
+      failures++;
+      console.error(`FAIL: ${name} -> ${err.message}`);
+    }
+  }
+
+  function assert(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+
+  let userCookie = '';
+  let loggedInOrderTracking = '';
+  const testEmail = `smoke-${Date.now()}@example.com`;
+  const testPassword = 'Password123!';
+
+  try {
+    await check('1. register works and sets a cookie', async () => {
+      const res = await fetch(`${base}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: 'Kwame',
+          lastName: 'Mensah',
+          email: testEmail,
+          password: testPassword,
+          newsletterOptIn: false
+        })
+      });
+      const data = await res.json();
+      assert(res.status === 201, `Expected 201, got ${res.status}: ${data.message}`);
+      assert(data.user && data.user.email === testEmail, 'User not returned');
+      userCookie = extractCookie(res);
+      assert(userCookie.startsWith('zigvin_token='), 'Auth cookie was not set');
+    });
+
+    await check('2. duplicate email is rejected', async () => {
+      const res = await fetch(`${base}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          firstName: 'Kwame',
+          lastName: 'Mensah',
+          email: testEmail,
+          password: testPassword
+        })
+      });
+      assert(res.status === 409, `Expected 409, got ${res.status}`);
+    });
+
+    await check('3. wrong password is rejected, right password works', async () => {
+      const bad = await fetch(`${base}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: testEmail, password: 'WrongPassword1!' })
+      });
+      assert(bad.status === 401, `Expected 401 for wrong password, got ${bad.status}`);
+
+      const good = await fetch(`${base}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: testEmail, password: testPassword })
+      });
+      const data = await good.json();
+      assert(good.status === 200 && data.user?.email === testEmail, `Expected 200 login, got ${good.status}`);
+      userCookie = extractCookie(good) || userCookie;
+    });
+
+    await check('4. a guest order can be placed and tracked with server pricing', async () => {
+      const guestEmail = 'guest-buyer@example.com';
+      const createRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Guest Buyer',
+          customerEmail: guestEmail,
+          items: [{ productId: 'zgv-003', name: 'JBL Tune 770NC', price: 5, quantity: 2 }],
+          shippingAddress: {
+            street: '10 Oxford Street',
+            city: 'Accra Central',
+            region: 'Greater Accra',
+            country: 'Ghana',
+            phone: '0550000000'
+          },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer',
+          shipping: 0,
+          tax: 0
+        })
+      });
+      const created = await createRes.json();
+      assert(createRes.status === 201 && created.trackingNumber, `Guest order create failed: ${createRes.status} ${created.message || ''}`);
+      assert(created.subtotal === 3350, `Expected server subtotal 3350 (ignoring tampered price 5), got ${created.subtotal}`);
+
+      const trackRes = await fetch(
+        `${base}/api/orders/track?trackingNumber=${encodeURIComponent(created.trackingNumber)}&email=${encodeURIComponent(guestEmail)}`
+      );
+      const tracked = await trackRes.json();
+      assert(trackRes.status === 200 && tracked.order?.subtotal === 3350, 'Tracked order subtotal mismatch');
+      assert(!('paymentMethod' in tracked.order), 'Payment method leaked in track response');
+    });
+
+    await check('5. a logged in order shows up in /api/orders/mine', async () => {
+      const createRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': userCookie
+        },
+        body: JSON.stringify({
+          customerName: 'Kwame Mensah',
+          customerEmail: testEmail,
+          items: [{ productId: 'zgv-002', name: 'Bose QuietComfort 45', price: 10, quantity: 1 }],
+          shippingAddress: {
+            street: '20 Cantonments Rd',
+            city: 'East Legon',
+            region: 'Greater Accra',
+            country: 'Ghana',
+            phone: '0551111111'
+          },
+          deliveryMethod: 'express',
+          paymentMethod: 'pay_on_delivery'
+        })
+      });
+      const created = await createRes.json();
+      assert(createRes.status === 201, `Logged-in order create failed: ${createRes.status} ${created.message || ''}`);
+      loggedInOrderTracking = created.trackingNumber;
+
+      const mineRes = await fetch(`${base}/api/orders/mine`, {
+        headers: { 'Cookie': userCookie }
+      });
+      const mine = await mineRes.json();
+      assert(mineRes.status === 200 && Array.isArray(mine.orders), 'Failed to fetch /api/orders/mine');
+      assert(
+        mine.orders.some((o) => o.trackingNumber === loggedInOrderTracking),
+        'Logged-in order missing from /api/orders/mine'
+      );
+    });
+
+    await check('6. status update without the admin key returns 401', async () => {
+      const unauth = await fetch(`${base}/api/orders/status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ trackingNumber: loggedInOrderTracking, status: 'Shipped' })
+      });
+      assert(unauth.status === 401, `Expected 401 without admin key, got ${unauth.status}`);
+    });
+
+    await check('7. a review can be posted once, second one rejected', async () => {
+      const first = await fetch(`${base}/api/reviews`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': userCookie
+        },
+        body: JSON.stringify({
+          productId: 'zgv-002',
+          rating: 5,
+          title: 'Great watch',
+          body: 'Works cleanly and arrived quickly.'
+        })
+      });
+      const firstData = await first.json();
+      assert(first.status === 201, `First review failed: ${first.status} ${firstData.message}`);
+      assert(firstData.review?.verifiedPurchase === true, 'Expected verifiedPurchase=true for buyer');
+
+      const second = await fetch(`${base}/api/reviews`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': userCookie
+        },
+        body: JSON.stringify({
+          productId: 'zgv-002',
+          rating: 4,
+          body: 'Trying to post a second review.'
+        })
+      });
+      assert(second.status === 409, `Expected 409 for duplicate review, got ${second.status}`);
+    });
+
+    await check('8. newsletter subscribe works twice without error', async () => {
+      const subEmail = `news-${Date.now()}@example.com`;
+      const r1 = await fetch(`${base}/api/newsletter/subscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: subEmail })
+      });
+      const d1 = await r1.json();
+      assert(r1.status === 200 && d1.success, `First subscribe failed: ${r1.status}`);
+
+      const r2 = await fetch(`${base}/api/newsletter/subscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: subEmail })
+      });
+      const d2 = await r2.json();
+      assert(r2.status === 200 && d2.success, `Second subscribe failed: ${r2.status}`);
+    });
+
+    const preResetCookie = userCookie;
+    let resetToken = '';
+    const updatedPassword = 'UpdatedPassword456!';
+
+    await check('9. forgot-password returns the same message for a known and an unknown email', async () => {
+      const knownRes = await fetch(`${base}/api/auth/forgot-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: testEmail })
+      });
+      const knownData = await knownRes.json();
+
+      const unknownRes = await fetch(`${base}/api/auth/forgot-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: `unknown-${Date.now()}@example.com` })
+      });
+      const unknownData = await unknownRes.json();
+
+      assert(knownRes.status === 200 && unknownRes.status === 200, 'Expected 200 for both known and unknown email');
+      assert(
+        knownData.message === unknownData.message,
+        `Messages differed: "${knownData.message}" vs "${unknownData.message}"`
+      );
+    });
+
+    await check('10. a reset email file appears in outbox for the known email only', async () => {
+      const files = listOutbox(outboxDir);
+      const resetFiles = files.filter((f) => {
+        const html = fs.readFileSync(path.join(outboxDir, f), 'utf8');
+        return html.includes('/reset-password.html?token=');
+      });
+      assert(resetFiles.length === 1, `Expected exactly 1 reset email file, found ${resetFiles.length}`);
+      assert(resetFiles[0].includes(testEmail.replace(/[^a-z0-9._-]+/gi, '_')), 'Reset email file recipient mismatch');
+
+      const resetHtml = fs.readFileSync(path.join(outboxDir, resetFiles[0]), 'utf8');
+      const match = resetHtml.match(/reset-password\.html\?token=([a-f0-9]+)/i);
+      assert(match && match[1], 'Reset token not found in reset email');
+      resetToken = match[1];
+    });
+
+    await check('11. reset with a valid token works and the old password stops working', async () => {
+      const resetRes = await fetch(`${base}/api/auth/reset-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: resetToken, newPassword: updatedPassword })
+      });
+      const resetData = await resetRes.json();
+      assert(resetRes.status === 200 && resetData.success, `Reset failed: ${resetRes.status} ${resetData.message}`);
+
+      const oldLogin = await fetch(`${base}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: testEmail, password: testPassword })
+      });
+      assert(oldLogin.status === 401, `Expected 401 for old password, got ${oldLogin.status}`);
+
+      const newLogin = await fetch(`${base}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: testEmail, password: updatedPassword })
+      });
+      const newLoginData = await newLogin.json();
+      assert(newLogin.status === 200 && newLoginData.user?.email === testEmail, 'New password login failed');
+      userCookie = extractCookie(newLogin);
+      assert(userCookie.startsWith('zigvin_token='), 'New login did not set cookie');
+    });
+
+    await check('12. the same token cannot be used twice', async () => {
+      const reuseRes = await fetch(`${base}/api/auth/reset-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: resetToken, newPassword: 'AnotherPassword789!' })
+      });
+      assert(reuseRes.status === 400, `Expected 400 for reused token, got ${reuseRes.status}`);
+    });
+
+    await check('13. an expired token is rejected', async () => {
+      const db = getDb();
+      const userRow = db.prepare('SELECT id FROM users WHERE email = ?').get(testEmail);
+      const rawExpired = crypto.randomBytes(32).toString('hex');
+      const hashExpired = crypto.createHash('sha256').update(rawExpired).digest('hex');
+      const past = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+      db.prepare(
+        `INSERT INTO password_resets (id, user_id, token_hash, expires_at, created_at)
+         VALUES (?, ?, ?, ?, ?)`
+      ).run(crypto.randomUUID(), userRow.id, hashExpired, past, past);
+
+      const expiredRes = await fetch(`${base}/api/auth/reset-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: rawExpired, newPassword: 'AnotherPassword789!' })
+      });
+      assert(expiredRes.status === 400, `Expected 400 for expired token, got ${expiredRes.status}`);
+    });
+
+    await check('14. a session cookie from before the reset is rejected', async () => {
+      const meRes = await fetch(`${base}/api/auth/me`, {
+        headers: { 'Cookie': preResetCookie }
+      });
+      const meData = await meRes.json();
+      assert(meRes.status === 200 && meData.user === null, 'Pre-reset cookie still returned a user on /api/auth/me');
+
+      const mineRes = await fetch(`${base}/api/orders/mine`, {
+        headers: { 'Cookie': preResetCookie }
+      });
+      assert(mineRes.status === 401, `Expected 401 on /api/orders/mine for pre-reset cookie, got ${mineRes.status}`);
+    });
+
+    await check('15. placing an order writes an order-confirmation email', async () => {
+      const db = getDb();
+      const logCountBefore = db.prepare("SELECT COUNT(*) AS cnt FROM email_log WHERE template = 'order-confirmation'").get().cnt;
+      const outboxBefore = listOutbox(outboxDir).length;
+
+      const orderRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Cookie': userCookie },
+        body: JSON.stringify({
+          customerName: 'Kwame Mensah',
+          customerEmail: testEmail,
+          items: [{ productId: 'zgv-003', name: 'Sony WH-1000XM5', price: 2400, quantity: 1 }],
+          shippingAddress: {
+            street: '14 Independence Ave',
+            city: 'Accra',
+            region: 'Greater Accra',
+            country: 'Ghana',
+            phone: '0552222222'
+          },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      });
+      const created = await orderRes.json();
+      assert(orderRes.status === 201 && created.trackingNumber, `Order create failed: ${orderRes.status} ${created.message || ''}`);
+
+      const logCountAfter = db.prepare("SELECT COUNT(*) AS cnt FROM email_log WHERE template = 'order-confirmation'").get().cnt;
+      const outboxAfter = listOutbox(outboxDir);
+      assert(logCountAfter === logCountBefore + 1, 'Expected 1 new order-confirmation row in email_log');
+      assert(outboxAfter.length === outboxBefore + 1, 'Expected 1 new order-confirmation file in outbox');
+      const newestHtml = fs.readFileSync(path.join(outboxDir, outboxAfter[outboxAfter.length - 1]), 'utf8');
+      assert(newestHtml.includes(created.trackingNumber), 'Confirmation email missing tracking number');
+    });
+
+    await check('16. Shipped writes once without duplicate, plus Out for Delivery, Delivered and Cancelled each write one email', async () => {
+      const adminHeaders = {
+        'Content-Type': 'application/json',
+        'x-admin-key': process.env.ADMIN_API_KEY
+      };
+      const outboxStart = listOutbox(outboxDir).length;
+
+      const ship1 = await fetch(`${base}/api/orders/status`, {
+        method: 'PUT',
+        headers: adminHeaders,
+        body: JSON.stringify({ trackingNumber: loggedInOrderTracking, status: 'Shipped' })
+      });
+      assert(ship1.status === 200, `Shipped update 1 failed: ${ship1.status}`);
+      assert(listOutbox(outboxDir).length === outboxStart + 1, 'Expected 1 email for Shipped');
+
+      const ship2 = await fetch(`${base}/api/orders/status`, {
+        method: 'PUT',
+        headers: adminHeaders,
+        body: JSON.stringify({ trackingNumber: loggedInOrderTracking, status: 'Shipped' })
+      });
+      assert(ship2.status === 200, `Shipped update 2 failed: ${ship2.status}`);
+      assert(listOutbox(outboxDir).length === outboxStart + 1, 'Duplicate Shipped email should not have been sent');
+
+      for (const nextStatus of ['Out for Delivery', 'Delivered', 'Cancelled']) {
+        const before = listOutbox(outboxDir).length;
+        const r = await fetch(`${base}/api/orders/status`, {
+          method: 'PUT',
+          headers: adminHeaders,
+          body: JSON.stringify({ trackingNumber: loggedInOrderTracking, status: nextStatus })
+        });
+        assert(r.status === 200, `Status ${nextStatus} failed: ${r.status}`);
+        assert(listOutbox(outboxDir).length === before + 1, `Expected 1 email for ${nextStatus}`);
+      }
+    });
+
+    await check('17. status Processing writes no email', async () => {
+      const before = listOutbox(outboxDir).length;
+      const res = await fetch(`${base}/api/orders/status`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': process.env.ADMIN_API_KEY
+        },
+        body: JSON.stringify({ trackingNumber: loggedInOrderTracking, status: 'Processing' })
+      });
+      assert(res.status === 200, `Processing update failed: ${res.status}`);
+      assert(listOutbox(outboxDir).length === before, 'Processing should not send an email');
+    });
+
+    await check('18. with orderUpdates turned off, Shipped sends nothing but a new order confirmation still sends', async () => {
+      const prefRes = await fetch(`${base}/api/auth/preferences`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': userCookie
+        },
+        body: JSON.stringify({ orderUpdates: false })
+      });
+      const prefData = await prefRes.json();
+      assert(prefRes.status === 200 && prefData.user?.notifyOrderUpdates === false, 'Failed to turn off orderUpdates');
+
+      const beforeCreate = listOutbox(outboxDir).length;
+      const createRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Cookie': userCookie },
+        body: JSON.stringify({
+          customerName: 'Kwame Mensah',
+          customerEmail: testEmail,
+          items: [{ productId: 'zgv-004', name: 'JBL Charge 5', price: 1500, quantity: 1 }],
+          shippingAddress: {
+            street: '5 Liberation Rd',
+            city: 'Accra',
+            region: 'Greater Accra',
+            country: 'Ghana',
+            phone: '0553333333'
+          },
+          deliveryMethod: 'standard',
+          paymentMethod: 'pay_on_delivery'
+        })
+      });
+      const newOrder = await createRes.json();
+      assert(createRes.status === 201 && newOrder.trackingNumber, `New order failed: ${createRes.status} ${newOrder.message || ''}`);
+      assert(listOutbox(outboxDir).length === beforeCreate + 1, 'Order confirmation should still send when orderUpdates is off');
+
+      const beforeShip = listOutbox(outboxDir).length;
+      const shipRes = await fetch(`${base}/api/orders/status`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': process.env.ADMIN_API_KEY
+        },
+        body: JSON.stringify({ trackingNumber: newOrder.trackingNumber, status: 'Shipped' })
+      });
+      assert(shipRes.status === 200, `Shipped update failed: ${shipRes.status}`);
+      assert(listOutbox(outboxDir).length === beforeShip, 'Shipped email should be skipped when orderUpdates is off');
+    });
+
+    await check('19. catalog seed skips existing stock/price edits and stock endpoint caps at 10', async () => {
+      const db = getDb();
+      const { seedCatalog } = require('../scripts/seed-catalog');
+      db.prepare('UPDATE catalog_products SET stock = 25, price = 9999 WHERE product_id = ?').run('zgv-025');
+      const reseed = seedCatalog(db);
+      const after = db.prepare('SELECT stock, price FROM catalog_products WHERE product_id = ?').get('zgv-025');
+      assert(after.stock === 25 && after.price === 9999, 'Seed overwrote server-managed price or stock');
+      assert(reseed.added === 0, `Expected 0 newly added on second seed, got ${reseed.added}`);
+
+      db.prepare('UPDATE catalog_products SET stock = 2 WHERE product_id = ?').run('zgv-008');
+      db.prepare('UPDATE catalog_products SET stock = 0 WHERE product_id = ?').run('zgv-019');
+
+      const stockRes = await fetch(`${base}/api/catalog/stock?ids=zgv-025,zgv-008,zgv-019`);
+      const stockData = await stockRes.json();
+      assert(stockRes.status === 200 && stockData.byId['zgv-025'].stock === 10 && stockData.byId['zgv-025'].status === 'in_stock', 'Stock above 10 must be capped at 10');
+      assert(stockData.byId['zgv-008'].stock === 2 && stockData.byId['zgv-008'].status === 'low_stock', 'Expected low_stock status for stock 2');
+      assert(stockData.byId['zgv-019'].stock === 0 && stockData.byId['zgv-019'].status === 'out_of_stock', 'Expected out_of_stock status for stock 0');
+    });
+
+    await check('20. cart validate computes server prices, variant modifiers, and stock limits', async () => {
+      const res = await fetch(`${base}/api/cart/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: [
+            { productId: 'zgv-025', variant: 'Black / 256GB', quantity: 1 },
+            { productId: 'zgv-008', variant: 'Black', quantity: 5 }
+          ]
+        })
+      });
+      const data = await res.json();
+      assert(res.status === 200 && data.allValid === false, 'Expected allValid=false when quantity exceeds stock');
+      assert(data.lines[0].serverPrice === 10599, `Expected base 9999 + 600 modifier = 10599, got ${data.lines[0].serverPrice}`);
+      assert(data.lines[1].valid === false && data.lines[1].message === 'Only 2 left in stock.', `Unexpected stock message: ${data.lines[1].message}`);
+    });
+
+    await check('21. atomic stock failure rolls back entire order and logs no movement', async () => {
+      const db = getDb();
+      const stockBefore = db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-025').stock;
+      const mvBefore = db.prepare("SELECT COUNT(*) AS cnt FROM stock_movements WHERE product_id = 'zgv-025'").get().cnt;
+
+      const failRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Kojo Owusu',
+          customerEmail: 'kojo@example.com',
+          items: [
+            { productId: 'zgv-025', variant: 'Black / 128GB', quantity: 2 },
+            { productId: 'zgv-008', variant: 'Black', quantity: 5 }
+          ],
+          shippingAddress: {
+            street: '14 Cantonments',
+            city: 'East Legon',
+            region: 'Greater Accra',
+            country: 'Ghana'
+          },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      });
+      assert(failRes.status === 409, `Expected 409 for insufficient stock, got ${failRes.status}`);
+      const stockAfter = db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-025').stock;
+      const mvAfter = db.prepare("SELECT COUNT(*) AS cnt FROM stock_movements WHERE product_id = 'zgv-025'").get().cnt;
+      assert(stockAfter === stockBefore && mvAfter === mvBefore, 'Partial stock deduction leaked on failed order');
+    });
+
+    await check('22. delivery regions and quotes enforce Ghana zone rules', async () => {
+      const regRes = await fetch(`${base}/api/delivery/regions`);
+      const regData = await regRes.json();
+      assert(regRes.status === 200 && regData.regions.length === 16, `Expected 16 Ghana regions, got ${regData.regions?.length}`);
+      const ga = regData.regions.find((r) => r.region === 'Greater Accra');
+      assert(ga && ga.cities.includes('Tema') && ga.cities.includes('Spintex'), 'Greater Accra cities missing');
+
+      const q1 = await (await fetch(`${base}/api/delivery/quote?region=Greater+Accra&city=Tema&method=standard&subtotal=200`)).json();
+      assert(q1.fee === 30 && q1.availableMethods.some((m) => m.id === 'next-day'), `Expected Tema standard 30 with next-day, got ${q1.fee}`);
+
+      const qFree = await (await fetch(`${base}/api/delivery/quote?region=Ashanti&method=standard&subtotal=500`)).json();
+      assert(qFree.fee === 0 && qFree.freeShippingApplied === true, 'Expected free standard shipping at subtotal 500');
+      assert(!qFree.availableMethods.some((m) => m.id === 'next-day'), 'Next Day must not be available in Ashanti');
+
+      const qExp = await (await fetch(`${base}/api/delivery/quote?region=Northern&method=express&subtotal=2000`)).json();
+      assert(qExp.fee === 150 && qExp.freeShippingApplied === false, 'Express shipping must never be free');
+    });
+
+    await check('23. promo validation and server redemption with rollback on order failure', async () => {
+      const db = getDb();
+      const promoEmail = `promo-${Date.now()}@example.com`;
+      const bad = await (await fetch(`${base}/api/promo/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: 'FAKECODE', subtotal: 1000, email: promoEmail })
+      })).json();
+      assert(bad.valid === false && bad.message === 'This code is not valid.', `Unexpected invalid message: ${bad.message}`);
+
+      db.prepare(
+        `INSERT INTO promo_codes (code, type, value, min_subtotal, per_user_limit, active)
+         VALUES ('MIN1000', 'fixed', 100, 1000, 1, 1)`
+      ).run();
+      const minCheck = await (await fetch(`${base}/api/promo/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: 'MIN1000', subtotal: 600, email: promoEmail })
+      })).json();
+      assert(minCheck.valid === false && minCheck.message === 'Spend GHS 400.00 more to use this code.', `Unexpected min message: ${minCheck.message}`);
+
+      db.prepare(
+        `INSERT INTO promo_codes (code, type, value, min_subtotal, expires_at, active)
+         VALUES ('OLD10', 'percent', 10, 0, '2020-01-01T00:00:00.000Z', 1)`
+      ).run();
+      const expCheck = await (await fetch(`${base}/api/promo/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: 'OLD10', subtotal: 1000, email: promoEmail })
+      })).json();
+      assert(expCheck.valid === false && expCheck.message === 'This code has expired.', `Unexpected expired message: ${expCheck.message}`);
+
+      const ok = await (await fetch(`${base}/api/promo/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: 'ZIGVIN10', subtotal: 2000, email: promoEmail })
+      })).json();
+      assert(ok.valid === true && ok.discount === 200, `Expected ZIGVIN10 discount 200, got ${ok.discount}`);
+
+      const placeOk = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Promo Buyer',
+          customerEmail: promoEmail,
+          items: [{ productId: 'zgv-002', quantity: 1 }],
+          shippingAddress: { street: '1 High St', city: 'Kumasi', region: 'Ashanti', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer',
+          promoCode: 'ZIGVIN10'
+        })
+      });
+      const placed = await placeOk.json();
+      assert(placeOk.status === 201 && placed.discount === 360, `Expected 10% of 3600 = 360 discount, got ${placed.discount}`);
+
+      const reused = await (await fetch(`${base}/api/promo/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: 'ZIGVIN10', subtotal: 1000, email: promoEmail })
+      })).json();
+      assert(reused.valid === false && reused.message === 'You have already used this code.', `Unexpected reuse message: ${reused.message}`);
+    });
+
+    await check('24. pay on delivery rejected outside Greater Accra and public config exposes enabled methods', async () => {
+      const cfg = await (await fetch(`${base}/api/config/public`)).json();
+      assert(cfg.success && Array.isArray(cfg.enabledPaymentMethods) && cfg.enabledPaymentMethods.includes('bank_transfer'), 'Public config missing enabledPaymentMethods');
+      assert(cfg.freeShippingThreshold === 500, 'Public config threshold mismatch');
+
+      const podFail = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Ashanti Buyer',
+          customerEmail: 'ashanti@example.com',
+          items: [{ productId: 'zgv-002', quantity: 1 }],
+          shippingAddress: { street: '1 Adum', city: 'Kumasi', region: 'Ashanti', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'pay_on_delivery'
+        })
+      });
+      const podData = await podFail.json();
+      assert(podFail.status === 400 && podData.message === 'Pay on delivery is only available in Greater Accra.', `Unexpected POD error: ${podData.message}`);
+    });
+
+    await check('25. bank transfer hold, admin payment mark paid, cancel restock, and expired hold restoration', async () => {
+      const db = getDb();
+      const stockBefore = db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-008').stock;
+
+      const btRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Bank Buyer',
+          customerEmail: 'bankbuyer@example.com',
+          items: [{ productId: 'zgv-008', quantity: 1 }],
+          shippingAddress: { street: '4 Spintex Rd', city: 'Spintex', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      });
+      const bt = await btRes.json();
+      assert(btRes.status === 201 && bt.paymentStatus === 'pending' && bt.holdExpiresAt && bt.paymentReference.startsWith('ZGV-PAY-'), 'Bank transfer order missing hold or payment reference');
+
+      const paidRes = await fetch(`${base}/api/orders/payment`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-key': process.env.ADMIN_API_KEY
+        },
+        body: JSON.stringify({ orderNumber: bt.orderId, status: 'paid', reference: 'BANK-TX-9001' })
+      });
+      const paidData = await paidRes.json();
+      assert(paidRes.status === 200 && paidData.paymentStatus === 'paid' && paidData.payment?.paid_at, 'Admin payment update did not mark paid');
+      assert(paidData.order?.status === 'Payment Confirmed', `Expected Payment Confirmed status, got ${paidData.order?.status}`);
+
+      // Test cancel restock on a second order
+      const stockMid = db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-008').stock;
+      const bt2Res = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Hold Expiry Buyer',
+          customerEmail: 'hold@example.com',
+          items: [{ productId: 'zgv-008', quantity: 1 }],
+          shippingAddress: { street: '7 Madina', city: 'Madina', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      });
+      const bt2 = await bt2Res.json();
+      assert(bt2Res.status === 201 && db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-008').stock === stockMid - 1, 'Stock not deducted on order');
+
+      // Backdate hold expiry and verify stock check triggers automatic restock
+      db.prepare('UPDATE orders SET hold_expires_at = ? WHERE tracking_number = ?').run('2020-01-01T00:00:00.000Z', bt2.trackingNumber);
+      await fetch(`${base}/api/catalog/stock?ids=zgv-008`);
+      const stockAfterExpire = db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-008').stock;
+      assert(stockAfterExpire === stockMid && stockMid === stockBefore - 1, 'Expired hold did not restore reserved stock');
+
+      const expiredOrderRow = db.prepare('SELECT status, payment_status FROM orders WHERE tracking_number = ?').get(bt2.trackingNumber);
+      assert(expiredOrderRow.status === 'Cancelled' && expiredOrderRow.payment_status === 'failed', 'Expired hold order not cancelled cleanly');
+    });
+
+    await check('26. paystack stub throws Paystack is not configured', async () => {
+      const { getProvider } = require('../utils/payments');
+      const paystack = getProvider('paystack');
+      let threw = false;
+      try {
+        paystack.initializeTransaction();
+      } catch (err) {
+        threw = err.message === 'Paystack is not configured.';
+      }
+      assert(threw, 'Paystack stub did not throw expected message');
+    });
+
+    await check('27. (A) seed:catalog is safe to run twice', async () => {
+      const db = getDb();
+      const { seedCatalog } = require('../db/catalog.seed');
+      const r1 = seedCatalog(db);
+      const r2 = seedCatalog(db);
+      assert(r2.added === 0 && r2.updated === 0 && r2.skipped === r1.total, `Second seed should skip all rows: ${JSON.stringify(r2)}`);
+    });
+
+    await check('28. (B) an order with a tampered price is charged the server price', async () => {
+      const res = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Tamper Check',
+          customerEmail: 'tamper@example.com',
+          items: [{ productId: 'zgv-005', price: 1, unitPrice: 1, quantity: 2 }],
+          shippingAddress: { street: '1 High St', city: 'Accra Central', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer',
+          shipping: 0,
+          discount: 5000,
+          tax: 0
+        })
+      });
+      const data = await res.json();
+      assert(res.status === 201, `Order failed: ${res.status} ${data.message}`);
+      assert(data.subtotal === 6580, `Expected 2 * 3290 = 6580, got ${data.subtotal}`);
+      assert(data.total > 6580, `Expected server total > 6580, got ${data.total}`);
+    });
+
+    await check('29. (C) an order for more than the stock fails with 409 and the stock is unchanged', async () => {
+      const db = getDb();
+      db.prepare('UPDATE catalog_products SET stock = 3 WHERE product_id = ?').run('zgv-015');
+      const res = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Over Stock',
+          customerEmail: 'over@example.com',
+          items: [{ productId: 'zgv-015', quantity: 5 }],
+          shippingAddress: { street: '1 Ring Rd', city: 'Spintex', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      });
+      assert(res.status === 409, `Expected 409, got ${res.status}`);
+      const after = db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-015').stock;
+      assert(after === 3, `Expected stock unchanged at 3, got ${after}`);
+    });
+
+    await check('30. (D) two orders racing for the last unit: exactly one succeeds', async () => {
+      const db = getDb();
+      db.prepare('UPDATE catalog_products SET stock = 1 WHERE product_id = ?').run('zgv-016');
+      const makeReq = (email) => fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Race Buyer',
+          customerEmail: email,
+          items: [{ productId: 'zgv-016', quantity: 1 }],
+          shippingAddress: { street: '2 Osu', city: 'Accra Central', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      });
+      const [r1, r2] = await Promise.all([makeReq('race1@example.com'), makeReq('race2@example.com')]);
+      const statuses = [r1.status, r2.status].sort();
+      assert(statuses[0] === 201 && statuses[1] === 409, `Expected [201, 409], got ${JSON.stringify(statuses)}`);
+      const left = db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-016').stock;
+      assert(left === 0, `Expected final stock 0, got ${left}`);
+    });
+
+    await check('31. (E) cancelling an order returns its stock', async () => {
+      const db = getDb();
+      db.prepare('UPDATE catalog_products SET stock = 6 WHERE product_id = ?').run('zgv-009');
+      const created = await (await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Cancel Restock',
+          customerEmail: 'cancelrestock@example.com',
+          items: [{ productId: 'zgv-009', quantity: 2 }],
+          shippingAddress: { street: '3 Tema', city: 'Tema', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      })).json();
+      assert(db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-009').stock === 4, 'Stock should be 4 after order');
+
+      const cancelRes = await fetch(`${base}/api/orders/status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': process.env.ADMIN_API_KEY },
+        body: JSON.stringify({ trackingNumber: created.trackingNumber, status: 'Cancelled' })
+      });
+      assert(cancelRes.status === 200, 'Cancel status update failed');
+      assert(db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-009').stock === 6, 'Stock should return to 6 on cancel');
+      const logRow = db.prepare("SELECT * FROM admin_log WHERE action = 'order_status_updated' ORDER BY created_at DESC LIMIT 1").get();
+      assert(logRow && !logRow.detail.includes(process.env.ADMIN_API_KEY), 'admin_log must record status update without admin key');
+    });
+
+    await check('32. (F) delivery quote is different for Greater Accra and Upper East', async () => {
+      const ga = await (await fetch(`${base}/api/delivery/quote?region=Greater+Accra&city=Accra+Central&method=standard&subtotal=100`)).json();
+      const ue = await (await fetch(`${base}/api/delivery/quote?region=Upper+East&method=standard&subtotal=100`)).json();
+      assert(ga.fee === 30 && ue.fee === 100 && ga.fee !== ue.fee, `Expected GA 30 vs UE 100, got ${ga.fee} vs ${ue.fee}`);
+    });
+
+    await check('33. (G) free standard delivery applies at the threshold', async () => {
+      const below = await (await fetch(`${base}/api/delivery/quote?region=Upper+East&method=standard&subtotal=499`)).json();
+      const atThresh = await (await fetch(`${base}/api/delivery/quote?region=Upper+East&method=standard&subtotal=500`)).json();
+      assert(below.fee === 100 && atThresh.fee === 0 && atThresh.freeShippingApplied === true, 'Free shipping threshold check failed');
+    });
+
+    await check('34. (H) express delivery is never free, even above the threshold', async () => {
+      const res = await (await fetch(`${base}/api/delivery/quote?region=Greater+Accra&city=Tema&method=express&subtotal=5000`)).json();
+      assert(res.fee === 50 && res.freeShippingApplied === false, `Expected express fee 50, got ${res.fee}`);
+    });
+
+    await check('35. (I) pay on delivery outside Greater Accra is rejected', async () => {
+      const res = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Kumasi Buyer',
+          customerEmail: 'kumasi@example.com',
+          items: [{ productId: 'zgv-005', quantity: 1 }],
+          shippingAddress: { street: '1 Adum', city: 'Kumasi', region: 'Ashanti', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'pay_on_delivery'
+        })
+      });
+      const data = await res.json();
+      assert(res.status === 400 && data.message === 'Pay on delivery is only available in Greater Accra.', `Unexpected POD error: ${res.status} ${data.message}`);
+    });
+
+    await check('36. (J) an expired promo returns "This code has expired."', async () => {
+      const db = getDb();
+      db.prepare(
+        "INSERT OR REPLACE INTO promo_codes (code, type, value, min_subtotal, expires_at, active) VALUES ('EXPTEST', 'percent', 15, 0, '2019-01-01T00:00:00.000Z', 1)"
+      ).run();
+      const res = await (await fetch(`${base}/api/promo/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: 'EXPTEST', subtotal: 1000, email: 'testexp@example.com' })
+      })).json();
+      assert(res.valid === false && res.message === 'This code has expired.', `Got: ${res.message}`);
+    });
+
+    await check('37. (K) a promo below its minimum subtotal returns the "Spend GHS {x} more" message', async () => {
+      const db = getDb();
+      db.prepare(
+        "INSERT OR REPLACE INTO promo_codes (code, type, value, min_subtotal, active) VALUES ('MIN2000', 'fixed', 150, 2000, 1)"
+      ).run();
+      const res = await (await fetch(`${base}/api/promo/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: 'MIN2000', subtotal: 1250, email: 'testmin@example.com' })
+      })).json();
+      assert(res.valid === false && res.message === 'Spend GHS 750.00 more to use this code.', `Got: ${res.message}`);
+    });
+
+    await check('38. (L) a promo with usage limit 1 used by two simultaneous orders is accepted once only', async () => {
+      const db = getDb();
+      db.prepare('UPDATE catalog_products SET stock = 10 WHERE product_id = ?').run('zgv-010');
+      db.prepare(
+        "INSERT OR REPLACE INTO promo_codes (code, type, value, min_subtotal, usage_limit, used_count, per_user_limit, active) VALUES ('ONEONLY', 'percent', 10, 0, 1, 0, 5, 1)"
+      ).run();
+      const placeWithPromo = (email) => fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Promo Racer',
+          customerEmail: email,
+          items: [{ productId: 'zgv-010', quantity: 1 }],
+          shippingAddress: { street: '9 Osu', city: 'Accra Central', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer',
+          promoCode: 'ONEONLY'
+        })
+      });
+      const [r1, r2] = await Promise.all([placeWithPromo('pr1@example.com'), placeWithPromo('pr2@example.com')]);
+      const statuses = [r1.status, r2.status].sort();
+      assert(statuses[0] === 201 && statuses[1] === 400, `Expected [201, 400], got ${JSON.stringify(statuses)}`);
+      const used = db.prepare('SELECT used_count FROM promo_codes WHERE code = ?').get('ONEONLY').used_count;
+      assert(used === 1, `Expected used_count 1, got ${used}`);
+    });
+
+    await check('39. (M) PUT /api/orders/payment on a paid order does not call the hook or change rows a second time', async () => {
+      const db = getDb();
+      const orderRes = await (await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Idempotent Payer',
+          customerEmail: 'idempotent@example.com',
+          items: [{ productId: 'zgv-011', quantity: 1 }],
+          shippingAddress: { street: '11 Spintex', city: 'Spintex', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      })).json();
+
+      let hookLogs = 0;
+      const origLog = console.log;
+      console.log = (...args) => {
+        if (String(args[0] || '').includes('[payment-events]')) hookLogs++;
+        origLog.apply(console, args);
+      };
+
+      try {
+        const firstRes = await fetch(`${base}/api/orders/payment`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'x-admin-key': process.env.ADMIN_API_KEY },
+          body: JSON.stringify({ orderNumber: orderRes.orderId, status: 'paid', reference: 'REF-001' })
+        });
+        const firstData = await firstRes.json();
+        assert(firstRes.status === 200 && firstData.alreadyPaid === false && hookLogs === 1, 'First payment should fire hook once');
+
+        const adminCountBefore = db.prepare("SELECT COUNT(*) AS cnt FROM admin_log WHERE action = 'order_marked_paid'").get().cnt;
+        const paidAtBefore = firstData.payment?.paid_at;
+
+        const secondRes = await fetch(`${base}/api/orders/payment`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'x-admin-key': process.env.ADMIN_API_KEY },
+          body: JSON.stringify({ orderNumber: orderRes.orderId, status: 'paid', reference: 'REF-002' })
+        });
+        const secondData = await secondRes.json();
+        const adminCountAfter = db.prepare("SELECT COUNT(*) AS cnt FROM admin_log WHERE action = 'order_marked_paid'").get().cnt;
+        const paymentRowAfter = db.prepare('SELECT paid_at, provider_reference FROM payments WHERE id = ?').get(firstData.payment.id);
+
+        assert(secondRes.status === 200 && secondData.alreadyPaid === true, 'Second payment call must return alreadyPaid: true');
+        assert(hookLogs === 1, `Hook must not fire twice (fired ${hookLogs} times)`);
+        assert(adminCountAfter === adminCountBefore, 'admin_log should not add a duplicate row');
+        assert(paymentRowAfter.paid_at === paidAtBefore && paymentRowAfter.provider_reference === 'REF-001', 'Payment row must remain unchanged');
+      } finally {
+        console.log = origLog;
+      }
+    });
+
+    await check('40. (N) PUT /api/orders/payment on a cancelled order returns 409', async () => {
+      const orderRes = await (await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Cancelled Payee',
+          customerEmail: 'cancelledpay@example.com',
+          items: [{ productId: 'zgv-012', quantity: 1 }],
+          shippingAddress: { street: '8 Tema', city: 'Tema', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      })).json();
+
+      await fetch(`${base}/api/orders/status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': process.env.ADMIN_API_KEY },
+        body: JSON.stringify({ trackingNumber: orderRes.trackingNumber, status: 'Cancelled' })
+      });
+
+      const payRes = await fetch(`${base}/api/orders/payment`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': process.env.ADMIN_API_KEY },
+        body: JSON.stringify({ orderNumber: orderRes.orderId, status: 'paid' })
+      });
+      const payData = await payRes.json();
+      assert(payRes.status === 409 && payData.message === 'This order was cancelled and cannot be marked as paid.', `Got ${payRes.status}: ${payData.message}`);
+    });
+
+    await check('41. (O) hold expiry cancels an unpaid bank transfer order and returns the stock', async () => {
+      const db = getDb();
+      db.prepare('UPDATE catalog_products SET stock = 4 WHERE product_id = ?').run('zgv-013');
+      const holdOrder = await (await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Hold Timeout',
+          customerEmail: 'timeout@example.com',
+          items: [{ productId: 'zgv-013', quantity: 2 }],
+          shippingAddress: { street: '15 East Legon', city: 'East Legon', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      })).json();
+      assert(db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-013').stock === 2, 'Stock should drop to 2');
+
+      db.prepare('UPDATE orders SET hold_expires_at = ? WHERE tracking_number = ?').run('2020-01-01T00:00:00.000Z', holdOrder.trackingNumber);
+      await fetch(`${base}/api/catalog/stock?ids=zgv-013`);
+
+      const row = db.prepare('SELECT status, payment_status FROM orders WHERE tracking_number = ?').get(holdOrder.trackingNumber);
+      const stockAfter = db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get('zgv-013').stock;
+      assert(row.status === 'Cancelled' && row.payment_status === 'failed', 'Expired hold order must be Cancelled / failed');
+      assert(stockAfter === 4, `Expected stock restored to 4, got ${stockAfter}`);
+    });
+
+    await check('42. (P) GET /api/catalog/stock never returns more than 10', async () => {
+      const db = getDb();
+      db.prepare('UPDATE catalog_products SET stock = 50 WHERE product_id = ?').run('zgv-014');
+      const res = await (await fetch(`${base}/api/catalog/stock?ids=zgv-014`)).json();
+      assert(res.byId['zgv-014'].stock === 10 && res.byId['zgv-014'].status === 'in_stock', `Expected stock capped at 10, got ${res.byId['zgv-014'].stock}`);
+    });
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+    closeDb();
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
+
+  if (failures > 0) {
+    console.error(`${failures} smoke check(s) failed.`);
+    process.exit(1);
+  }
+  console.log('All 42 smoke checks passed.');
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -1,6 +1,7 @@
 import { runPageInit } from '../core/page-safety.js';
 // ZIGVIN | Homepage JS | Phase 3
 import ZigvinStore, { setStorageItem } from '../core/store.js';
+import { apiPost } from '../core/api.js';
 import { showToast } from '../components/toast.js';
 
 window.ZigvinStore = ZigvinStore;
@@ -188,21 +189,26 @@ function initNewsletterForm() {
   const confirmCard = document.querySelector('#newsletter-confirmation');
   const confirmedEmailEl = document.querySelector('#confirmed-email-address');
   const copyBtn = document.querySelector('#copy-promo-btn');
+  const promoBadgeEl = document.querySelector('#welcome-promo-badge');
   if (!form || !input) return;
+
+  let activePromoCode = '';
 
   // Copy promo code handler
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText('ZIGVIN10').then(() => {
+      const codeToCopy = activePromoCode || promoBadgeEl?.textContent?.trim() || '';
+      if (!codeToCopy || codeToCopy === 'Check email') return;
+      navigator.clipboard.writeText(codeToCopy).then(() => {
         const original = copyBtn.textContent;
-        copyBtn.textContent = '\u2713 Copied!';
+        copyBtn.textContent = 'Copied';
         copyBtn.classList.add('copied');
         setTimeout(() => {
           copyBtn.textContent = original;
           copyBtn.classList.remove('copied');
         }, 2000);
       }).catch(() => {
-        copyBtn.textContent = 'ZIGVIN10';
+        copyBtn.textContent = codeToCopy;
         setTimeout(() => { copyBtn.textContent = 'Copy Code'; }, 2000);
       });
     });
@@ -227,22 +233,24 @@ function initNewsletterForm() {
     if (feedback) feedback.textContent = '';
 
     let success = false;
+    let errorMessage = '';
 
     try {
-      const apiBase = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-        ? 'http://localhost:3001'
-        : '';
-      const response = await fetch(`${apiBase}/api/newsletter/subscribe`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email })
-      });
-      const data = await response.json();
-      if (data.success) success = true;
-    } catch {
-      // Backend offline \u2014 save locally and show card anyway
-      try { setStorageItem('zigvin_newsletter', email); } catch {}
-      success = true;
+      const data = await apiPost('/api/newsletter/subscribe', { email, source: 'homepage' });
+      if (data.success) {
+        success = true;
+        activePromoCode = data.promoCode || '';
+        if (promoBadgeEl && activePromoCode) {
+          promoBadgeEl.textContent = activePromoCode;
+        }
+      }
+    } catch (err) {
+      if (err.isNetworkError) {
+        try { setStorageItem('zigvin_newsletter', email); } catch {}
+        success = true;
+      } else {
+        errorMessage = err.message || 'Subscription failed. Please try again.';
+      }
     }
 
     if (submitBtn) { submitBtn.textContent = originalText; submitBtn.disabled = false; }
@@ -260,10 +268,10 @@ function initNewsletterForm() {
       const noteEl = document.querySelector('.newsletter-note');
       if (noteEl) noteEl.style.display = 'none';
 
-      window.ZigvinToast?.show("You're subscribed! Check your inbox \ud83c\udf89", 'success');
+      window.ZigvinToast?.show('You are subscribed. Check your inbox.', 'success');
     } else {
-      if (feedback) feedback.textContent = 'Something went wrong. Please try again.';
-      window.ZigvinToast?.show('Subscription failed. Please try again.', 'error');
+      if (feedback) feedback.textContent = errorMessage || 'Something went wrong. Please try again.';
+      window.ZigvinToast?.show(errorMessage || 'Subscription failed. Please try again.', 'error');
     }
   });
 }
