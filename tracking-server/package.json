@@ -5,7 +5,7 @@
   "description": "Local order tracking API for ZIGVIN",
   "main": "server.js",
   "engines": {
-    "node": ">=20"
+    "node": "20.x"
   },
   "scripts": {
     "start": "node server.js",
@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "better-sqlite3": "^13.2.0",
+    "better-sqlite3": "12.9.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^18.0.10",
