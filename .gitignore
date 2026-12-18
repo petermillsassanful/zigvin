@@ -3,9 +3,9 @@
 .vercel
 .env
 node_modules/
-data/
-outbox/
-sms-outbox/
+/data/
+/outbox/
+/sms-outbox/
 *.db
 *.db-wal
 *.db-shm

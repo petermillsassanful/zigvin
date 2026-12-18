@@ -1,6 +1,7 @@
 import { runPageInit } from '../core/page-safety.js';
 import ZigvinStore, { getCart, getStorageItem, removeStorageItem, setStorageItem } from '../core/store.js';
 import { apiGet, apiPost } from '../core/api.js';
+import { COUNTRY_REGIONS, GHANA_DEFAULT_CITIES } from '../data/regions.js';
 import { formatPrice, getUserCurrency } from '../core/utils.js';
 import { showToast } from '../components/toast.js';
 
@@ -151,8 +152,11 @@ function renderCityControl(regionName, preferredCity = '') {
   const container = $('#city-field-group');
   if (!container) return;
 
-  const regionObj = regionsList.find((r) => r.region === regionName);
-  const cities = regionObj?.cities || [];
+  const country = $('#country')?.value || 'Ghana';
+  const regionObj = country === 'Ghana' ? regionsList.find((r) => r.region === regionName) : null;
+  const cities = regionObj?.cities?.length
+    ? regionObj.cities
+    : (country === 'Ghana' ? (GHANA_DEFAULT_CITIES[regionName] || []) : []);
 
   if (cities.length > 0) {
     const optionsHtml = [
@@ -178,6 +182,35 @@ function renderCityControl(regionName, preferredCity = '') {
     clearError($('#city'));
     refreshDeliveryQuote();
   });
+}
+
+function getRegionsForCountry(countryName) {
+  if (countryName === 'Ghana' && regionsList.length) {
+    return regionsList.map((r) => r.region);
+  }
+  return COUNTRY_REGIONS[countryName] || COUNTRY_REGIONS.Ghana;
+}
+
+function populateRegionsForCountry(countryName, preferredRegion = '', preferredCity = '') {
+  const regionSelect = $('#region');
+  if (!regionSelect) return;
+
+  const list = getRegionsForCountry(countryName);
+  const labelText = countryName === 'United States' ? 'State' : (countryName === 'Canada' ? 'Province / Territory' : 'Region / State');
+  const labelEl = regionSelect.parentElement?.querySelector('.form-label');
+  if (labelEl) labelEl.textContent = labelText;
+
+  regionSelect.innerHTML = [
+    `<option value="">Select ${labelText.toLowerCase()}</option>`,
+    ...list.map((reg) => `<option value="${esc(reg)}">${esc(reg)}</option>`)
+  ].join('');
+
+  const match = preferredRegion
+    ? list.find((r) => r.toLowerCase() === preferredRegion.toLowerCase())
+    : null;
+  const chosenRegion = match || (countryName === 'Ghana' ? 'Greater Accra' : '');
+  regionSelect.value = chosenRegion;
+  renderCityControl(chosenRegion, preferredCity);
 }
 
 function renderDeliveryOptions() {
@@ -227,6 +260,7 @@ function renderDeliveryOptions() {
 }
 
 async function refreshDeliveryQuote() {
+  const country = $('#country')?.value?.trim() || 'Ghana';
   const region = $('#region')?.value?.trim() || '';
   const rawCity = $('#city')?.value?.trim() || '';
   const city = rawCity === 'Other' ? '' : rawCity;
@@ -241,6 +275,7 @@ async function refreshDeliveryQuote() {
   const t = totals();
   try {
     const query = new URLSearchParams({
+      country,
       region,
       city,
       method: selectedDelivery,
@@ -270,8 +305,9 @@ function renderPaymentStep() {
     ? publicConfig.enabledPaymentMethods
     : ['bank_transfer', 'pay_on_delivery'];
 
+  const currentCountry = ($('#country')?.value || address.country || 'Ghana').trim().toLowerCase();
   const currentRegion = ($('#region')?.value || address.region || '').trim().toLowerCase();
-  const isGreaterAccra = currentRegion === 'greater accra';
+  const isGreaterAccra = currentCountry === 'ghana' && currentRegion === 'greater accra';
 
   if (!methods.includes(paymentMethod)) {
     paymentMethod = methods[0];
@@ -410,8 +446,9 @@ async function validateAddress() {
 }
 
 function validatePayment() {
+  const countryNorm = (address.country || $('#country')?.value || 'Ghana').trim().toLowerCase();
   const regionNorm = (address.region || $('#region')?.value || '').trim().toLowerCase();
-  if (paymentMethod === 'pay_on_delivery' && regionNorm !== 'greater accra') {
+  if (paymentMethod === 'pay_on_delivery' && (countryNorm !== 'ghana' || regionNorm !== 'greater accra')) {
     showToast('Pay on delivery is only available in Greater Accra.', 'error');
     const errorBox = $('#checkout-error');
     if (errorBox) {
@@ -711,6 +748,29 @@ async function init() {
     if ($('#phone') && user.phone) $('#phone').value = user.phone;
   }
 
+  const countrySelect = $('#country');
+  const regionSelect = $('#region');
+
+  if (countrySelect && !countrySelect.value) {
+    countrySelect.value = 'Ghana';
+  }
+  const initialCountry = countrySelect?.value || 'Ghana';
+  populateRegionsForCountry(initialCountry, savedData?.region || '', savedData?.city || '');
+
+  countrySelect?.addEventListener('change', () => {
+    clearError(countrySelect);
+    populateRegionsForCountry(countrySelect.value, '', '');
+    refreshDeliveryQuote();
+    if (activeStep === 3) renderPaymentStep();
+  });
+
+  regionSelect?.addEventListener('change', () => {
+    clearError(regionSelect);
+    renderCityControl(regionSelect.value, '');
+    refreshDeliveryQuote();
+    if (activeStep === 3) renderPaymentStep();
+  });
+
   // Load config, regions, and validate cart prices in parallel
   try {
     const [cfgRes, regionsRes, cartRes] = await Promise.all([
@@ -734,6 +794,9 @@ async function init() {
 
     if (regionsRes?.regions && Array.isArray(regionsRes.regions)) {
       regionsList = regionsRes.regions;
+      if ((countrySelect?.value || 'Ghana') === 'Ghana') {
+        populateRegionsForCountry('Ghana', regionSelect?.value || savedData?.region || 'Greater Accra', $('#city')?.value || savedData?.city || '');
+      }
     }
 
     if (cartRes?.lines && Array.isArray(cartRes.lines)) {
@@ -754,29 +817,6 @@ async function init() {
       }
     }
   } catch {}
-
-  const regionSelect = $('#region');
-  if (regionSelect && regionsList.length) {
-    regionSelect.innerHTML = [
-      '<option value="">Select region</option>',
-      ...regionsList.map((r) => `<option value="${esc(r.region)}">${esc(r.region)}</option>`)
-    ].join('');
-
-    const preferredRegion = savedData?.region && regionsList.some((r) => r.region.toLowerCase() === savedData.region.toLowerCase())
-      ? regionsList.find((r) => r.region.toLowerCase() === savedData.region.toLowerCase()).region
-      : 'Greater Accra';
-    regionSelect.value = preferredRegion;
-    renderCityControl(preferredRegion, savedData?.city || '');
-
-    regionSelect.addEventListener('change', () => {
-      clearError(regionSelect);
-      renderCityControl(regionSelect.value, '');
-      refreshDeliveryQuote();
-      if (activeStep === 3) renderPaymentStep();
-    });
-  } else if (savedData?.city && $('#city')) {
-    $('#city').value = savedData.city;
-  }
 
   if (promoCode) {
     await validatePromoWithServer($('#email')?.value?.trim() || '');

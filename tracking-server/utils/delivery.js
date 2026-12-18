@@ -54,13 +54,64 @@ function findDeliveryZone(db, region, city) {
   ).get(reg) || null;
 }
 
-function getDeliveryQuote(db, { region, city = '', method = 'standard', subtotal = 0, freeShippingPromo = false }) {
+const INTERNATIONAL_RATES = {
+  nigeria: { standardFee: 180, expressFee: 320, standardDays: '4-7 business days', expressDays: '2-4 business days' },
+  kenya: { standardFee: 220, expressFee: 380, standardDays: '5-8 business days', expressDays: '3-5 business days' },
+  'south africa': { standardFee: 220, expressFee: 380, standardDays: '5-8 business days', expressDays: '3-5 business days' },
+  'united kingdom': { standardFee: 250, expressFee: 450, standardDays: '7-12 business days', expressDays: '3-5 business days' },
+  'united states': { standardFee: 280, expressFee: 480, standardDays: '7-14 business days', expressDays: '4-6 business days' },
+  canada: { standardFee: 280, expressFee: 480, standardDays: '7-14 business days', expressDays: '4-6 business days' }
+};
+
+function getDeliveryQuote(db, { country = 'Ghana', region, city = '', method = 'standard', subtotal = 0, freeShippingPromo = false }) {
+  const normalizedCountry = String(country || 'Ghana').trim().toLowerCase();
+  const threshold = getFreeShippingThreshold();
+
+  if (normalizedCountry && normalizedCountry !== 'ghana') {
+    const intl = INTERNATIONAL_RATES[normalizedCountry] || {
+      standardFee: 280,
+      expressFee: 480,
+      standardDays: '7-14 business days',
+      expressDays: '4-6 business days'
+    };
+    const availableMethods = [
+      {
+        id: 'standard',
+        label: 'International Standard',
+        fee: intl.standardFee,
+        baseFee: intl.standardFee,
+        freeShippingApplied: false,
+        estimatedDays: intl.standardDays
+      },
+      {
+        id: 'express',
+        label: 'International Express',
+        fee: intl.expressFee,
+        baseFee: intl.expressFee,
+        freeShippingApplied: false,
+        estimatedDays: intl.expressDays
+      }
+    ];
+    const requestedMethod = normalizeDeliveryMethod(method);
+    const selected = availableMethods.find((m) => m.id === requestedMethod);
+    return {
+      region: String(region || '').trim() || country,
+      city: String(city || '').trim() || null,
+      methodSupported: Boolean(selected),
+      selectedMethod: selected ? selected.id : null,
+      fee: selected ? selected.fee : null,
+      freeShippingApplied: false,
+      estimatedDays: selected ? selected.estimatedDays : null,
+      freeShippingThreshold: threshold,
+      availableMethods
+    };
+  }
+
   const zone = findDeliveryZone(db, region, city);
   if (!zone) {
     return null;
   }
 
-  const threshold = getFreeShippingThreshold();
   const safeSubtotal = Math.max(0, Number(subtotal) || 0);
   const standardFree = Boolean(freeShippingPromo || safeSubtotal >= threshold);
 

@@ -31,6 +31,7 @@ router.get('/regions', deliveryLimiter, (req, res, next) => {
 
 router.get('/quote', deliveryLimiter, (req, res, next) => {
   try {
+    const country = String(req.query.country || 'Ghana').trim();
     const region = String(req.query.region || '').trim();
     const city = String(req.query.city || '').trim();
     const method = String(req.query.method || 'standard').trim();
@@ -47,6 +48,7 @@ router.get('/quote', deliveryLimiter, (req, res, next) => {
     const db = getDb();
     const freeShippingPromo = promoCode === 'FREESHIP';
     const quote = getDeliveryQuote(db, {
+      country,
       region,
       city,
       method,

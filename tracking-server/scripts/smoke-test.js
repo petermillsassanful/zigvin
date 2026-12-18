@@ -1080,6 +1080,14 @@ async function main() {
       const orderData = await orderRes.json();
       assert(orderRes.status === 201 && orderData.discount === 329, `Expected 10% of 3290 = 329, got ${orderData.discount}`);
     });
+
+    await check('45. international delivery quote supports non-Ghana countries and regions', async () => {
+      const ng = await (await fetch(`${base}/api/delivery/quote?country=Nigeria&region=Lagos&method=standard&subtotal=1000`)).json();
+      assert(ng.success && ng.fee === 180 && ng.freeShippingApplied === false, `Unexpected Nigeria quote: ${JSON.stringify(ng)}`);
+
+      const uk = await (await fetch(`${base}/api/delivery/quote?country=United+Kingdom&region=England&method=express&subtotal=5000`)).json();
+      assert(uk.success && uk.fee === 450 && uk.freeShippingApplied === false, `Unexpected UK quote: ${JSON.stringify(uk)}`);
+    });
   } finally {
     await new Promise((resolve) => server.close(resolve));
     closeDb();
@@ -1090,7 +1098,7 @@ async function main() {
     console.error(`${failures} smoke check(s) failed.`);
     process.exit(1);
   }
-  console.log('All 44 smoke checks passed.');
+  console.log('All 45 smoke checks passed.');
 }
 
 main().catch((err) => {

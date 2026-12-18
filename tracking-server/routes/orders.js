@@ -102,8 +102,9 @@ router.post('/', async (req, res, next) => {
       });
     }
 
+    const countryNormalized = data.shippingAddress.country.trim().toLowerCase();
     const regionNormalized = data.shippingAddress.region.trim().toLowerCase();
-    if (paymentMethod === 'pay_on_delivery' && regionNormalized !== 'greater accra') {
+    if (paymentMethod === 'pay_on_delivery' && (countryNormalized !== 'ghana' || regionNormalized !== 'greater accra')) {
       return res.status(400).json({
         success: false,
         message: 'Pay on delivery is only available in Greater Accra.'
@@ -210,6 +211,7 @@ router.post('/', async (req, res, next) => {
       const discountedSubtotal = Number(Math.max(0, serverSubtotal - discount).toFixed(2));
       const deliveryMethod = normalizeDeliveryMethod(data.deliveryMethod);
       const quote = getDeliveryQuote(db, {
+        country: data.shippingAddress.country,
         region: data.shippingAddress.region,
         city: data.shippingAddress.city,
         method: deliveryMethod,
