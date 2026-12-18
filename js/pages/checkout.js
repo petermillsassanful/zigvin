@@ -1,7 +1,7 @@
 import { runPageInit } from '../core/page-safety.js';
 import ZigvinStore, { getCart, getStorageItem, removeStorageItem, setStorageItem } from '../core/store.js';
 import { apiGet, apiPost } from '../core/api.js';
-import { COUNTRY_REGIONS, GHANA_DEFAULT_CITIES } from '../data/regions.js';
+import { ALL_COUNTRIES, COUNTRY_REGIONS, GHANA_DEFAULT_CITIES } from '../data/regions.js';
 import { formatPrice, getUserCurrency } from '../core/utils.js';
 import { showToast } from '../components/toast.js';
 
@@ -188,29 +188,47 @@ function getRegionsForCountry(countryName) {
   if (countryName === 'Ghana' && regionsList.length) {
     return regionsList.map((r) => r.region);
   }
-  return COUNTRY_REGIONS[countryName] || COUNTRY_REGIONS.Ghana;
+  return COUNTRY_REGIONS[countryName] || null;
 }
 
 function populateRegionsForCountry(countryName, preferredRegion = '', preferredCity = '') {
-  const regionSelect = $('#region');
-  if (!regionSelect) return;
+  const group = $('#region-field-group') || $('#region')?.parentElement;
+  if (!group) return;
 
   const list = getRegionsForCountry(countryName);
-  const labelText = countryName === 'United States' ? 'State' : (countryName === 'Canada' ? 'Province / Territory' : 'Region / State');
-  const labelEl = regionSelect.parentElement?.querySelector('.form-label');
-  if (labelEl) labelEl.textContent = labelText;
+  const labelText = countryName === 'United States'
+    ? 'State'
+    : (countryName === 'Canada' ? 'Province / Territory' : 'Region / State');
 
-  regionSelect.innerHTML = [
-    `<option value="">Select ${labelText.toLowerCase()}</option>`,
-    ...list.map((reg) => `<option value="${esc(reg)}">${esc(reg)}</option>`)
-  ].join('');
+  if (Array.isArray(list) && list.length > 0) {
+    group.innerHTML = `<label class="form-label" for="region">${labelText}</label><select class="form-input form-select" id="region" name="region" autocomplete="address-level1" required><option value="">Select ${labelText.toLowerCase()}</option>${list.map((reg) => `<option value="${esc(reg)}">${esc(reg)}</option>`).join('')}</select>`;
+    const regionSelect = $('#region');
+    const match = preferredRegion
+      ? list.find((r) => r.toLowerCase() === preferredRegion.toLowerCase())
+      : null;
+    const chosenRegion = match || (countryName === 'Ghana' ? 'Greater Accra' : '');
+    regionSelect.value = chosenRegion;
+    renderCityControl(chosenRegion, preferredCity);
 
-  const match = preferredRegion
-    ? list.find((r) => r.toLowerCase() === preferredRegion.toLowerCase())
-    : null;
-  const chosenRegion = match || (countryName === 'Ghana' ? 'Greater Accra' : '');
-  regionSelect.value = chosenRegion;
-  renderCityControl(chosenRegion, preferredCity);
+    regionSelect.addEventListener('change', () => {
+      clearError(regionSelect);
+      renderCityControl(regionSelect.value, '');
+      refreshDeliveryQuote();
+      if (activeStep === 3) renderPaymentStep();
+    });
+  } else {
+    group.innerHTML = `<label class="form-label" for="region">${labelText}</label><input class="form-input" id="region" name="region" autocomplete="address-level1" placeholder="Enter your state, province, or region" required>`;
+    const regionInput = $('#region');
+    if (preferredRegion) {
+      regionInput.value = preferredRegion;
+    }
+    renderCityControl(preferredRegion || '', preferredCity);
+
+    regionInput.addEventListener('change', () => {
+      clearError(regionInput);
+      refreshDeliveryQuote();
+    });
+  }
 }
 
 function renderDeliveryOptions() {
@@ -749,24 +767,21 @@ async function init() {
   }
 
   const countrySelect = $('#country');
-  const regionSelect = $('#region');
-
-  if (countrySelect && !countrySelect.value) {
-    countrySelect.value = 'Ghana';
+  if (countrySelect) {
+    countrySelect.innerHTML = ALL_COUNTRIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (savedData?.country && ALL_COUNTRIES.some((c) => c.toLowerCase() === savedData.country.toLowerCase())) {
+      countrySelect.value = ALL_COUNTRIES.find((c) => c.toLowerCase() === savedData.country.toLowerCase());
+    } else {
+      countrySelect.value = 'Ghana';
+    }
   }
+
   const initialCountry = countrySelect?.value || 'Ghana';
   populateRegionsForCountry(initialCountry, savedData?.region || '', savedData?.city || '');
 
   countrySelect?.addEventListener('change', () => {
     clearError(countrySelect);
     populateRegionsForCountry(countrySelect.value, '', '');
-    refreshDeliveryQuote();
-    if (activeStep === 3) renderPaymentStep();
-  });
-
-  regionSelect?.addEventListener('change', () => {
-    clearError(regionSelect);
-    renderCityControl(regionSelect.value, '');
     refreshDeliveryQuote();
     if (activeStep === 3) renderPaymentStep();
   });
@@ -795,7 +810,7 @@ async function init() {
     if (regionsRes?.regions && Array.isArray(regionsRes.regions)) {
       regionsList = regionsRes.regions;
       if ((countrySelect?.value || 'Ghana') === 'Ghana') {
-        populateRegionsForCountry('Ghana', regionSelect?.value || savedData?.region || 'Greater Accra', $('#city')?.value || savedData?.city || '');
+        populateRegionsForCountry('Ghana', $('#region')?.value || savedData?.region || 'Greater Accra', $('#city')?.value || savedData?.city || '');
       }
     }
 
