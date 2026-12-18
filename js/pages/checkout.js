@@ -84,6 +84,27 @@ function updateSummary() {
   $('#checkout-tax').textContent = formatPrice(t.tax);
   $('#checkout-total').textContent = formatPrice(t.total);
 
+  const promoFeedbackEl = $('#checkout-promo-feedback');
+  if (promoFeedbackEl) {
+    if (promoState.valid) {
+      const labelText = promoState.type === 'free_shipping'
+        ? 'Free standard shipping applied'
+        : 'Promo discount applied';
+      promoFeedbackEl.innerHTML = `<span style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,.1);color:#168344;font-weight:600;">${labelText}</span> <button type="button" id="checkout-remove-promo" style="background:none;border:0;color:var(--color-text-muted);text-decoration:underline;cursor:pointer;font-size:12px;margin-left:6px;">Remove</button>`;
+      $('#checkout-remove-promo')?.addEventListener('click', () => {
+        promoCode = '';
+        promoState = { valid: false, discount: 0, freeShipping: false, type: null, message: '' };
+        removeStorageItem('zigvin_promo_code');
+        refreshDeliveryQuote();
+        updateSummary();
+      });
+    } else if (promoState.message) {
+      promoFeedbackEl.innerHTML = `<span class="form-error">${esc(promoState.message)}</span>`;
+    } else {
+      promoFeedbackEl.textContent = '';
+    }
+  }
+
   $('#review-totals').innerHTML = `
     <div><span>Subtotal</span><strong>${formatPrice(t.subtotal)}</strong></div>
     ${t.discount ? `<div><span>Discount</span><strong>−${formatPrice(t.discount)}</strong></div>` : ''}
@@ -506,10 +527,11 @@ function renderReview() {
   $('#confirm-order').textContent = `Confirm & Place Order · ${formatPrice(totals().total)}`;
 }
 
-async function validatePromoWithServer(email = '') {
+async function validatePromoWithServer(email = '', { silent = true } = {}) {
   if (!promoCode) {
     promoState = { valid: false, discount: 0, freeShipping: false, type: null, message: '' };
-    return;
+    updateSummary();
+    return false;
   }
   try {
     const res = await apiPost('/api/promo/validate', {
@@ -523,16 +545,28 @@ async function validatePromoWithServer(email = '') {
         discount: Number(res.discount) || 0,
         freeShipping: Boolean(res.freeShipping),
         type: res.type || null,
-        message: res.message || ''
+        message: 'Promo discount applied.'
       };
+      setStorageItem('zigvin_promo_code', promoCode);
+      if (!silent) showToast('Promo discount applied.', 'success');
+      updateSummary();
+      return true;
     } else {
-      promoState = { valid: false, discount: 0, freeShipping: false, type: null, message: res?.message || '' };
-      if (res?.message) showToast(res.message, 'error');
+      promoState = { valid: false, discount: 0, freeShipping: false, type: null, message: res?.message || 'This code is not valid.' };
+      if (!silent && promoState.message) showToast(promoState.message, 'error');
       promoCode = '';
       removeStorageItem('zigvin_promo_code');
+      updateSummary();
+      return false;
     }
-  } catch {
-    // Wait until order submission if server is temporarily unavailable
+  } catch (err) {
+    if (!silent) {
+      const msg = err.message || 'Could not validate promo code right now.';
+      promoState = { valid: false, discount: 0, freeShipping: false, type: null, message: msg };
+      showToast(msg, 'error');
+      updateSummary();
+    }
+    return false;
   }
 }
 
@@ -861,6 +895,18 @@ async function init() {
   });
 
   $('#confirm-order')?.addEventListener('click', placeOrder);
+
+  $('#checkout-promo-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const input = $('#checkout-promo-code');
+    const code = input?.value?.trim().toUpperCase() || '';
+    if (!code) return;
+    promoCode = code;
+    const ok = await validatePromoWithServer($('#email')?.value?.trim() || '', { silent: false });
+    if (ok && input) input.value = '';
+    await refreshDeliveryQuote();
+    if (activeStep === 4) renderReview();
+  });
 
   window.addEventListener('currency:changed', () => {
     updateSummary();

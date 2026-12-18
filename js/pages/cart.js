@@ -218,8 +218,18 @@ async function applyPromoCode(codeInput, { silent = false } = {}) {
       if (!silent) showToast(validatedPromo.message, 'error');
     }
   } catch (err) {
+    const msg = err.message || 'Could not validate promo code right now.';
     if (!silent) {
-      showToast(err.message || 'Could not validate promo code right now.', 'error');
+      promoCode = '';
+      validatedPromo = {
+        valid: false,
+        code: '',
+        type: null,
+        discount: 0,
+        freeShipping: false,
+        message: msg
+      };
+      showToast(msg, 'error');
     }
   }
   renderSummaryAndItems();
