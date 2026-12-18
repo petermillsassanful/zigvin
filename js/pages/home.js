@@ -242,6 +242,7 @@ function initNewsletterForm() {
         activePromoCode = data.promoCode || '';
         if (promoBadgeEl && activePromoCode) {
           promoBadgeEl.textContent = activePromoCode;
+          if (copyBtn) copyBtn.hidden = false;
         }
       }
     } catch (err) {

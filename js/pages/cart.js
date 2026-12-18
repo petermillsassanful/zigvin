@@ -102,9 +102,13 @@ function renderSummaryAndItems() {
     </article>`;
   }).join('');
 
-  $('#promo-code').value = promoCode;
+  $('#promo-code').value = '';
   if (validatedPromo.valid) {
-    $('#promo-feedback').innerHTML = `<span class="promo-applied">${escape(validatedPromo.code)} applied</span>`;
+    const labelText = validatedPromo.type === 'free_shipping'
+      ? 'Free standard shipping applied'
+      : 'Promo discount applied';
+    $('#promo-feedback').innerHTML = `<span class="promo-applied">${labelText}</span> <button type="button" id="remove-promo-btn" style="background:none;border:0;color:var(--color-text-muted);text-decoration:underline;cursor:pointer;font-size:12px;margin-left:6px;">Remove</button>`;
+    $('#remove-promo-btn')?.addEventListener('click', () => applyPromoCode(''));
   } else if (promoCode && validatedPromo.message) {
     $('#promo-feedback').innerHTML = `<span class="form-error">${escape(validatedPromo.message)}</span>`;
   } else {
@@ -128,9 +132,6 @@ function renderSummaryAndItems() {
   $('#proceed-checkout').disabled = empty || hasCartStockIssue;
   $('#proceed-checkout').title = empty ? 'Add items first' : (hasCartStockIssue ? 'Adjust unavailable quantities before checkout' : '');
   bindItemControls();
-  if (cart.length) {
-    renderSummaryAndItems();
-  }
 }
 
 async function syncCartWithServer() {
@@ -199,10 +200,10 @@ async function applyPromoCode(codeInput, { silent = false } = {}) {
         type: res.type || null,
         discount: Number(res.discount) || 0,
         freeShipping: Boolean(res.freeShipping),
-        message: res.message || `${promoCode} applied.`
+        message: 'Promo discount applied.'
       };
       setStorageItem('zigvin_promo_code', promoCode);
-      if (!silent) showToast(validatedPromo.message, 'success');
+      if (!silent) showToast('Promo discount applied.', 'success');
     } else {
       promoCode = '';
       validatedPromo = {

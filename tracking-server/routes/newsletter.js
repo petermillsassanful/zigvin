@@ -61,7 +61,6 @@ router.post('/subscribe', newsletterLimiter, async (req, res, next) => {
     return res.json({
       success: true,
       email,
-      promoCode: 'ZIGVIN10',
       emailSent
     });
   } catch (err) {

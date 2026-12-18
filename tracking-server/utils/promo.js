@@ -124,7 +124,7 @@ function evaluatePromoCode(db, { code, subtotal = 0, email = '', userId = null }
     type: promo.type,
     discount,
     freeShipping,
-    message: `${promo.code} applied.`
+    message: 'Promo code applied.'
   };
 }
 

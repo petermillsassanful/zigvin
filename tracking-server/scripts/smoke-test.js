@@ -1041,6 +1041,45 @@ async function main() {
         fs.rmSync(isolatedSeedDir, { recursive: true, force: true });
       }
     });
+
+    await check('44. 4 shareable and special-event 10% promo codes validate and apply 10% discount on orders', async () => {
+      const db = getDb();
+      const { evaluatePromoCode } = require('../utils/promo');
+      const eventCodes = ['ZGV-VIP492', 'ZGV-GIFT73', 'ZGV-EVT206', 'ZGV-FEST84'];
+      for (const code of eventCodes) {
+        const evaluated = evaluatePromoCode(db, { code, subtotal: 54475 });
+        assert(
+          evaluated.valid === true && evaluated.type === 'percent' && evaluated.discount === 5447.5,
+          `Promo ${code} expected 10% (5447.5), got ${JSON.stringify(evaluated)}`
+        );
+      }
+
+      const vRes = await (await fetch(`${base}/api/promo/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: 'ZGV-VIP492', subtotal: 54475 })
+      })).json();
+      assert(
+        vRes.valid === true && vRes.type === 'percent' && vRes.discount === 5447.5,
+        `API promo validation failed: ${JSON.stringify(vRes)}`
+      );
+
+      const orderRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Event Shopper',
+          customerEmail: 'event-buyer@example.com',
+          items: [{ productId: 'zgv-005', quantity: 1 }],
+          shippingAddress: { street: '12 Osu', city: 'Accra Central', region: 'Greater Accra', country: 'Ghana' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer',
+          promoCode: 'ZGV-EVT206'
+        })
+      });
+      const orderData = await orderRes.json();
+      assert(orderRes.status === 201 && orderData.discount === 329, `Expected 10% of 3290 = 329, got ${orderData.discount}`);
+    });
   } finally {
     await new Promise((resolve) => server.close(resolve));
     closeDb();
@@ -1051,7 +1090,7 @@ async function main() {
     console.error(`${failures} smoke check(s) failed.`);
     process.exit(1);
   }
-  console.log('All 43 smoke checks passed.');
+  console.log('All 44 smoke checks passed.');
 }
 
 main().catch((err) => {

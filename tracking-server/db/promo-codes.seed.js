@@ -28,6 +28,47 @@ const PROMO_SEEDS = [
     usage_limit: null,
     per_user_limit: 1,
     active: 1
+  },
+  // Private shareable and special-event 10% promo codes (not shown on storefront)
+  {
+    code: 'ZGV-VIP492',
+    type: 'percent',
+    value: 10,
+    min_subtotal: 0,
+    max_discount: null,
+    usage_limit: null,
+    per_user_limit: 1,
+    active: 1
+  },
+  {
+    code: 'ZGV-GIFT73',
+    type: 'percent',
+    value: 10,
+    min_subtotal: 0,
+    max_discount: null,
+    usage_limit: null,
+    per_user_limit: 1,
+    active: 1
+  },
+  {
+    code: 'ZGV-EVT206',
+    type: 'percent',
+    value: 10,
+    min_subtotal: 0,
+    max_discount: null,
+    usage_limit: null,
+    per_user_limit: 1,
+    active: 1
+  },
+  {
+    code: 'ZGV-FEST84',
+    type: 'percent',
+    value: 10,
+    min_subtotal: 0,
+    max_discount: null,
+    usage_limit: null,
+    per_user_limit: 1,
+    active: 1
   }
 ];
 
