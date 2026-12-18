@@ -37,11 +37,17 @@ function getAllowedOrigins() {
   const isProd = process.env.NODE_ENV === 'production';
   const raw = isProd
     ? (process.env.ALLOWED_ORIGINS || '')
-    : (process.env.ALLOWED_ORIGINS || 'http://localhost:5504,http://localhost:5500');
-  return raw
+    : (process.env.ALLOWED_ORIGINS || 'http://localhost:5504,http://127.0.0.1:5504,http://localhost:5500,http://127.0.0.1:5500');
+  const origins = raw
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean);
+  if (!isProd) {
+    for (const devOrigin of ['http://localhost:5504', 'http://127.0.0.1:5504', 'http://localhost:5500', 'http://127.0.0.1:5500']) {
+      if (!origins.includes(devOrigin)) origins.push(devOrigin);
+    }
+  }
+  return origins;
 }
 
 function createApp(options = {}) {
