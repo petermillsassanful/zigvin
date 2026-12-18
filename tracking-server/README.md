@@ -52,7 +52,13 @@ curl http://localhost:3001/api/health
 
 ## Scripts
 
-Seed or update server catalog products from `js/data/products.js` without overwriting server-managed prices or stock:
+Export product fields from the storefront `js/data/products.js` into `db/catalog.json` (run locally whenever storefront products change, then commit `db/catalog.json`):
+
+```bash
+npm run catalog:export
+```
+
+Seed or update server catalog products from `db/catalog.json` without overwriting server-managed prices or stock:
 
 ```bash
 npm run seed:catalog

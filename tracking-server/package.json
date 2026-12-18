@@ -11,6 +11,7 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "import:orders": "node scripts/import-orders-json.js",
+    "catalog:export": "node scripts/export-catalog.js",
     "seed:catalog": "node scripts/seed-catalog.js",
     "test:smoke": "node scripts/smoke-test.js",
     "email:preview": "node scripts/preview-emails.js"

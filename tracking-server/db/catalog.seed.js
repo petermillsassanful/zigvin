@@ -1,32 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const vm = require('vm');
-
-function extractProductsFromFile(productsFilePath) {
-  const resolved = productsFilePath || path.resolve(__dirname, '..', '..', 'js', 'data', 'products.js');
-  const source = fs.readFileSync(resolved, 'utf8');
-
-  // Strip ESM export statements so the browser module evaluates cleanly in vm
-  const sanitized = source
-    .replace(/^\s*export\s+\{[\s\S]*?\};\s*$/gm, '')
-    .replace(/^\s*export\s+default\s+.*?;\s*$/gm, '');
-
-  const sandbox = {
-    window: {},
-    console
-  };
-  vm.createContext(sandbox);
-  vm.runInContext(`${sanitized}\nwindow.__ZIGVIN_SEED_PRODUCTS__ = products;`, sandbox, {
-    filename: resolved,
-    timeout: 3000
-  });
-
-  const list = sandbox.window.__ZIGVIN_SEED_PRODUCTS__;
-  if (!Array.isArray(list)) {
-    throw new Error('Could not extract products array from js/data/products.js');
-  }
-  return list;
-}
 
 function normalizeVariants(variants) {
   if (!Array.isArray(variants)) return [];
@@ -39,8 +12,18 @@ function normalizeVariants(variants) {
   }));
 }
 
-function seedCatalog(db, productsFilePath) {
-  const products = extractProductsFromFile(productsFilePath);
+function loadCatalogFromJson(catalogJsonPath) {
+  const resolved = catalogJsonPath || path.join(__dirname, 'catalog.json');
+  const raw = fs.readFileSync(resolved, 'utf8');
+  const parsed = JSON.parse(raw);
+  if (!Array.isArray(parsed)) {
+    throw new Error(`Invalid catalog JSON format in ${resolved}`);
+  }
+  return parsed;
+}
+
+function seedCatalog(db, catalogJsonPath) {
+  const products = loadCatalogFromJson(catalogJsonPath);
   const now = new Date().toISOString();
 
   const existingStmt = db.prepare(
@@ -49,7 +32,7 @@ function seedCatalog(db, productsFilePath) {
   const insertStmt = db.prepare(
     `INSERT INTO catalog_products (
       product_id, name, category, price, stock, low_stock_threshold, variants_json, active, updated_at
-    ) VALUES (?, ?, ?, ?, ?, 3, ?, 1, ?)`
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?)`
   );
   const updateStmt = db.prepare(
     `UPDATE catalog_products
@@ -72,11 +55,15 @@ function seedCatalog(db, productsFilePath) {
       const category = String(product.category || '').trim();
       const price = Math.max(0, Number(product.price) || 0);
       const stock = Math.max(0, Math.floor(Number(product.stock) || 0));
+      const rawThreshold = product.low_stock_threshold ?? product.lowStockThreshold;
+      const threshold = rawThreshold !== undefined && rawThreshold !== null && Number.isFinite(Number(rawThreshold))
+        ? Math.max(0, Math.floor(Number(rawThreshold)))
+        : 3;
       const variantsJson = JSON.stringify(normalizeVariants(product.variants));
 
       const existing = existingStmt.get(id);
       if (!existing) {
-        insertStmt.run(id, name, category, price, stock, variantsJson, now);
+        insertStmt.run(id, name, category, price, stock, threshold, variantsJson, now);
         added++;
       } else if (
         existing.name !== name ||
@@ -97,6 +84,6 @@ function seedCatalog(db, productsFilePath) {
 }
 
 module.exports = {
-  extractProductsFromFile,
+  loadCatalogFromJson,
   seedCatalog
 };

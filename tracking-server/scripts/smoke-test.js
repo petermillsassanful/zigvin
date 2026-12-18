@@ -1019,6 +1019,28 @@ async function main() {
       const res = await (await fetch(`${base}/api/catalog/stock?ids=zgv-014`)).json();
       assert(res.byId['zgv-014'].stock === 10 && res.byId['zgv-014'].status === 'in_stock', `Expected stock capped at 10, got ${res.byId['zgv-014'].stock}`);
     });
+
+    await check('43. catalog seed works without frontend js/ folder present', async () => {
+      const isolatedSeedDir = fs.mkdtempSync(path.join(os.tmpdir(), 'zigvin-nojs-'));
+      try {
+        const dbCopyDir = path.join(isolatedSeedDir, 'db');
+        fs.mkdirSync(dbCopyDir, { recursive: true });
+        fs.copyFileSync(path.join(__dirname, '..', 'db', 'catalog.seed.js'), path.join(dbCopyDir, 'catalog.seed.js'));
+        fs.copyFileSync(path.join(__dirname, '..', 'db', 'catalog.json'), path.join(dbCopyDir, 'catalog.json'));
+
+        const Database = require('better-sqlite3');
+        const memDb = new Database(':memory:');
+        memDb.exec(fs.readFileSync(path.join(__dirname, '..', 'db', 'schema.sql'), 'utf8'));
+
+        const isolatedModule = require(path.join(dbCopyDir, 'catalog.seed.js'));
+        const res = isolatedModule.seedCatalog(memDb);
+        const count = memDb.prepare('SELECT COUNT(*) AS cnt FROM catalog_products').get().cnt;
+        assert(res.added > 0 && count === res.added, `Expected isolated catalog seed to insert all products, got added=${res.added}, count=${count}`);
+        memDb.close();
+      } finally {
+        fs.rmSync(isolatedSeedDir, { recursive: true, force: true });
+      }
+    });
   } finally {
     await new Promise((resolve) => server.close(resolve));
     closeDb();
@@ -1029,7 +1051,7 @@ async function main() {
     console.error(`${failures} smoke check(s) failed.`);
     process.exit(1);
   }
-  console.log('All 42 smoke checks passed.');
+  console.log('All 43 smoke checks passed.');
 }
 
 main().catch((err) => {

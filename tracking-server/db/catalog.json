@@ -1,0 +1,1422 @@
+[
+  {
+    "id": "zgv-025",
+    "name": "Apple iPhone 16",
+    "category": "iphones",
+    "price": 5900,
+    "stock": 25,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "white",
+        "type": "color",
+        "label": "White",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "pink",
+        "type": "color",
+        "label": "Pink",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "teal",
+        "type": "color",
+        "label": "Teal",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "ultramarine",
+        "type": "color",
+        "label": "Ultramarine",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 600,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 1200,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-002",
+    "name": "Bose QuietComfort 45",
+    "category": "headphones",
+    "price": 3600,
+    "stock": 31,
+    "variants": [
+      {
+        "id": "triple-black",
+        "type": "color",
+        "label": "Triple Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "white-smoke",
+        "type": "color",
+        "label": "White Smoke",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-003",
+    "name": "JBL Tune 770NC",
+    "category": "headphones",
+    "price": 1675,
+    "stock": 58,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "white",
+        "type": "color",
+        "label": "White",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue",
+        "type": "color",
+        "label": "Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "pink",
+        "type": "color",
+        "label": "Pink",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-004",
+    "name": "Apple AirPods Max",
+    "category": "headphones",
+    "price": 5990,
+    "stock": 12,
+    "variants": [
+      {
+        "id": "midnight",
+        "type": "color",
+        "label": "Midnight",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "starlight",
+        "type": "color",
+        "label": "Starlight",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "space-gray",
+        "type": "color",
+        "label": "Space Gray",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "sky-blue",
+        "type": "color",
+        "label": "Sky Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "pink",
+        "type": "color",
+        "label": "Pink",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-005",
+    "name": "Apple AirPods Pro (2nd Gen)",
+    "category": "earphones",
+    "price": 3290,
+    "stock": 43,
+    "variants": [
+      {
+        "id": "white",
+        "type": "color",
+        "label": "White",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-026",
+    "name": "Apple iPhone 16 Pro",
+    "category": "iphones",
+    "price": 8500,
+    "stock": 18,
+    "variants": [
+      {
+        "id": "black-titanium",
+        "type": "color",
+        "label": "Black Titanium",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "white-titanium",
+        "type": "color",
+        "label": "White Titanium",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "natural-titanium",
+        "type": "color",
+        "label": "Natural Titanium",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "desert-titanium",
+        "type": "color",
+        "label": "Desert Titanium",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 800,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 1600,
+        "available": true
+      },
+      {
+        "id": "1tb",
+        "type": "storage",
+        "label": "1TB",
+        "priceModifier": 2400,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-008",
+    "name": "JBL Vibe Beam 2 Wireless Earbuds",
+    "category": "earphones",
+    "price": 1500,
+    "stock": 41,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "white",
+        "type": "color",
+        "label": "White",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue",
+        "type": "color",
+        "label": "Blue",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-009",
+    "name": "Apple Watch Series 10",
+    "category": "smartwatches",
+    "price": 4500,
+    "stock": 22,
+    "variants": [
+      {
+        "id": "42mm",
+        "type": "size",
+        "label": "42mm",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "46mm",
+        "type": "size",
+        "label": "46mm",
+        "priceModifier": 450,
+        "available": true
+      },
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "rose-gold",
+        "type": "color",
+        "label": "Rose Gold",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-010",
+    "name": "Samsung Galaxy Watch 7",
+    "category": "smartwatches",
+    "price": 3800,
+    "stock": 35,
+    "variants": [
+      {
+        "id": "40mm",
+        "type": "size",
+        "label": "40mm",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "44mm",
+        "type": "size",
+        "label": "44mm",
+        "priceModifier": 450,
+        "available": true
+      },
+      {
+        "id": "green",
+        "type": "color",
+        "label": "Green",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "cream",
+        "type": "color",
+        "label": "Cream",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "graphite",
+        "type": "color",
+        "label": "Graphite",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-011",
+    "name": "Garmin Fenix 8",
+    "category": "smartwatches",
+    "price": 9000,
+    "stock": 9,
+    "variants": [
+      {
+        "id": "carbon-gray",
+        "type": "color",
+        "label": "Carbon Gray",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "slate-gray",
+        "type": "color",
+        "label": "Slate Gray",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-012",
+    "name": "Fitbit Sense 2",
+    "category": "smartwatches",
+    "price": 3000,
+    "stock": 47,
+    "variants": [
+      {
+        "id": "shadow-gray",
+        "type": "color",
+        "label": "Shadow Gray",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "lunar-white",
+        "type": "color",
+        "label": "Lunar White",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue-mist",
+        "type": "color",
+        "label": "Blue Mist",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-013",
+    "name": "Apple MacBook Pro 14-inch (M3 Pro)",
+    "category": "laptops",
+    "price": 17800,
+    "stock": 8,
+    "variants": [
+      {
+        "id": "512gb-18gb",
+        "type": "configuration",
+        "label": "512GB SSD · 18GB RAM",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "1tb-18gb",
+        "type": "configuration",
+        "label": "1TB SSD · 18GB RAM",
+        "priceModifier": 3000,
+        "available": true
+      },
+      {
+        "id": "1tb-36gb",
+        "type": "configuration",
+        "label": "1TB SSD · 36GB RAM",
+        "priceModifier": 6000,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-014",
+    "name": "Apple MacBook Pro 13-inch (M1)",
+    "category": "laptops",
+    "price": 12500,
+    "stock": 14,
+    "variants": [
+      {
+        "id": "space-gray",
+        "type": "color",
+        "label": "Space Gray",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB SSD",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB SSD",
+        "priceModifier": 1500,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-015",
+    "name": "ASUS ROG Zephyrus G16",
+    "category": "laptops",
+    "price": 20000,
+    "stock": 11,
+    "variants": [
+      {
+        "id": "1tb-16gb",
+        "type": "configuration",
+        "label": "1TB SSD · 16GB RAM",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "2tb-16gb",
+        "type": "configuration",
+        "label": "2TB SSD · 16GB RAM",
+        "priceModifier": 3000,
+        "available": true
+      },
+      {
+        "id": "1tb-32gb",
+        "type": "configuration",
+        "label": "1TB SSD · 32GB RAM",
+        "priceModifier": 2250,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-016",
+    "name": "Lenovo ThinkPad X1 Carbon Gen 12",
+    "category": "laptops",
+    "price": 17500,
+    "stock": 19,
+    "variants": [
+      {
+        "id": "512gb-16gb",
+        "type": "configuration",
+        "label": "512GB SSD · 16GB RAM",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "1tb-16gb",
+        "type": "configuration",
+        "label": "1TB SSD · 16GB RAM",
+        "priceModifier": 1500,
+        "available": true
+      },
+      {
+        "id": "512gb-32gb",
+        "type": "configuration",
+        "label": "512GB SSD · 32GB RAM",
+        "priceModifier": 3000,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-029",
+    "name": "Apple iPhone 15",
+    "category": "iphones",
+    "price": 4800,
+    "stock": 32,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "yellow",
+        "type": "color",
+        "label": "Yellow",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "green",
+        "type": "color",
+        "label": "Green",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "pink",
+        "type": "color",
+        "label": "Pink",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue",
+        "type": "color",
+        "label": "Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 500,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 1000,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-030",
+    "name": "Apple iPhone 14",
+    "category": "iphones",
+    "price": 3600,
+    "stock": 41,
+    "variants": [
+      {
+        "id": "midnight",
+        "type": "color",
+        "label": "Midnight",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "starlight",
+        "type": "color",
+        "label": "Starlight",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue",
+        "type": "color",
+        "label": "Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "purple",
+        "type": "color",
+        "label": "Purple",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "product-red",
+        "type": "color",
+        "label": "Product Red",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "yellow",
+        "type": "color",
+        "label": "Yellow",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 400,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 800,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-031",
+    "name": "Meta Quest 3S",
+    "category": "gaming",
+    "price": 4650,
+    "stock": 14,
+    "variants": [
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 400,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-032",
+    "name": "Sony PlayStation VR2",
+    "category": "gaming",
+    "price": 8525,
+    "stock": 8,
+    "variants": [
+      {
+        "id": "standard",
+        "type": "edition",
+        "label": "Standard Edition",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "horizon",
+        "type": "edition",
+        "label": "Horizon Bundle",
+        "priceModifier": 800,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-033",
+    "name": "Apple Vision Pro",
+    "category": "gaming",
+    "price": 54250,
+    "stock": 3,
+    "variants": [
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 4000,
+        "available": true
+      },
+      {
+        "id": "1tb",
+        "type": "storage",
+        "label": "1TB",
+        "priceModifier": 8000,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-061",
+    "name": "Sony PlayStation 5 Slim",
+    "category": "gaming",
+    "price": 8999,
+    "stock": 12,
+    "variants": [
+      {
+        "id": "digital",
+        "type": "edition",
+        "label": "Digital Edition 1TB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "disc",
+        "type": "edition",
+        "label": "Disc Edition 1TB",
+        "priceModifier": 1200,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-058",
+    "name": "Apple iPhone 15 Pro Max",
+    "category": "iphones",
+    "price": 7800,
+    "stock": 14,
+    "variants": [
+      {
+        "id": "black-titanium",
+        "type": "color",
+        "label": "Black Titanium",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "white-titanium",
+        "type": "color",
+        "label": "White Titanium",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "natural-titanium",
+        "type": "color",
+        "label": "Natural Titanium",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue",
+        "type": "color",
+        "label": "Blue Titanium",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 700,
+        "available": true
+      },
+      {
+        "id": "1tb",
+        "type": "storage",
+        "label": "1TB",
+        "priceModifier": 1400,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-059",
+    "name": "Apple iPhone 14 Pro",
+    "category": "iphones",
+    "price": 5200,
+    "stock": 22,
+    "variants": [
+      {
+        "id": "space-gray",
+        "type": "color",
+        "label": "Space Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "gold",
+        "type": "color",
+        "label": "Gold",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "purple",
+        "type": "color",
+        "label": "Deep Purple",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 500,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 1000,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-060",
+    "name": "Apple iPhone 13 Pro Max",
+    "category": "iphones",
+    "price": 4400,
+    "stock": 19,
+    "variants": [
+      {
+        "id": "sierra-blue",
+        "type": "color",
+        "label": "Sierra Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "graphite",
+        "type": "color",
+        "label": "Graphite",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "gold",
+        "type": "color",
+        "label": "Gold",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 400,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 800,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-034",
+    "name": "Apple iPhone 13 Pro",
+    "category": "iphones",
+    "price": 3800,
+    "stock": 16,
+    "variants": [
+      {
+        "id": "sierra-blue",
+        "type": "color",
+        "label": "Sierra Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "graphite",
+        "type": "color",
+        "label": "Graphite",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 400,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 800,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-035",
+    "name": "Apple iPhone 13",
+    "category": "iphones",
+    "price": 3200,
+    "stock": 28,
+    "variants": [
+      {
+        "id": "midnight",
+        "type": "color",
+        "label": "Midnight",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "starlight",
+        "type": "color",
+        "label": "Starlight",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue",
+        "type": "color",
+        "label": "Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "pink",
+        "type": "color",
+        "label": "Pink",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "product-red",
+        "type": "color",
+        "label": "Product Red",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 350,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 700,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-036",
+    "name": "Apple iPhone 12 Pro",
+    "category": "iphones",
+    "price": 2800,
+    "stock": 24,
+    "variants": [
+      {
+        "id": "graphite",
+        "type": "color",
+        "label": "Graphite",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "gold",
+        "type": "color",
+        "label": "Gold",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue",
+        "type": "color",
+        "label": "Pacific Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 300,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 600,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-037",
+    "name": "Apple iPhone 12",
+    "category": "iphones",
+    "price": 2400,
+    "stock": 35,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "white",
+        "type": "color",
+        "label": "White",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue",
+        "type": "color",
+        "label": "Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "green",
+        "type": "color",
+        "label": "Green",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "product-red",
+        "type": "color",
+        "label": "Product Red",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "purple",
+        "type": "color",
+        "label": "Purple",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "64gb",
+        "type": "storage",
+        "label": "64GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 250,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 500,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-038",
+    "name": "Apple iPhone 11",
+    "category": "iphones",
+    "price": 1800,
+    "stock": 30,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "white",
+        "type": "color",
+        "label": "White",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "teal",
+        "type": "color",
+        "label": "Teal / Green",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "yellow",
+        "type": "color",
+        "label": "Yellow",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "purple",
+        "type": "color",
+        "label": "Purple",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "product-red",
+        "type": "color",
+        "label": "Product Red",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "64gb",
+        "type": "storage",
+        "label": "64GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 200,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 400,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-039",
+    "name": "Sony SRS-XB100",
+    "category": "speakers",
+    "price": 420,
+    "stock": 28,
+    "variants": []
+  },
+  {
+    "id": "zgv-040",
+    "name": "Sony SRS-XB33",
+    "category": "speakers",
+    "price": 1100,
+    "stock": 20,
+    "variants": []
+  },
+  {
+    "id": "zgv-041",
+    "name": "Sony SRS-XG300",
+    "category": "speakers",
+    "price": 2100,
+    "stock": 14,
+    "variants": []
+  },
+  {
+    "id": "zgv-042",
+    "name": "Sony SRS-XB Portable Speaker",
+    "category": "speakers",
+    "price": 680,
+    "stock": 22,
+    "variants": []
+  },
+  {
+    "id": "zgv-043",
+    "name": "Sony ULT FIELD 5",
+    "category": "speakers",
+    "price": 2800,
+    "stock": 10,
+    "variants": []
+  },
+  {
+    "id": "zgv-044",
+    "name": "Sony ULT FIELD 7",
+    "category": "speakers",
+    "price": 4200,
+    "stock": 8,
+    "variants": []
+  },
+  {
+    "id": "zgv-045",
+    "name": "JBL Flip 6",
+    "category": "speakers",
+    "price": 1750,
+    "stock": 30,
+    "variants": []
+  },
+  {
+    "id": "zgv-046",
+    "name": "JBL Charge 5",
+    "category": "speakers",
+    "price": 1450,
+    "stock": 25,
+    "variants": []
+  },
+  {
+    "id": "zgv-047",
+    "name": "JBL Xtreme 4",
+    "category": "speakers",
+    "price": 3599,
+    "stock": 12,
+    "variants": []
+  },
+  {
+    "id": "zgv-048",
+    "name": "JBL Boombox 3",
+    "category": "speakers",
+    "price": 3900,
+    "stock": 9,
+    "variants": []
+  },
+  {
+    "id": "zgv-049",
+    "name": "JBL PartyBox 310",
+    "category": "speakers",
+    "price": 4800,
+    "stock": 7,
+    "variants": []
+  },
+  {
+    "id": "zgv-050",
+    "name": "JBL PartyBox 330",
+    "category": "speakers",
+    "price": 5500,
+    "stock": 6,
+    "variants": []
+  },
+  {
+    "id": "zgv-051",
+    "name": "JBL PartyBox Stage 320",
+    "category": "speakers",
+    "price": 6749,
+    "stock": 5,
+    "variants": []
+  },
+  {
+    "id": "zgv-052",
+    "name": "JBL PartyBox 720",
+    "category": "speakers",
+    "price": 9500,
+    "stock": 4,
+    "variants": []
+  },
+  {
+    "id": "zgv-054",
+    "name": "Anker Soundcore Motion B",
+    "category": "speakers",
+    "price": 580,
+    "stock": 24,
+    "variants": []
+  },
+  {
+    "id": "zgv-055",
+    "name": "Anker Soundcore Rave Mini",
+    "category": "speakers",
+    "price": 850,
+    "stock": 18,
+    "variants": []
+  },
+  {
+    "id": "zgv-056",
+    "name": "Anker Soundcore Rave Neo SE",
+    "category": "speakers",
+    "price": 1200,
+    "stock": 14,
+    "variants": []
+  },
+  {
+    "id": "zgv-057",
+    "name": "Anker Soundcore Boom 2",
+    "category": "speakers",
+    "price": 2200,
+    "stock": 10,
+    "variants": []
+  }
+]
