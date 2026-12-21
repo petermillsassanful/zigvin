@@ -10,7 +10,9 @@ const categoryLabels = {
   speakers: 'Speakers',
   iphones: 'iPhones',
   smartphones: 'Smartphones',
-  cameras: 'Cameras'
+  cameras: 'Cameras',
+  tvs: 'TVs & Projectors',
+  monitors: 'Monitors'
 };
 
 const jijiPricesGHS = {
@@ -29,7 +31,9 @@ const jijiPricesGHS = {
   'zgv-070': 6800, 'zgv-071': 5800, 'zgv-072': 4900, 'zgv-073': 1350,
   'zgv-074': 15200, 'zgv-075': 34500, 'zgv-076': 7599, 'zgv-077': 4500,
   'zgv-078': 8200, 'zgv-079': 5400, 'zgv-080': 9500,
-  'zgv-081': 32000, 'zgv-082': 2950, 'zgv-083': 2899, 'zgv-084': 6699
+  'zgv-081': 32000, 'zgv-082': 2950, 'zgv-083': 2899, 'zgv-084': 6699,
+  'zgv-085': 20500, 'zgv-086': 16500, 'zgv-087': 11500, 'zgv-088': 15800,
+  'zgv-089': 7800, 'zgv-090': 3600, 'zgv-091': 3400, 'zgv-092': 4800
 };
 
 const mappedImages = {
@@ -2476,6 +2480,298 @@ const products = [
     warranty: '1 Year Huawei Warranty',
     returnPolicy: '30-day free returns',
     dateAdded: '2026-12-12'
+  }),
+
+  makeProduct({
+    id: 'zgv-085',
+    name: 'LG OLED evo G4 Series 65" 4K Smart TV',
+    slug: 'lg-oled-evo-g4-65-4k-tv',
+    category: 'tvs',
+    brand: 'LG',
+    price: 20500,
+    originalPrice: 20500,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 428,
+    stock: 5,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/products/lg/lg-oled-g4-65.jpeg'],
+    thumbnail: 'assets/products/lg/lg-oled-g4-65.jpeg',
+    description: 'LG OLED evo G4 65-inch 4K Smart TV delivers Brightness Booster Max with Micro Lens Array technology, the Alpha 11 AI Processor 4K, 144Hz native refresh rate, Dolby Vision, 4.2ch 60W Dolby Atmos audio, and a flush One-Wall design.',
+    shortDescription: '65" 4K OLED evo, Alpha 11 AI, 144Hz, Brightness Booster Max, webOS',
+    specs: {
+      Display: '65-inch 4K OLED evo (3840 x 2160), Brightness Booster Max',
+      Processor: 'Alpha 11 AI Processor 4K',
+      'Refresh Rate': '144Hz Native (G-Sync, FreeSync Premium, VRR)',
+      HDR: 'Dolby Vision, HDR10, HLG',
+      Audio: '4.2ch 60W with Dolby Atmos',
+      'Smart Platform': 'LG webOS with ThinQ AI'
+    },
+    variants: [
+      { id: '65-inch', label: '65-inch', type: 'size', available: true, priceModifier: 0 }
+    ],
+    tags: ['lg', 'oled', 'g4', 'tv', '4k', '144hz', 'smart-tv', 'new'],
+    shipping: { free: true, estimatedDays: '2-5 business days', weight: '24.5kg' },
+    warranty: '2 Year LG Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-08-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-086',
+    name: 'LG OLED evo C4 55" 4K 144Hz Smart TV',
+    slug: 'lg-oled-evo-c4-55-4k-tv',
+    category: 'tvs',
+    brand: 'LG',
+    price: 16500,
+    originalPrice: 16500,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 615,
+    stock: 7,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/products/lg/lg-oled-c4-55.jpeg'],
+    thumbnail: 'assets/products/lg/lg-oled-c4-55.jpeg',
+    description: 'LG OLED evo C4 55-inch 4K Smart TV pairs self-lit OLED pixels with the Alpha 9 AI Processor Gen-7, 144Hz Game Mode with 0.1ms response time, 4x HDMI 2.1 ports, Dolby Vision, Dolby Atmos, and webOS 24 with Magic Remote.',
+    shortDescription: '55" 4K OLED evo, Alpha 9 Gen-7, 144Hz, 4x HDMI 2.1, Dolby Vision',
+    specs: {
+      Display: '55-inch 4K OLED evo (3840 x 2160)',
+      Processor: 'Alpha 9 AI Processor 4K Gen-7',
+      'Refresh Rate': '120Hz Native / 144Hz Game Mode (0.1ms)',
+      Ports: '4x HDMI 2.1 (eARC, VRR, ALLM), 3x USB',
+      Audio: '2.2ch 40W with Dolby Atmos',
+      'Smart Platform': 'webOS 24 with LG Magic Remote'
+    },
+    variants: [
+      { id: '55-inch', label: '55-inch', type: 'size', available: true, priceModifier: 0 }
+    ],
+    tags: ['lg', 'oled', 'c4', 'tv', '4k', '144hz', 'gaming-tv'],
+    shipping: { free: true, estimatedDays: '2-5 business days', weight: '16.0kg' },
+    warranty: '2 Year LG Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-07-20'
+  }),
+
+  makeProduct({
+    id: 'zgv-087',
+    name: 'LG 65" 4K UHD AI Smart TV (65UN85C)',
+    slug: 'lg-65-4k-uhd-ai-smart-tv',
+    category: 'tvs',
+    brand: 'LG',
+    price: 11500,
+    originalPrice: 11500,
+    discount: 0,
+    rating: 4.6,
+    reviewCount: 289,
+    stock: 9,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/lg/lg-uhd-65un85c.jpeg'],
+    thumbnail: 'assets/products/lg/lg-uhd-65un85c.jpeg',
+    description: 'LG 65-inch 4K Ultra HD AI Smart TV delivers crisp 4K resolution with AI Picture & Sound upscaling, HDR10 and HLG support, webOS smart apps, built-in Wi-Fi and Bluetooth, and a sleek narrow-bezel design.',
+    shortDescription: '65" 4K UHD LED, AI Upscaling, HDR10, webOS Smart TV',
+    specs: {
+      Display: '65-inch 4K Ultra HD (3840 x 2160)',
+      HDR: 'HDR10, HLG',
+      'Smart Platform': 'LG webOS ThinQ AI',
+      Connectivity: 'HDMI, USB, Wi-Fi, Bluetooth',
+      Audio: 'AI Sound Pro, 20W Stereo'
+    },
+    variants: [
+      { id: '65-inch', label: '65-inch', type: 'size', available: true, priceModifier: 0 }
+    ],
+    tags: ['lg', '4k', 'smart-tv', 'uhd', '65-inch'],
+    shipping: { free: true, estimatedDays: '2-5 business days', weight: '21.5kg' },
+    warranty: '2 Year LG Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-11-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-088',
+    name: 'LG CineBeam Q HU710PB 4K Laser Mini Projector',
+    slug: 'lg-cinebeam-q-hu710pb-4k-projector',
+    category: 'tvs',
+    brand: 'LG',
+    price: 15800,
+    originalPrice: 15800,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 174,
+    stock: 6,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/products/lg/lg-cinebeam-q-hu710pb.jpeg'],
+    thumbnail: 'assets/products/lg/lg-cinebeam-q-hu710pb.jpeg',
+    description: 'LG CineBeam Q (HU710PB) is a compact 4K UHD RGB laser projector projecting 50 to 120 inches with 500 ANSI lumens, 450,000:1 contrast ratio, webOS streaming apps, AirPlay 2, Auto Focus/Keystone, and a 360-degree rotating handle stand.',
+    shortDescription: '4K UHD RGB Laser, 50-120" screen, 450,000:1 contrast, webOS, AirPlay 2',
+    specs: {
+      Resolution: '4K UHD (3840 x 2160)',
+      'Light Source': '3-Channel RGB Laser (20,000 hrs), 500 ANSI Lumens',
+      'Screen Size': '50 to 120 inches (1.2:1 throw ratio)',
+      Contrast: '450,000:1',
+      'Smart Platform': 'LG webOS (Netflix, YouTube, Prime Video, AirPlay 2)',
+      Ports: '1x HDMI eARC, 1x USB-C (data & power)',
+      Weight: '1.49kg'
+    },
+    variants: [
+      { id: 'standard', label: 'HU710PB Silver/Black', type: 'edition', available: true, priceModifier: 0 }
+    ],
+    tags: ['lg', 'cinebeam', 'projector', '4k', 'laser', 'portable', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '1.65kg' },
+    warranty: '1 Year LG Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-09-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-089',
+    name: 'LG SC9S 3.1.3ch Dolby Atmos Soundbar',
+    slug: 'lg-sc9s-313ch-dolby-atmos-soundbar',
+    category: 'speakers',
+    brand: 'LG',
+    price: 7800,
+    originalPrice: 7800,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 236,
+    stock: 8,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: false,
+    images: ['assets/products/lg/lg-sc9s-soundbar.jpeg'],
+    thumbnail: 'assets/products/lg/lg-sc9s-soundbar.jpeg',
+    description: 'LG SC9S 3.1.3-channel 400W soundbar with wireless subwoofer delivers triple up-firing channels, Dolby Atmos, DTS:X, IMAX Enhanced, WOW Orchestra, and an included synergy bracket built to mount seamlessly under LG OLED C-series TVs.',
+    shortDescription: '3.1.3ch 400W, Dolby Atmos, DTS:X, IMAX Enhanced, OLED C synergy bracket',
+    specs: {
+      Channels: '3.1.3ch with Wireless Subwoofer',
+      Power: '400W Total Output',
+      Audio: 'Dolby Atmos, DTS:X, IMAX Enhanced, Hi-Res Audio',
+      Features: 'WOW Orchestra, WOW Interface, LG OLED C Synergy Bracket',
+      Connectivity: 'HDMI eARC/In, Optical, USB, Wi-Fi, Bluetooth'
+    },
+    variants: [
+      { id: 'black', label: 'Matte Black', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['lg', 'soundbar', 'dolby-atmos', 'sc9s', 'speaker', 'home-theater'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '10.2kg' },
+    warranty: '1 Year LG Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-10-05'
+  }),
+
+  makeProduct({
+    id: 'zgv-090',
+    name: 'LG S65TR 5.1ch Soundbar System',
+    slug: 'lg-s65tr-51ch-soundbar-system',
+    category: 'speakers',
+    brand: 'LG',
+    price: 3600,
+    originalPrice: 3600,
+    discount: 0,
+    rating: 4.7,
+    reviewCount: 412,
+    stock: 12,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/lg/lg-s65tr-soundbar.jpeg'],
+    thumbnail: 'assets/products/lg/lg-s65tr-soundbar.jpeg',
+    description: 'LG S65TR 5.1-channel 600W home theater soundbar system includes a wireless subwoofer and two wireless rear surround speakers, featuring AI Sound Pro, Clear Voice Pro, Dolby Digital, DTS Digital Surround, and Bluetooth 5.3.',
+    shortDescription: '5.1ch 600W, wireless subwoofer + rear speakers, AI Sound Pro',
+    specs: {
+      Channels: '5.1ch (Soundbar + Wireless Subwoofer + 2x Wireless Rear Speakers)',
+      Power: '600W Total Output',
+      Audio: 'Dolby Digital, DTS Digital Surround, AI Sound Pro, Clear Voice Pro',
+      Connectivity: 'HDMI ARC, Optical, USB, Bluetooth 5.3'
+    },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['lg', 'soundbar', 's65tr', '5.1', 'surround', 'speaker'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '9.8kg' },
+    warranty: '1 Year LG Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-09-18'
+  }),
+
+  makeProduct({
+    id: 'zgv-091',
+    name: 'LG UltraGear 27GS60F-B 27" 180Hz Gaming Monitor',
+    slug: 'lg-ultragear-27gs60f-27-180hz-monitor',
+    category: 'monitors',
+    brand: 'LG',
+    price: 3400,
+    originalPrice: 3400,
+    discount: 0,
+    rating: 4.7,
+    reviewCount: 340,
+    stock: 11,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: false,
+    images: ['assets/products/lg/lg-ultragear-27gs60f.jpeg'],
+    thumbnail: 'assets/products/lg/lg-ultragear-27gs60f.jpeg',
+    description: 'LG UltraGear 27GS60F-B 27-inch Full HD IPS gaming monitor delivers a 180Hz refresh rate, 1ms (GtG) response time, sRGB 99% color coverage, HDR10, NVIDIA G-Sync compatibility, and AMD FreeSync.',
+    shortDescription: '27" FHD IPS, 180Hz, 1ms GtG, G-Sync & FreeSync, HDR10',
+    specs: {
+      Display: '27-inch IPS Full HD (1920 x 1080), sRGB 99%',
+      'Refresh Rate': '180Hz',
+      'Response Time': '1ms (GtG)',
+      Sync: 'NVIDIA G-Sync Compatible, AMD FreeSync',
+      Ports: 'HDMI 2.0, DisplayPort 1.4, Headphone Out'
+    },
+    variants: [
+      { id: '27-fhd-180hz', label: '27" FHD 180Hz', type: 'edition', available: true, priceModifier: 0 }
+    ],
+    tags: ['lg', 'ultragear', 'monitor', 'gaming', '180hz', 'ips'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '5.9kg' },
+    warranty: '1 Year LG Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-11-25'
+  }),
+
+  makeProduct({
+    id: 'zgv-092',
+    name: 'LG UltraGear 27GR83Q-B 27" QHD 240Hz Gaming Monitor',
+    slug: 'lg-ultragear-27gr83q-27-qhd-240hz-monitor',
+    category: 'monitors',
+    brand: 'LG',
+    price: 4800,
+    originalPrice: 4800,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 504,
+    stock: 9,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/products/lg/lg-ultragear-27gr83q.jpeg'],
+    thumbnail: 'assets/products/lg/lg-ultragear-27gr83q.jpeg',
+    description: 'LG UltraGear 27GR83Q-B 27-inch QHD (2560x1440) IPS gaming monitor features a 240Hz refresh rate, 1ms (GtG) response time, VESA DisplayHDR 400, DCI-P3 95% color gamut, 2x HDMI 2.1 ports, USB hub, and a height/tilt/pivot ergonomic stand.',
+    shortDescription: '27" QHD 1440p IPS, 240Hz, 1ms GtG, 2x HDMI 2.1, DisplayHDR 400',
+    specs: {
+      Display: '27-inch IPS QHD (2560 x 1440), DCI-P3 95%, DisplayHDR 400',
+      'Refresh Rate': '240Hz',
+      'Response Time': '1ms (GtG)',
+      Sync: 'NVIDIA G-Sync Compatible, AMD FreeSync Premium',
+      Ports: '2x HDMI 2.1, 1x DisplayPort 1.4, USB 3.0 Hub, 4-pole Audio',
+      Stand: 'Height, Tilt, Pivot adjustable'
+    },
+    variants: [
+      { id: '27-qhd-240hz', label: '27" QHD 240Hz', type: 'edition', available: true, priceModifier: 0 }
+    ],
+    tags: ['lg', 'ultragear', 'monitor', 'gaming', '240hz', 'qhd', 'hdmi-2.1', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '6.8kg' },
+    warranty: '1 Year LG Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-06-10'
   })
 
 ];

@@ -1989,5 +1989,133 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "zgv-085",
+    "name": "LG OLED evo G4 Series 65\" 4K Smart TV",
+    "category": "tvs",
+    "price": 20500,
+    "stock": 5,
+    "variants": [
+      {
+        "id": "65-inch",
+        "type": "size",
+        "label": "65-inch",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-086",
+    "name": "LG OLED evo C4 55\" 4K 144Hz Smart TV",
+    "category": "tvs",
+    "price": 16500,
+    "stock": 7,
+    "variants": [
+      {
+        "id": "55-inch",
+        "type": "size",
+        "label": "55-inch",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-087",
+    "name": "LG 65\" 4K UHD AI Smart TV (65UN85C)",
+    "category": "tvs",
+    "price": 11500,
+    "stock": 9,
+    "variants": [
+      {
+        "id": "65-inch",
+        "type": "size",
+        "label": "65-inch",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-088",
+    "name": "LG CineBeam Q HU710PB 4K Laser Mini Projector",
+    "category": "tvs",
+    "price": 15800,
+    "stock": 6,
+    "variants": [
+      {
+        "id": "standard",
+        "type": "edition",
+        "label": "HU710PB Silver/Black",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-089",
+    "name": "LG SC9S 3.1.3ch Dolby Atmos Soundbar",
+    "category": "speakers",
+    "price": 7800,
+    "stock": 8,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Matte Black",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-090",
+    "name": "LG S65TR 5.1ch Soundbar System",
+    "category": "speakers",
+    "price": 3600,
+    "stock": 12,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-091",
+    "name": "LG UltraGear 27GS60F-B 27\" 180Hz Gaming Monitor",
+    "category": "monitors",
+    "price": 3400,
+    "stock": 11,
+    "variants": [
+      {
+        "id": "27-fhd-180hz",
+        "type": "edition",
+        "label": "27\" FHD 180Hz",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-092",
+    "name": "LG UltraGear 27GR83Q-B 27\" QHD 240Hz Gaming Monitor",
+    "category": "monitors",
+    "price": 4800,
+    "stock": 9,
+    "variants": [
+      {
+        "id": "27-qhd-240hz",
+        "type": "edition",
+        "label": "27\" QHD 240Hz",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
   }
 ]
