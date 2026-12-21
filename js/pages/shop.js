@@ -7,9 +7,9 @@ import { renderProductCard, initProductActions, initProductImageFallbacks } from
 const params = new URLSearchParams(location.search);
 const pageSize = 12;
 const state = { category: params.get('category') || 'all', minPrice: params.has('minPrice') ? Number(params.get('minPrice')) : null, maxPrice: params.has('maxPrice') ? Number(params.get('maxPrice')) : null, brands: params.get('brand') ? params.get('brand').split(',') : [], minRating: Number(params.get('minRating')) || 0, inStock: params.get('inStock') === 'true', onSale: params.get('sale') === 'true', isNew: params.get('new') === 'true', sort: params.get('sort') || 'featured', query: params.get('q') || '', page: Math.max(1, Number(params.get('page')) || 1), brandsExpanded: false };
-const categoryLabels = { all: 'All', headphones: 'Headphones', earphones: 'Earphones', smartwatches: 'Smartwatches', laptops: 'Laptops', gaming: 'Gaming & VR', speakers: 'Speakers', iphones: 'iPhones', smartphones: 'Smartphones', cameras: 'Cameras', tvs: 'TVs & Projectors', monitors: 'Monitors' };
+const categoryLabels = { all: 'All', headphones: 'Headphones', earphones: 'Earphones', smartwatches: 'Smartwatches', laptops: 'Laptops', gaming: 'Gaming & VR', speakers: 'Speakers', iphones: 'iPhones', smartphones: 'Smartphones', cameras: 'Cameras', tvs: 'TVs & Projectors', monitors: 'Monitors', tablets: 'Tablets' };
 const categoryDescriptions = {
-  all: 'Browse headphones, wearables, computers, gaming, home audio, smartphones, cameras, TVs and monitors.',
+  all: 'Browse headphones, wearables, computers, gaming, home audio, smartphones, tablets, cameras, TVs and monitors.',
   headphones: 'Explore studio monitors, noise-cancelling and wireless over-ear headphones.',
   earphones: 'Shop true wireless earbuds, in-ear monitors and sports earphones.',
   smartwatches: 'Track fitness, health metrics and notifications with top smartwatches.',
@@ -19,8 +19,9 @@ const categoryDescriptions = {
   iphones: 'Original Apple iPhones with Super Retina displays, A-series chips and pro cameras.',
   smartphones: 'Latest Android smartphones with long battery life, AMOLED displays and 5G connectivity.',
   cameras: 'Mirrorless digital cameras and lens kits for photography and 4K/8K video.',
-  tvs: '4K OLED smart TVs and laser projectors for cinema-grade home entertainment.',
-  monitors: 'High-refresh-rate IPS and OLED gaming and creator monitors.'
+  tvs: '4K OLED and QLED smart TVs and laser projectors for cinema-grade home entertainment.',
+  monitors: 'High-refresh-rate IPS and OLED gaming and creator monitors.',
+  tablets: 'Large-screen AMOLED tablets with stylus support for work and creativity.'
 };
 const byId = (id) => document.getElementById(id);
 const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));

@@ -2117,5 +2117,328 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "zgv-093",
+    "name": "Samsung Galaxy S25 Ultra",
+    "category": "smartphones",
+    "price": 17500,
+    "stock": 10,
+    "variants": [
+      {
+        "id": "titanium-black-512",
+        "type": "edition",
+        "label": "Titanium Black / 512GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "titanium-gray-512",
+        "type": "edition",
+        "label": "Titanium Gray / 512GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "titanium-silverblue-256",
+        "type": "edition",
+        "label": "Titanium Silverblue / 256GB",
+        "priceModifier": -1200,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-094",
+    "name": "Samsung Galaxy S25 5G",
+    "category": "smartphones",
+    "price": 12500,
+    "stock": 14,
+    "variants": [
+      {
+        "id": "silver-shadow-256",
+        "type": "color",
+        "label": "Silver Shadow / 256GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "navy-256",
+        "type": "color",
+        "label": "Navy / 256GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "icyblue-128",
+        "type": "color",
+        "label": "Icyblue / 128GB",
+        "priceModifier": -800,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-095",
+    "name": "Samsung Galaxy Z Flip 6",
+    "category": "smartphones",
+    "price": 12200,
+    "stock": 11,
+    "variants": [
+      {
+        "id": "mint",
+        "type": "color",
+        "label": "Mint",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "crafted-black",
+        "type": "color",
+        "label": "Crafted Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue",
+        "type": "color",
+        "label": "Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "yellow",
+        "type": "color",
+        "label": "Yellow",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver-shadow",
+        "type": "color",
+        "label": "Silver Shadow",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "512gb",
+        "type": "storage",
+        "label": "512GB",
+        "priceModifier": 1000,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-096",
+    "name": "Samsung Galaxy A55 5G",
+    "category": "smartphones",
+    "price": 6200,
+    "stock": 18,
+    "variants": [
+      {
+        "id": "awesome-iceblue",
+        "type": "color",
+        "label": "Awesome Iceblue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "awesome-navy",
+        "type": "color",
+        "label": "Awesome Navy",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "awesome-lilac",
+        "type": "color",
+        "label": "Awesome Lilac",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 500,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-097",
+    "name": "Samsung Galaxy A35 5G",
+    "category": "smartphones",
+    "price": 4800,
+    "stock": 22,
+    "variants": [
+      {
+        "id": "awesome-navy",
+        "type": "color",
+        "label": "Awesome Navy",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "awesome-iceblue",
+        "type": "color",
+        "label": "Awesome Iceblue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "awesome-lilac",
+        "type": "color",
+        "label": "Awesome Lilac",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-098",
+    "name": "Samsung Galaxy Tab S10 Ultra",
+    "category": "tablets",
+    "price": 20500,
+    "stock": 6,
+    "variants": [
+      {
+        "id": "moonstone-gray-256",
+        "type": "edition",
+        "label": "Moonstone Gray / 256GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "platinum-silver-512",
+        "type": "edition",
+        "label": "Platinum Silver / 512GB",
+        "priceModifier": 2200,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-099",
+    "name": "Samsung Galaxy Watch Ultra (47mm LTE)",
+    "category": "smartwatches",
+    "price": 8500,
+    "stock": 9,
+    "variants": [
+      {
+        "id": "titanium-gray",
+        "type": "color",
+        "label": "Titanium Gray",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "titanium-silver",
+        "type": "color",
+        "label": "Titanium Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "titanium-white",
+        "type": "color",
+        "label": "Titanium White",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-100",
+    "name": "Samsung Galaxy Buds 3 Pro",
+    "category": "earphones",
+    "price": 2150,
+    "stock": 20,
+    "variants": [
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "white",
+        "type": "color",
+        "label": "White",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-101",
+    "name": "Samsung 55\" QLED 4K Smart TV (Q60D)",
+    "category": "tvs",
+    "price": 13400,
+    "stock": 7,
+    "variants": [
+      {
+        "id": "55-inch",
+        "type": "size",
+        "label": "55-inch",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-102",
+    "name": "Samsung HW-Q990D 11.1.4ch Dolby Atmos Soundbar",
+    "category": "speakers",
+    "price": 10500,
+    "stock": 5,
+    "variants": [
+      {
+        "id": "titan-black",
+        "type": "color",
+        "label": "Titan Black",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-103",
+    "name": "Samsung HW-Q600F 3.1.2ch Dolby Atmos Soundbar",
+    "category": "speakers",
+    "price": 6599,
+    "stock": 9,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
   }
 ]

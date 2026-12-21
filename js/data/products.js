@@ -12,7 +12,8 @@ const categoryLabels = {
   smartphones: 'Smartphones',
   cameras: 'Cameras',
   tvs: 'TVs & Projectors',
-  monitors: 'Monitors'
+  monitors: 'Monitors',
+  tablets: 'Tablets'
 };
 
 const jijiPricesGHS = {
@@ -33,7 +34,10 @@ const jijiPricesGHS = {
   'zgv-078': 8200, 'zgv-079': 5400, 'zgv-080': 9500,
   'zgv-081': 32000, 'zgv-082': 2950, 'zgv-083': 2899, 'zgv-084': 6699,
   'zgv-085': 20500, 'zgv-086': 16500, 'zgv-087': 11500, 'zgv-088': 15800,
-  'zgv-089': 7800, 'zgv-090': 3600, 'zgv-091': 3400, 'zgv-092': 4800
+  'zgv-089': 7800, 'zgv-090': 3600, 'zgv-091': 3400, 'zgv-092': 4800,
+  'zgv-093': 17500, 'zgv-094': 12500, 'zgv-095': 12200, 'zgv-096': 6200,
+  'zgv-097': 4800, 'zgv-098': 20500, 'zgv-099': 8500, 'zgv-100': 2150,
+  'zgv-101': 13400, 'zgv-102': 10500, 'zgv-103': 6599
 };
 
 const mappedImages = {
@@ -2772,6 +2776,442 @@ const products = [
     warranty: '1 Year LG Warranty',
     returnPolicy: '30-day free returns',
     dateAdded: '2026-06-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-093',
+    name: 'Samsung Galaxy S25 Ultra',
+    slug: 'samsung-galaxy-s25-ultra',
+    category: 'smartphones',
+    brand: 'Samsung',
+    price: 17500,
+    originalPrice: 17500,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 742,
+    stock: 10,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/products/samsung/samsung-galaxy-s25-ultra.jpeg'],
+    thumbnail: 'assets/products/samsung/samsung-galaxy-s25-ultra.jpeg',
+    description: 'Samsung Galaxy S25 Ultra features a 6.9-inch QHD+ Dynamic AMOLED 2X 120Hz display with Gorilla Armor, Snapdragon 8 Elite for Galaxy, a 200MP quad camera system with 5x periscope zoom, built-in S Pen, Galaxy AI, and a 5000mAh battery.',
+    shortDescription: '6.9" QHD+ AMOLED 120Hz, 200MP quad camera, S Pen, Snapdragon 8 Elite',
+    specs: {
+      Display: '6.9-inch QHD+ Dynamic AMOLED 2X, 120Hz',
+      Processor: 'Qualcomm Snapdragon 8 Elite for Galaxy',
+      'Memory & Storage': '12GB RAM, 256GB / 512GB / 1TB',
+      'Rear Camera': '200MP OIS + 50MP 5x Periscope + 10MP 3x Telephoto + 50MP Ultra-Wide',
+      Battery: '5000mAh, 45W fast charging',
+      Features: 'Built-in S Pen, Galaxy AI, IP68'
+    },
+    variants: [
+      { id: 'titanium-black-512', label: 'Titanium Black / 512GB', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'titanium-gray-512', label: 'Titanium Gray / 512GB', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'titanium-silverblue-256', label: 'Titanium Silverblue / 256GB', type: 'edition', available: true, priceModifier: -1200 }
+    ],
+    tags: ['samsung', 'galaxy-s25-ultra', 'smartphone', '200mp', 's-pen', '5g', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.218kg' },
+    warranty: '1 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-02-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-094',
+    name: 'Samsung Galaxy S25 5G',
+    slug: 'samsung-galaxy-s25-5g',
+    category: 'smartphones',
+    brand: 'Samsung',
+    price: 12500,
+    originalPrice: 12500,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 418,
+    stock: 14,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/products/samsung/samsung-galaxy-s25.jpeg'],
+    thumbnail: 'assets/products/samsung/samsung-galaxy-s25.jpeg',
+    description: 'Samsung Galaxy S25 5G packs flagship Snapdragon 8 Elite power into a sleek 6.2-inch 120Hz Dynamic LTPO AMOLED 2X display with 12GB RAM, 256GB storage, a 50MP triple camera with 3x optical zoom, and Galaxy AI on One UI 7.',
+    shortDescription: '6.2" 120Hz AMOLED, Snapdragon 8 Elite, 12GB/256GB, 50MP triple camera',
+    specs: {
+      Display: '6.2-inch FHD+ Dynamic LTPO AMOLED 2X, 120Hz',
+      Processor: 'Qualcomm Snapdragon 8 Elite (3nm)',
+      'Memory & Storage': '12GB RAM, 128GB / 256GB UFS 4.0',
+      'Rear Camera': '50MP OIS + 10MP 3x Telephoto + 12MP Ultra-Wide',
+      Battery: '4000mAh',
+      'Operating System': 'Android 15, One UI 7'
+    },
+    variants: [
+      { id: 'silver-shadow-256', label: 'Silver Shadow / 256GB', type: 'color', available: true, priceModifier: 0 },
+      { id: 'navy-256', label: 'Navy / 256GB', type: 'color', available: true, priceModifier: 0 },
+      { id: 'icyblue-128', label: 'Icyblue / 128GB', type: 'color', available: true, priceModifier: -800 }
+    ],
+    tags: ['samsung', 'galaxy-s25', '5g', 'smartphone', 'galaxy-ai', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.162kg' },
+    warranty: '1 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-02-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-095',
+    name: 'Samsung Galaxy Z Flip 6',
+    slug: 'samsung-galaxy-z-flip-6',
+    category: 'smartphones',
+    brand: 'Samsung',
+    price: 12200,
+    originalPrice: 12200,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 536,
+    stock: 11,
+    isNew: false,
+    isFeatured: true,
+    isBestSeller: true,
+    images: [
+      'assets/products/samsung/samsung-z-flip-6-mint.jpeg',
+      'assets/products/samsung/samsung-z-flip-6-black.jpeg',
+      'assets/products/samsung/samsung-z-flip-6-blue.jpeg',
+      'assets/products/samsung/samsung-z-flip-6-colors.jpeg'
+    ],
+    thumbnail: 'assets/products/samsung/samsung-z-flip-6-mint.jpeg',
+    description: 'Samsung Galaxy Z Flip 6 folds into your pocket and opens to a 6.7-inch 120Hz Dynamic AMOLED 2X display, paired with a 3.4-inch FlexWindow cover screen, 50MP FlexCam, Snapdragon 8 Gen 3, 12GB RAM, and IP48 durability across multiple color finishes.',
+    shortDescription: 'Foldable 6.7" 120Hz AMOLED, 50MP FlexCam, 12GB RAM, multiple colors',
+    specs: {
+      Display: '6.7-inch Dynamic AMOLED 2X 120Hz + 3.4-inch Super AMOLED Cover',
+      Processor: 'Snapdragon 8 Gen 3 for Galaxy',
+      'Memory & Storage': '12GB RAM, 256GB / 512GB',
+      'Rear Camera': '50MP OIS + 12MP Ultra-Wide',
+      Battery: '4000mAh, 25W wired + 15W wireless',
+      Durability: 'Armor Aluminum, IP48 water resistance'
+    },
+    variants: [
+      { id: 'mint', label: 'Mint', type: 'color', available: true, priceModifier: 0 },
+      { id: 'crafted-black', label: 'Crafted Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue', label: 'Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'yellow', label: 'Yellow', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver-shadow', label: 'Silver Shadow', type: 'color', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '512gb', label: '512GB', type: 'storage', available: true, priceModifier: 1000 }
+    ],
+    tags: ['samsung', 'z-flip-6', 'foldable', 'smartphone', '5g', 'flexcam'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.187kg' },
+    warranty: '1 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-08-20'
+  }),
+
+  makeProduct({
+    id: 'zgv-096',
+    name: 'Samsung Galaxy A55 5G',
+    slug: 'samsung-galaxy-a55-5g',
+    category: 'smartphones',
+    brand: 'Samsung',
+    price: 6200,
+    originalPrice: 6200,
+    discount: 0,
+    rating: 4.7,
+    reviewCount: 892,
+    stock: 18,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/samsung/samsung-galaxy-a55.jpeg'],
+    thumbnail: 'assets/products/samsung/samsung-galaxy-a55.jpeg',
+    description: 'Samsung Galaxy A55 5G combines a metal frame and Gorilla Glass Victus+ with a 6.6-inch 120Hz Super AMOLED display, Exynos 1480 processor, 50MP OIS triple camera, 32MP selfie camera, IP67 rating, and a 5000mAh battery.',
+    shortDescription: '6.6" 120Hz Super AMOLED, 50MP OIS camera, metal frame, IP67',
+    specs: {
+      Display: '6.6-inch FHD+ Super AMOLED, 120Hz',
+      Processor: 'Exynos 1480 (4nm)',
+      'Memory & Storage': '8GB RAM, 128GB / 256GB (microSD)',
+      'Rear Camera': '50MP OIS + 12MP Ultra-Wide + 5MP Macro',
+      Battery: '5000mAh, 25W fast charging',
+      Durability: 'IP67 water and dust resistance'
+    },
+    variants: [
+      { id: 'awesome-iceblue', label: 'Awesome Iceblue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'awesome-navy', label: 'Awesome Navy', type: 'color', available: true, priceModifier: 0 },
+      { id: 'awesome-lilac', label: 'Awesome Lilac', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 500 }
+    ],
+    tags: ['samsung', 'galaxy-a55', '5g', 'smartphone', 'amoled'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.213kg' },
+    warranty: '1 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-06-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-097',
+    name: 'Samsung Galaxy A35 5G',
+    slug: 'samsung-galaxy-a35-5g',
+    category: 'smartphones',
+    brand: 'Samsung',
+    price: 4800,
+    originalPrice: 4800,
+    discount: 0,
+    rating: 4.6,
+    reviewCount: 645,
+    stock: 22,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/samsung/samsung-galaxy-a35.jpeg'],
+    thumbnail: 'assets/products/samsung/samsung-galaxy-a35.jpeg',
+    description: 'Samsung Galaxy A35 5G features a 6.6-inch 120Hz Super AMOLED display, 50MP OIS main camera, 8GB RAM, 256GB expandable storage, IP67 water resistance, Knox Vault security, and a 5000mAh battery.',
+    shortDescription: '6.6" 120Hz Super AMOLED, 50MP OIS, 8GB/256GB, IP67',
+    specs: {
+      Display: '6.6-inch FHD+ Super AMOLED, 120Hz',
+      Processor: 'Exynos 1380 (5nm)',
+      'Memory & Storage': '8GB RAM, 128GB / 256GB (microSD)',
+      'Rear Camera': '50MP OIS + 8MP Ultra-Wide + 5MP Macro',
+      Battery: '5000mAh, 25W fast charging',
+      Durability: 'IP67 water and dust resistance'
+    },
+    variants: [
+      { id: 'awesome-navy', label: 'Awesome Navy', type: 'color', available: true, priceModifier: 0 },
+      { id: 'awesome-iceblue', label: 'Awesome Iceblue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'awesome-lilac', label: 'Awesome Lilac', type: 'color', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 0 }
+    ],
+    tags: ['samsung', 'galaxy-a35', '5g', 'smartphone', 'amoled'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.209kg' },
+    warranty: '1 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-05-20'
+  }),
+
+  makeProduct({
+    id: 'zgv-098',
+    name: 'Samsung Galaxy Tab S10 Ultra',
+    slug: 'samsung-galaxy-tab-s10-ultra',
+    category: 'tablets',
+    brand: 'Samsung',
+    price: 20500,
+    originalPrice: 20500,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 312,
+    stock: 6,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: false,
+    images: [
+      'assets/products/samsung/samsung-tab-s10-ultra-1.jpeg',
+      'assets/products/samsung/samsung-tab-s10-ultra-2.jpeg'
+    ],
+    thumbnail: 'assets/products/samsung/samsung-tab-s10-ultra-1.jpeg',
+    description: 'Samsung Galaxy Tab S10 Ultra is an ultra-thin 14.6-inch Dynamic AMOLED 2X anti-reflective tablet powered by MediaTek Dimensity 9300+, featuring an included S Pen, Galaxy AI, IP68 protection, quad AKG speakers, and an 11,200mAh battery.',
+    shortDescription: '14.6" Dynamic AMOLED 2X 120Hz, S Pen included, IP68, 11,200mAh',
+    specs: {
+      Display: '14.6-inch Dynamic AMOLED 2X, 120Hz, Anti-Reflective',
+      Processor: 'MediaTek Dimensity 9300+',
+      'Memory & Storage': '12GB RAM, 256GB / 512GB (microSD)',
+      Battery: '11,200mAh, 45W fast charging',
+      Durability: 'IP68 Armor Aluminum (Tablet & S Pen)',
+      Included: 'S Pen in the box'
+    },
+    variants: [
+      { id: 'moonstone-gray-256', label: 'Moonstone Gray / 256GB', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'platinum-silver-512', label: 'Platinum Silver / 512GB', type: 'edition', available: true, priceModifier: 2200 }
+    ],
+    tags: ['samsung', 'tab-s10-ultra', 'tablet', 's-pen', 'amoled', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.718kg' },
+    warranty: '1 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-03-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-099',
+    name: 'Samsung Galaxy Watch Ultra (47mm LTE)',
+    slug: 'samsung-galaxy-watch-ultra-47mm',
+    category: 'smartwatches',
+    brand: 'Samsung',
+    price: 8500,
+    originalPrice: 8500,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 468,
+    stock: 9,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/products/samsung/samsung-galaxy-watch-ultra.jpeg'],
+    thumbnail: 'assets/products/samsung/samsung-galaxy-watch-ultra.jpeg',
+    description: 'Samsung Galaxy Watch Ultra 47mm LTE pairs a Grade 4 Titanium cushion case and Sapphire Crystal glass with 10ATM waterproofing, dual-frequency GPS, Galaxy AI Energy Score, Quick Button siren, and up to 100 hours battery life.',
+    shortDescription: '47mm Titanium LTE, 10ATM, Dual-Frequency GPS, up to 100h battery',
+    specs: {
+      Case: '47mm Grade 4 Titanium, Sapphire Crystal',
+      Waterproof: '10ATM + IP68 (MIL-STD-810H)',
+      Connectivity: 'LTE, Dual-Frequency L1+L5 GPS, Bluetooth 5.3',
+      Sensors: 'BioActive Sensor, ECG, Body Composition, Skin Temp',
+      Battery: '590mAh (up to 100 hours Power Saving)'
+    },
+    variants: [
+      { id: 'titanium-gray', label: 'Titanium Gray', type: 'color', available: true, priceModifier: 0 },
+      { id: 'titanium-silver', label: 'Titanium Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: 'titanium-white', label: 'Titanium White', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['samsung', 'galaxy-watch-ultra', 'smartwatch', 'titanium', 'lte', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.18kg' },
+    warranty: '1 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-01-20'
+  }),
+
+  makeProduct({
+    id: 'zgv-100',
+    name: 'Samsung Galaxy Buds 3 Pro',
+    slug: 'samsung-galaxy-buds-3-pro',
+    category: 'earphones',
+    brand: 'Samsung',
+    price: 2150,
+    originalPrice: 2150,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 620,
+    stock: 20,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: [
+      'assets/products/samsung/samsung-galaxy-buds-3-pro-1.jpeg',
+      'assets/products/samsung/samsung-galaxy-buds-3-pro-2.jpeg'
+    ],
+    thumbnail: 'assets/products/samsung/samsung-galaxy-buds-3-pro-1.jpeg',
+    description: 'Samsung Galaxy Buds 3 Pro deliver dual-amp 2-way planar + dynamic drivers, 24-bit Hi-Fi audio, Adaptive ANC with Blade Lights, real-time Galaxy AI Interpreter, and IP57 sweat and water resistance.',
+    shortDescription: 'Dual-amp 2-way drivers, Adaptive ANC, Blade Lights, IP57',
+    specs: {
+      Drivers: '10.5mm Dynamic + 6.1mm Planar 2-way',
+      Audio: '24-bit/96kHz SSC Hi-Fi, 360 Audio',
+      'Noise Cancellation': 'Adaptive ANC & Ambient Sound',
+      Durability: 'IP57 dust and water resistance',
+      Battery: 'Up to 6h ANC On (26h with case)'
+    },
+    variants: [
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: 'white', label: 'White', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['samsung', 'galaxy-buds-3-pro', 'earbuds', 'anc', 'wireless'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.12kg' },
+    warranty: '1 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-10-12'
+  }),
+
+  makeProduct({
+    id: 'zgv-101',
+    name: 'Samsung 55" QLED 4K Smart TV (Q60D)',
+    slug: 'samsung-55-qled-4k-smart-tv-q60d',
+    category: 'tvs',
+    brand: 'Samsung',
+    price: 13400,
+    originalPrice: 13400,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 384,
+    stock: 7,
+    isNew: false,
+    isFeatured: true,
+    isBestSeller: true,
+    images: [
+      'assets/products/samsung/samsung-q60d-55-1.jpeg',
+      'assets/products/samsung/samsung-q60d-55-2.jpeg'
+    ],
+    thumbnail: 'assets/products/samsung/samsung-q60d-55-1.jpeg',
+    description: 'Samsung 55-inch Q60D QLED 4K Smart TV uses 100% Color Volume with Quantum Dot technology, Dual LED backlighting, Quantum Processor Lite 4K, Object Tracking Sound Lite, AirSlim design, and Tizen OS.',
+    shortDescription: '55" 4K QLED, 100% Color Volume, Dual LED, AirSlim, Tizen Smart TV',
+    specs: {
+      Display: '55-inch QLED 4K (3840 x 2160), 100% Color Volume',
+      Processor: 'Quantum Processor Lite 4K',
+      HDR: 'Quantum HDR, HDR10+',
+      Audio: 'OTS Lite, Q-Symphony',
+      Design: 'AirSlim profile, SolarCell Remote',
+      'Smart Platform': 'Samsung Tizen OS'
+    },
+    variants: [
+      { id: '55-inch', label: '55-inch', type: 'size', available: true, priceModifier: 0 }
+    ],
+    tags: ['samsung', 'qled', 'q60d', 'tv', '4k', 'smart-tv'],
+    shipping: { free: true, estimatedDays: '2-5 business days', weight: '15.8kg' },
+    warranty: '2 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-11-05'
+  }),
+
+  makeProduct({
+    id: 'zgv-102',
+    name: 'Samsung HW-Q990D 11.1.4ch Dolby Atmos Soundbar',
+    slug: 'samsung-hw-q990d-1114ch-soundbar',
+    category: 'speakers',
+    brand: 'Samsung',
+    price: 10500,
+    originalPrice: 10500,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 412,
+    stock: 5,
+    isNew: false,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/products/samsung/samsung-hw-q990d.jpeg'],
+    thumbnail: 'assets/products/samsung/samsung-hw-q990d.jpeg',
+    description: 'Samsung HW-Q990D flagship 11.1.4-channel soundbar system includes an 8-inch wireless subwoofer and wireless up-firing rear speakers, Wireless Dolby Atmos, SpaceFit Sound Pro, Q-Symphony, and HDMI 2.1 4K/120Hz passthrough.',
+    shortDescription: '11.1.4ch, Wireless Dolby Atmos, HDMI 2.1 4K/120Hz, rear speakers',
+    specs: {
+      Channels: '11.1.4ch (Soundbar + Wireless Sub + 2x Rear Speakers)',
+      Audio: 'Wireless Dolby Atmos, DTS:X, SpaceFit Sound Pro',
+      Ports: '2x HDMI 2.1 In (4K/120Hz), 1x HDMI eARC, Optical',
+      Connectivity: 'Wi-Fi, Bluetooth, AirPlay 2, Chromecast'
+    },
+    variants: [
+      { id: 'titan-black', label: 'Titan Black', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['samsung', 'soundbar', 'q990d', 'dolby-atmos', 'hdmi-2.1', 'speaker'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '20.5kg' },
+    warranty: '1 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-11-12'
+  }),
+
+  makeProduct({
+    id: 'zgv-103',
+    name: 'Samsung HW-Q600F 3.1.2ch Dolby Atmos Soundbar',
+    slug: 'samsung-hw-q600f-312ch-soundbar',
+    category: 'speakers',
+    brand: 'Samsung',
+    price: 6599,
+    originalPrice: 6599,
+    discount: 0,
+    rating: 4.7,
+    reviewCount: 228,
+    stock: 9,
+    isNew: true,
+    isFeatured: false,
+    isBestSeller: false,
+    images: ['assets/products/samsung/samsung-hw-q600f.jpeg'],
+    thumbnail: 'assets/products/samsung/samsung-hw-q600f.jpeg',
+    description: 'Samsung HW-Q600F 3.1.2-channel 360W soundbar with wireless subwoofer delivers Acoustic Beam overhead audio, Dolby Atmos, DTS:X, Q-Symphony, Adaptive Sound, and Game Mode Pro.',
+    shortDescription: '3.1.2ch 360W, Dolby Atmos, DTS:X, Acoustic Beam, wireless sub',
+    specs: {
+      Channels: '3.1.2ch with Wireless Subwoofer',
+      Power: '360W Total Output',
+      Audio: 'Dolby Atmos, DTS:X, Acoustic Beam, Q-Symphony',
+      Connectivity: 'HDMI eARC, HDMI In, Optical, USB, Bluetooth'
+    },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['samsung', 'soundbar', 'q600f', 'dolby-atmos', 'speaker'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '9.2kg' },
+    warranty: '1 Year Samsung Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-04-01'
   })
 
 ];
