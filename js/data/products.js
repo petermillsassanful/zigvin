@@ -28,7 +28,8 @@ const jijiPricesGHS = {
   'zgv-066': 22500, 'zgv-067': 25200, 'zgv-068': 23000, 'zgv-069': 16200,
   'zgv-070': 6800, 'zgv-071': 5800, 'zgv-072': 4900, 'zgv-073': 1350,
   'zgv-074': 15200, 'zgv-075': 34500, 'zgv-076': 7599, 'zgv-077': 4500,
-  'zgv-078': 8200, 'zgv-079': 5400, 'zgv-080': 9500
+  'zgv-078': 8200, 'zgv-079': 5400, 'zgv-080': 9500,
+  'zgv-081': 32000, 'zgv-082': 2950, 'zgv-083': 2899, 'zgv-084': 6699
 };
 
 const mappedImages = {
@@ -2315,6 +2316,166 @@ const products = [
     warranty: '6-Month Seller Warranty',
     returnPolicy: '30-day free returns',
     dateAdded: '2025-04-20'
+  }),
+
+  makeProduct({
+    id: 'zgv-081',
+    name: 'HUAWEI Mate XT ULTIMATE DESIGN',
+    slug: 'huawei-mate-xt-ultimate-design',
+    category: 'smartphones',
+    brand: 'Huawei',
+    price: 32000,
+    originalPrice: 32000,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 168,
+    stock: 4,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/products/huawei/huawei-mate-xt-ultimate.jpeg'],
+    thumbnail: 'assets/products/huawei/huawei-mate-xt-ultimate.jpeg',
+    description: 'HUAWEI Mate XT ULTIMATE DESIGN is a commercial tri-fold smartphone expanding to a 10.2-inch 3K 120Hz LTPO OLED display, featuring a 50MP variable-aperture XMAGE main camera, 5.5x periscope telephoto, 16GB RAM, and a 5600mAh silicon-carbon battery with 66W wired and 50W wireless charging.',
+    shortDescription: '10.2" 3K tri-fold OLED, 16GB RAM, 50MP XMAGE camera, 66W SuperCharge',
+    specs: {
+      Display: '10.2-inch 3K LTPO OLED 120Hz (6.4" folded)',
+      Processor: 'Kirin 9010 (7nm)',
+      'Memory & Storage': '16GB RAM, 256GB / 512GB / 1TB',
+      'Rear Camera': '50MP f/1.4-f/4.0 OIS + 12MP 5.5x Periscope + 12MP Ultra-Wide',
+      'Front Camera': '8MP',
+      Battery: '5600mAh, 66W wired + 50W wireless charging',
+      'Operating System': 'HarmonyOS / EMUI'
+    },
+    variants: [
+      { id: 'red-512gb', label: 'Red / 16GB / 512GB', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'black-512gb', label: 'Black / 16GB / 512GB', type: 'edition', available: true, priceModifier: 0 },
+      { id: '1tb', label: '16GB / 1TB', type: 'storage', available: true, priceModifier: 4000 }
+    ],
+    tags: ['huawei', 'mate-xt', 'foldable', 'tri-fold', 'flagship', 'smartphone', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.298kg' },
+    warranty: '1 Year Huawei Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-10-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-082',
+    name: 'HUAWEI nova 14i',
+    slug: 'huawei-nova-14i',
+    category: 'smartphones',
+    brand: 'Huawei',
+    price: 2950,
+    originalPrice: 2950,
+    discount: 0,
+    rating: 4.6,
+    reviewCount: 310,
+    stock: 20,
+    isNew: true,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/huawei/huawei-nova-14i.jpeg'],
+    thumbnail: 'assets/products/huawei/huawei-nova-14i.jpeg',
+    description: 'HUAWEI nova 14i pairs a large 6.95-inch FHD+ 90Hz display with a massive 7000mAh battery, 22.5W Huawei SuperCharge, 50MP AI main camera, Snapdragon 680 processor, and dual stereo speakers.',
+    shortDescription: '6.95" FHD+ 90Hz, 7000mAh battery, 50MP camera, Snapdragon 680',
+    specs: {
+      Display: '6.95-inch FHD+ 90Hz (1080 x 2376)',
+      Processor: 'Qualcomm Snapdragon 680 (6nm)',
+      'Memory & Storage': '8GB RAM, 128GB / 256GB',
+      'Rear Camera': '50MP f/1.8 PDAF + depth sensor',
+      'Front Camera': '8MP',
+      Battery: '7000mAh, 22.5W Huawei SuperCharge',
+      'Operating System': 'EMUI 14.2'
+    },
+    variants: [
+      { id: 'black-128gb', label: 'Black / 8GB / 128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: 'black-256gb', label: 'Black / 8GB / 256GB', type: 'storage', available: true, priceModifier: 350 }
+    ],
+    tags: ['huawei', 'nova-14i', 'smartphone', '7000mah', 'battery'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.216kg' },
+    warranty: '1 Year Huawei Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-11-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-083',
+    name: 'HUAWEI Nova Y74',
+    slug: 'huawei-nova-y74',
+    category: 'smartphones',
+    brand: 'Huawei',
+    price: 2899,
+    originalPrice: 2899,
+    discount: 0,
+    rating: 4.6,
+    reviewCount: 245,
+    stock: 22,
+    isNew: true,
+    isFeatured: false,
+    isBestSeller: true,
+    images: [
+      'assets/products/huawei/huawei-nova-y74-1.jpeg',
+      'assets/products/huawei/huawei-nova-y74-2.jpeg'
+    ],
+    thumbnail: 'assets/products/huawei/huawei-nova-y74-1.jpeg',
+    description: 'HUAWEI Nova Y74 features a 6620mAh silicon-carbon battery with 40W fast charging, 6.67-inch 90Hz display, 8GB RAM, 256GB storage, 50MP PDAF camera, and 1.8m drop-resistant durability.',
+    shortDescription: '8GB/256GB, 6620mAh battery, 40W fast charge, 50MP camera',
+    specs: {
+      Display: '6.67-inch IPS LCD, 90Hz',
+      'Memory & Storage': '8GB RAM, 256GB Storage',
+      'Rear Camera': '50MP f/1.8 PDAF',
+      'Front Camera': '8MP f/2.0',
+      Battery: '6620mAh Si/C, 40W wired + 5W reverse charging',
+      Durability: 'Drop resistant up to 1.8m',
+      'Operating System': 'EMUI'
+    },
+    variants: [
+      { id: 'black-256gb', label: 'Black / 8GB / 256GB', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue-256gb', label: 'Blue / 8GB / 256GB', type: 'color', available: true, priceModifier: 0 }
+    ],
+    tags: ['huawei', 'nova-y74', 'smartphone', '256gb', 'battery'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.210kg' },
+    warranty: '1 Year Huawei Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-11-18'
+  }),
+
+  makeProduct({
+    id: 'zgv-084',
+    name: 'HUAWEI Nova 16S',
+    slug: 'huawei-nova-16s',
+    category: 'smartphones',
+    brand: 'Huawei',
+    price: 6699,
+    originalPrice: 6699,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 194,
+    stock: 12,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/products/huawei/huawei-nova-16s.jpeg'],
+    thumbnail: 'assets/products/huawei/huawei-nova-16s.jpeg',
+    description: 'HUAWEI Nova 16S combines a 6.68-inch 120Hz OLED display, Kirin 8020 5G chipset, dual 50MP Ultra Vision + 50MP 3.3x RYYB periscope telephoto rear cameras, 50MP 4K selfie camera, 12GB/256GB memory, IP65 rating, and a 7000mAh battery with 100W SuperCharge Turbo.',
+    shortDescription: '6.68" 120Hz OLED, 12GB/256GB, 50MP 3.3x telephoto, 7000mAh 100W',
+    specs: {
+      Display: '6.68-inch OLED, 120Hz, 2800 x 1280',
+      Processor: 'HiSilicon Kirin 8020 (5G)',
+      'Memory & Storage': '12GB RAM, 256GB Storage',
+      'Rear Camera': '50MP Ultra Vision + 50MP 3.3x RYYB Periscope Telephoto OIS',
+      'Front Camera': '50MP Ultra Portrait (4K)',
+      Battery: '7000mAh, 100W HUAWEI SuperCharge Turbo',
+      Connectivity: '5G, Wi-Fi 7, Bluetooth 6.0, NFC, IP65',
+      'Operating System': 'EMUI 16.0'
+    },
+    variants: [
+      { id: 'crystal-12-256', label: 'Crystal / 12GB / 256GB', type: 'edition', available: true, priceModifier: 0 }
+    ],
+    tags: ['huawei', 'nova-16s', '5g', 'oled', '100w', 'smartphone', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.199kg' },
+    warranty: '1 Year Huawei Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-12-12'
   })
 
 ];

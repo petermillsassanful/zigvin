@@ -1897,5 +1897,97 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "zgv-081",
+    "name": "HUAWEI Mate XT ULTIMATE DESIGN",
+    "category": "smartphones",
+    "price": 32000,
+    "stock": 4,
+    "variants": [
+      {
+        "id": "red-512gb",
+        "type": "edition",
+        "label": "Red / 16GB / 512GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "black-512gb",
+        "type": "edition",
+        "label": "Black / 16GB / 512GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "1tb",
+        "type": "storage",
+        "label": "16GB / 1TB",
+        "priceModifier": 4000,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-082",
+    "name": "HUAWEI nova 14i",
+    "category": "smartphones",
+    "price": 2950,
+    "stock": 20,
+    "variants": [
+      {
+        "id": "black-128gb",
+        "type": "storage",
+        "label": "Black / 8GB / 128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "black-256gb",
+        "type": "storage",
+        "label": "Black / 8GB / 256GB",
+        "priceModifier": 350,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-083",
+    "name": "HUAWEI Nova Y74",
+    "category": "smartphones",
+    "price": 2899,
+    "stock": 22,
+    "variants": [
+      {
+        "id": "black-256gb",
+        "type": "color",
+        "label": "Black / 8GB / 256GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "blue-256gb",
+        "type": "color",
+        "label": "Blue / 8GB / 256GB",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-084",
+    "name": "HUAWEI Nova 16S",
+    "category": "smartphones",
+    "price": 6699,
+    "stock": 12,
+    "variants": [
+      {
+        "id": "crystal-12-256",
+        "type": "edition",
+        "label": "Crystal / 12GB / 256GB",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
   }
 ]
