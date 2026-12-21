@@ -114,7 +114,7 @@ body.drawer-open { overflow: hidden; }
   .category-nav-inner { padding-inline: 0; }
   .category-scroll-arrow { display: flex; }
   .category-link { padding-inline: 13px; font-size: 11px; }
-  .mobile-drawer { position: fixed; z-index: var(--z-drawer); inset: 0 auto 0 0; width: min(340px, 88vw); display: flex; flex-direction: column; padding: 24px; visibility: hidden; background: #fff; box-shadow: var(--shadow-xl); transform: translateX(-105%); transition: transform var(--transition-base), visibility 0s linear var(--transition-base); }
+  .mobile-drawer { position: fixed; z-index: var(--z-drawer); inset: 0 auto 0 0; width: min(340px, 88vw); display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 24px; visibility: hidden; background: #fff; box-shadow: var(--shadow-xl); transform: translateX(-105%); transition: transform var(--transition-base), visibility 0s linear var(--transition-base); }
   .mobile-drawer.is-open { visibility: visible; transform: translateX(0); transition: transform var(--transition-base); }
   .mobile-drawer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
   .mobile-drawer-header .brand { font-size: 24px; }
