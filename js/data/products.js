@@ -26,7 +26,9 @@ const jijiPricesGHS = {
   'zgv-058': 7800, 'zgv-059': 5200, 'zgv-060': 4400, 'zgv-061': 8999,
   'zgv-062': 3450, 'zgv-063': 3750, 'zgv-064': 2150, 'zgv-065': 1400,
   'zgv-066': 22500, 'zgv-067': 25200, 'zgv-068': 23000, 'zgv-069': 16200,
-  'zgv-070': 6800, 'zgv-071': 5800, 'zgv-072': 4900, 'zgv-073': 1350
+  'zgv-070': 6800, 'zgv-071': 5800, 'zgv-072': 4900, 'zgv-073': 1350,
+  'zgv-074': 15200, 'zgv-075': 34500, 'zgv-076': 7599, 'zgv-077': 4500,
+  'zgv-078': 8200, 'zgv-079': 5400, 'zgv-080': 9500
 };
 
 const mappedImages = {
@@ -2040,6 +2042,279 @@ const products = [
     warranty: '1 Year GoPro Warranty',
     returnPolicy: '30-day free returns',
     dateAdded: '2026-10-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-074',
+    name: 'DJI Mini 5 Pro Fly More Combo (DJI RC 2)',
+    slug: 'dji-mini-5-pro-fly-more-combo',
+    category: 'cameras',
+    brand: 'DJI',
+    price: 15200,
+    originalPrice: 15200,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 264,
+    stock: 7,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/products/dji/dji-mini-5-pro.jpeg'],
+    thumbnail: 'assets/products/dji/dji-mini-5-pro.jpeg',
+    description: 'DJI Mini 5 Pro Fly More Combo weighs under 250g while packing a 50MP 1-inch CMOS sensor, 4K/60fps HDR and 4K/120fps video, Nightscape omnidirectional obstacle sensing with forward LiDAR, ActiveTrack 360, O4+ 20km transmission, 42GB internal storage, and the DJI RC 2 screen controller.',
+    shortDescription: 'Sub-250g, 50MP 1-inch CMOS, 4K/120fps, LiDAR obstacle sensing, RC 2',
+    specs: {
+      Weight: '249.9g',
+      Sensor: '50MP 1-inch CMOS, f/1.8',
+      Video: '4K/60fps HDR, 4K/120fps, 10-bit D-Log M',
+      'Flight Time': 'Up to 36 min (52 min with Battery Plus)',
+      'Obstacle Sensing': 'Nightscape Omnidirectional + forward LiDAR',
+      Transmission: 'DJI O4+ up to 20km',
+      Storage: '42GB built-in + microSD',
+      Controller: 'DJI RC 2 with 5.5-inch FHD screen'
+    },
+    variants: [
+      { id: 'fly-more-combo', label: 'Fly More Combo (RC 2)', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'fly-more-plus', label: 'Fly More Combo Plus', type: 'edition', available: true, priceModifier: 800 }
+    ],
+    tags: ['dji', 'drone', 'mini-5-pro', '4k', 'camera', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '1.35kg' },
+    warranty: '1 Year DJI Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-11-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-075',
+    name: 'DJI Mavic 4 Pro',
+    slug: 'dji-mavic-4-pro',
+    category: 'cameras',
+    brand: 'DJI',
+    price: 34500,
+    originalPrice: 34500,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 189,
+    stock: 4,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/products/dji/dji-mavic-4-pro.jpeg'],
+    thumbnail: 'assets/products/dji/dji-mavic-4-pro.jpeg',
+    description: 'DJI Mavic 4 Pro features a 100MP 4/3-inch Hasselblad main camera with f/2.0-f/11 adjustable aperture and 6K/60fps HDR video, dual telephoto cameras, a 360-degree Infinity Gimbal, 51-minute flight time, 0.1-Lux Nightscape LiDAR obstacle sensing, and O4+ 30km transmission.',
+    shortDescription: '100MP 4/3 Hasselblad triple camera, 360 Infinity Gimbal, 6K/60fps',
+    specs: {
+      'Main Camera': '100MP 4/3 CMOS Hasselblad, f/2.0-f/11, 6K/60fps HDR',
+      Telephoto: '48MP 70mm + 50MP 168mm cameras',
+      Gimbal: '360-degree Infinity Gimbal (70-degree upward)',
+      'Flight Time': 'Up to 51 minutes',
+      'Obstacle Sensing': '0.1-Lux Nightscape Omnidirectional + LiDAR',
+      Transmission: 'DJI O4+ up to 30km'
+    },
+    variants: [
+      { id: 'standard-rc2', label: 'Standard (DJI RC 2)', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'fly-more-combo', label: 'Fly More Combo', type: 'edition', available: true, priceModifier: 4500 },
+      { id: 'creator-combo-512gb', label: 'Creator Combo (512GB)', type: 'edition', available: true, priceModifier: 13500 }
+    ],
+    tags: ['dji', 'drone', 'mavic-4-pro', 'hasselblad', '6k', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '2.20kg' },
+    warranty: '1 Year DJI Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-11-20'
+  }),
+
+  makeProduct({
+    id: 'zgv-076',
+    name: 'DJI Osmo Action 6 Adventure Combo',
+    slug: 'dji-osmo-action-6-adventure-combo',
+    category: 'cameras',
+    brand: 'DJI',
+    price: 7599,
+    originalPrice: 7599,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 312,
+    stock: 11,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: [
+      'assets/products/dji/dji-osmo-action-6-1.jpeg',
+      'assets/products/dji/dji-osmo-action-6-2.jpeg'
+    ],
+    thumbnail: 'assets/products/dji/dji-osmo-action-6-1.jpeg',
+    description: 'DJI Osmo Action 6 Adventure Combo introduces a 1/1.1-inch square CMOS sensor with variable f/2.0-f/4.0 aperture, 13.5 stops of dynamic range, 4K/120fps video, 50GB built-in storage, 20m bare waterproofing, and 3x 1950mAh Extreme Battery Plus units with a 1.5m extension rod.',
+    shortDescription: '1/1.1" CMOS, variable f/2.0-f/4.0 aperture, 4K/120fps, 3x batteries',
+    specs: {
+      Sensor: '1/1.1-inch Square CMOS, 13.5 stops dynamic range',
+      Aperture: 'Variable f/2.0 - f/4.0',
+      Video: '4K/120fps, SuperNight 4K/60fps, 10-bit D-Log M',
+      Stabilization: 'RockSteady 3.0+, 360 HorizonSteady',
+      Waterproof: '20m (65.6ft) bare, IP68',
+      Storage: '50GB built-in + microSD',
+      Battery: '3x 1950mAh Extreme Battery Plus + Battery Case 3'
+    },
+    variants: [
+      { id: 'adventure-combo', label: 'Adventure Combo', type: 'edition', available: true, priceModifier: 0 }
+    ],
+    tags: ['dji', 'osmo-action-6', 'action-camera', '4k', 'waterproof', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.55kg' },
+    warranty: '1 Year DJI Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-12-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-077',
+    name: 'DJI Osmo Action 4 Adventure Combo',
+    slug: 'dji-osmo-action-4-adventure-combo',
+    category: 'cameras',
+    brand: 'DJI',
+    price: 4500,
+    originalPrice: 4500,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 845,
+    stock: 14,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/dji/dji-osmo-action-4.jpeg'],
+    thumbnail: 'assets/products/dji/dji-osmo-action-4.jpeg',
+    description: 'DJI Osmo Action 4 Adventure Combo pairs a 1/1.3-inch low-light CMOS sensor with 4K/120fps 10-bit D-Log M recording, magnetic quick-release mounting, 18m waterproofing, RockSteady 3.0, 3x Extreme Batteries, battery case, and a 1.5m extension rod.',
+    shortDescription: '1/1.3" CMOS, 4K/120fps, 10-bit D-Log M, 18m waterproof, 3x batteries',
+    specs: {
+      Sensor: '1/1.3-inch CMOS',
+      Video: '4K/120fps, 155-degree FOV, 10-bit D-Log M',
+      Stabilization: 'RockSteady 3.0, 360 HorizonSteady',
+      Waterproof: '18m without housing',
+      Battery: '3x Extreme Batteries + Multifunctional Battery Case'
+    },
+    variants: [
+      { id: 'adventure-combo-black', label: 'Adventure Combo - Black', type: 'edition', available: true, priceModifier: 0 }
+    ],
+    tags: ['dji', 'osmo-action-4', 'action-camera', '4k', 'waterproof'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.52kg' },
+    warranty: '1 Year DJI Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-09-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-078',
+    name: 'DJI Osmo Pocket 4',
+    slug: 'dji-osmo-pocket-4',
+    category: 'cameras',
+    brand: 'DJI',
+    price: 8200,
+    originalPrice: 8200,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 228,
+    stock: 9,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: [
+      'assets/products/dji/dji-osmo-pocket-4-1.jpeg',
+      'assets/products/dji/dji-osmo-pocket-4-2.jpeg',
+      'assets/products/dji/dji-osmo-pocket-4-3.jpeg'
+    ],
+    thumbnail: 'assets/products/dji/dji-osmo-pocket-4-1.jpeg',
+    description: 'DJI Osmo Pocket 4 delivers 3-axis stabilized cinematic video from a 1-inch CMOS sensor with 14 stops of dynamic range, 4K/240fps slow motion, 2x lossless zoom, 107GB built-in storage, OsmoAudio 4-channel support, and a rotating 1000-nit OLED touchscreen.',
+    shortDescription: '1-inch CMOS, 4K/240fps, 3-axis gimbal, 107GB storage, ActiveTrack',
+    specs: {
+      Sensor: '1-inch CMOS, 20mm f/2.0 lens, 14 stops dynamic range',
+      Video: 'Up to 4K/240fps, 10-bit D-Log M, 2x lossless zoom',
+      Stabilization: '3-axis mechanical gimbal',
+      Screen: '1.3-inch rotating OLED (1000 nits)',
+      Storage: '107GB built-in',
+      Battery: '1545mAh (up to 240 min)'
+    },
+    variants: [
+      { id: 'standard', label: 'Standard Combo', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'creator-combo', label: 'Creator Combo (with DJI Mic)', type: 'edition', available: true, priceModifier: 1800 }
+    ],
+    tags: ['dji', 'osmo-pocket-4', 'gimbal', 'vlog', '4k', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.25kg' },
+    warranty: '1 Year DJI Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-12-05'
+  }),
+
+  makeProduct({
+    id: 'zgv-079',
+    name: 'DJI Osmo Pocket 3',
+    slug: 'dji-osmo-pocket-3',
+    category: 'cameras',
+    brand: 'DJI',
+    price: 5400,
+    originalPrice: 5400,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 1640,
+    stock: 16,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/dji/dji-osmo-pocket-3.jpeg'],
+    thumbnail: 'assets/products/dji/dji-osmo-pocket-3.jpeg',
+    description: 'DJI Osmo Pocket 3 packs a 1-inch CMOS sensor, 3-axis mechanical gimbal, 2-inch rotatable touchscreen for horizontal or vertical shooting, 4K/120fps 10-bit D-Log M video, ActiveTrack 6.0, and direct DJI Mic 2 compatibility into a 179g pocket body.',
+    shortDescription: '1-inch CMOS, 4K/120fps, 2" rotating screen, ActiveTrack 6.0',
+    specs: {
+      Sensor: '1-inch CMOS, 20mm f/2.0',
+      Video: '4K/120fps, 10-bit D-Log M & HLG',
+      Stabilization: '3-axis mechanical gimbal',
+      Screen: '2-inch rotatable OLED touchscreen',
+      Battery: 'Up to 166 min, 80% fast charge in 16 min',
+      Weight: '179g'
+    },
+    variants: [
+      { id: 'standard', label: 'Standard', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'creator-combo', label: 'Creator Combo (DJI Mic 2)', type: 'edition', available: true, priceModifier: 1100 }
+    ],
+    tags: ['dji', 'osmo-pocket-3', 'gimbal', 'vlog', '4k'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.24kg' },
+    warranty: '1 Year DJI Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-10-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-080',
+    name: 'DJI Osmo Pro / RAW Handheld Gimbal',
+    slug: 'dji-osmo-pro-raw-gimbal',
+    category: 'cameras',
+    brand: 'DJI',
+    price: 9500,
+    originalPrice: 9500,
+    discount: 0,
+    rating: 4.6,
+    reviewCount: 148,
+    stock: 3,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: false,
+    images: ['assets/products/dji/dji-osmo-pro-raw.jpeg'],
+    thumbnail: 'assets/products/dji/dji-osmo-pro-raw.jpeg',
+    description: 'DJI Osmo Pro / RAW (Pre-Owned / Certified) pairs a 3-axis handheld gimbal handle with a Micro Four Thirds Zenmuse X5 / X5R cinema camera for 4K CinemaDNG RAW or 4K H.264 production with interchangeable MFT lenses.',
+    shortDescription: 'Micro Four Thirds Zenmuse X5/X5R 4K cinema gimbal (Certified)',
+    specs: {
+      Sensor: 'Micro Four Thirds (16MP Zenmuse X5 / X5R)',
+      Video: 'DCI 4K/24p, UHD 4K/30p (CinemaDNG RAW on RAW edition)',
+      'Lens Mount': 'Interchangeable Micro Four Thirds',
+      Stabilization: '3-axis handheld gimbal',
+      Condition: 'Pre-Owned / Certified'
+    },
+    variants: [
+      { id: 'osmo-pro', label: 'Osmo Pro (Zenmuse X5)', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'osmo-raw', label: 'Osmo RAW (Zenmuse X5R)', type: 'edition', available: true, priceModifier: 4500 }
+    ],
+    tags: ['dji', 'osmo-pro', 'osmo-raw', 'gimbal', 'cinema'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.95kg' },
+    warranty: '6-Month Seller Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-04-20'
   })
 
 ];

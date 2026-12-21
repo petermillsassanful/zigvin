@@ -1743,5 +1743,159 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "zgv-074",
+    "name": "DJI Mini 5 Pro Fly More Combo (DJI RC 2)",
+    "category": "cameras",
+    "price": 15200,
+    "stock": 7,
+    "variants": [
+      {
+        "id": "fly-more-combo",
+        "type": "edition",
+        "label": "Fly More Combo (RC 2)",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "fly-more-plus",
+        "type": "edition",
+        "label": "Fly More Combo Plus",
+        "priceModifier": 800,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-075",
+    "name": "DJI Mavic 4 Pro",
+    "category": "cameras",
+    "price": 34500,
+    "stock": 4,
+    "variants": [
+      {
+        "id": "standard-rc2",
+        "type": "edition",
+        "label": "Standard (DJI RC 2)",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "fly-more-combo",
+        "type": "edition",
+        "label": "Fly More Combo",
+        "priceModifier": 4500,
+        "available": true
+      },
+      {
+        "id": "creator-combo-512gb",
+        "type": "edition",
+        "label": "Creator Combo (512GB)",
+        "priceModifier": 13500,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-076",
+    "name": "DJI Osmo Action 6 Adventure Combo",
+    "category": "cameras",
+    "price": 7599,
+    "stock": 11,
+    "variants": [
+      {
+        "id": "adventure-combo",
+        "type": "edition",
+        "label": "Adventure Combo",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-077",
+    "name": "DJI Osmo Action 4 Adventure Combo",
+    "category": "cameras",
+    "price": 4500,
+    "stock": 14,
+    "variants": [
+      {
+        "id": "adventure-combo-black",
+        "type": "edition",
+        "label": "Adventure Combo - Black",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-078",
+    "name": "DJI Osmo Pocket 4",
+    "category": "cameras",
+    "price": 8200,
+    "stock": 9,
+    "variants": [
+      {
+        "id": "standard",
+        "type": "edition",
+        "label": "Standard Combo",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "creator-combo",
+        "type": "edition",
+        "label": "Creator Combo (with DJI Mic)",
+        "priceModifier": 1800,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-079",
+    "name": "DJI Osmo Pocket 3",
+    "category": "cameras",
+    "price": 5400,
+    "stock": 16,
+    "variants": [
+      {
+        "id": "standard",
+        "type": "edition",
+        "label": "Standard",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "creator-combo",
+        "type": "edition",
+        "label": "Creator Combo (DJI Mic 2)",
+        "priceModifier": 1100,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-080",
+    "name": "DJI Osmo Pro / RAW Handheld Gimbal",
+    "category": "cameras",
+    "price": 9500,
+    "stock": 3,
+    "variants": [
+      {
+        "id": "osmo-pro",
+        "type": "edition",
+        "label": "Osmo Pro (Zenmuse X5)",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "osmo-raw",
+        "type": "edition",
+        "label": "Osmo RAW (Zenmuse X5R)",
+        "priceModifier": 4500,
+        "available": true
+      }
+    ]
   }
 ]
