@@ -206,12 +206,29 @@
 /* ── 5. HOMEPAGE — hero on small phones ──────────────────────────── */
 @media (max-width: 420px) {
   .hero {
-    height: auto;
-    min-height: 580px;
+    height: 620px;
+    min-height: 620px;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-content: center;
+    gap: 10px;
+    padding-block: 24px 64px;
+  }
+
+  .hero-content {
+    padding-block: 0;
   }
 
   .hero-title {
-    font-size: 2.4rem;
+    font-size: 2.25rem;
+    margin-bottom: 10px;
+  }
+
+  .hero-watermark {
+    font-size: 3.6rem;
   }
 
   .hero-label {
@@ -220,22 +237,56 @@
 
   .hero-desc {
     font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 14px;
   }
 
   .hero-actions {
-    flex-direction: column;
-    gap: 10px;
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
   }
 
   .hero-image-side {
-    display: none;
+    display: flex;
+    min-height: 220px;
   }
 
-  /* hide image on very small screens to avoid crunch */
-  .hero-inner {
-    grid-template-columns: 1fr;
-    padding-block: 40px 72px;
+  .hero-bg-circle {
+    width: 220px;
+    height: 220px;
+  }
+
+  .hero-product-img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .hero-slide:nth-child(2) .hero-bg-circle {
+    width: 225px;
+    height: 225px;
+  }
+
+  .hero-slide:nth-child(2) .hero-product-img {
+    width: 205px;
+    height: 205px;
+  }
+
+  .hero-image-side::after {
+    bottom: 12px;
+    width: 150px;
+  }
+
+  .hero-dots {
+    bottom: 26px;
+    left: 20px;
+    transform: none;
+  }
+
+  .hero-arrows {
+    right: 16px;
+    bottom: 16px;
   }
 
   /* Category cards */
