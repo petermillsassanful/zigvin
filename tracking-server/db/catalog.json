@@ -1418,5 +1418,330 @@
     "price": 2200,
     "stock": 10,
     "variants": []
+  },
+  {
+    "id": "zgv-062",
+    "name": "Tecno POVA 7 Pro 5G",
+    "category": "smartphones",
+    "price": 3450,
+    "stock": 18,
+    "variants": [
+      {
+        "id": "128gb-8gb",
+        "type": "storage",
+        "label": "8GB / 128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb-12gb",
+        "type": "storage",
+        "label": "12GB / 256GB",
+        "priceModifier": 450,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-063",
+    "name": "Tecno Camon 50",
+    "category": "smartphones",
+    "price": 3750,
+    "stock": 15,
+    "variants": [
+      {
+        "id": "moonlight-black",
+        "type": "color",
+        "label": "Moonlight Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "malachite-green",
+        "type": "color",
+        "label": "Malachite Green",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb-8gb",
+        "type": "storage",
+        "label": "8GB / 256GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb-12gb",
+        "type": "storage",
+        "label": "12GB / 256GB",
+        "priceModifier": 500,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-064",
+    "name": "Tecno Spark 50",
+    "category": "smartphones",
+    "price": 2150,
+    "stock": 26,
+    "variants": [
+      {
+        "id": "titanium-grey",
+        "type": "color",
+        "label": "Titanium Grey",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "4gb-128gb",
+        "type": "storage",
+        "label": "4GB / 128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "6gb-128gb",
+        "type": "storage",
+        "label": "6GB / 128GB",
+        "priceModifier": 200,
+        "available": true
+      },
+      {
+        "id": "8gb-128gb",
+        "type": "storage",
+        "label": "8GB / 128GB",
+        "priceModifier": 350,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-065",
+    "name": "Tecno Spark 40 Pro",
+    "category": "smartphones",
+    "price": 1400,
+    "stock": 30,
+    "variants": [
+      {
+        "id": "ink-black",
+        "type": "color",
+        "label": "Ink Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "moon-titanium",
+        "type": "color",
+        "label": "Moon Titanium",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 250,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-066",
+    "name": "Fujifilm X-H2 Mirrorless Camera (XF 16-80mm Kit)",
+    "category": "cameras",
+    "price": 22500,
+    "stock": 6,
+    "variants": [
+      {
+        "id": "black-kit",
+        "type": "edition",
+        "label": "Black + XF 16-80mm Kit",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-067",
+    "name": "Fujifilm X-T6 Mirrorless Camera",
+    "category": "cameras",
+    "price": 25200,
+    "stock": 5,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "body-only",
+        "type": "edition",
+        "label": "Body Only",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "xf-16-50-kit",
+        "type": "edition",
+        "label": "With XF 16-50mm f/2.8-4.8 Kit",
+        "priceModifier": 4800,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-068",
+    "name": "Fujifilm X-T5 Mirrorless Camera",
+    "category": "cameras",
+    "price": 23000,
+    "stock": 8,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "body-only",
+        "type": "edition",
+        "label": "Body Only",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "xf-16-50-kit",
+        "type": "edition",
+        "label": "With XF 16-50mm Kit",
+        "priceModifier": 3900,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-069",
+    "name": "Fujifilm X-S20 Mirrorless Camera",
+    "category": "cameras",
+    "price": 16200,
+    "stock": 10,
+    "variants": [
+      {
+        "id": "body-only",
+        "type": "edition",
+        "label": "Body Only",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "xc-15-45-kit",
+        "type": "edition",
+        "label": "With XC 15-45mm f/3.5-5.6 Kit",
+        "priceModifier": 1800,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-070",
+    "name": "Fujifilm X-H1 Mirrorless Camera",
+    "category": "cameras",
+    "price": 6800,
+    "stock": 4,
+    "variants": [
+      {
+        "id": "body-only",
+        "type": "edition",
+        "label": "Body Only",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "vpb-xh1-kit",
+        "type": "edition",
+        "label": "With VPB-XH1 Vertical Grip",
+        "priceModifier": 1200,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-071",
+    "name": "GoPro HERO13 Black (2-Battery Bundle)",
+    "category": "cameras",
+    "price": 5800,
+    "stock": 12,
+    "variants": [
+      {
+        "id": "2-battery-bundle",
+        "type": "edition",
+        "label": "2-Battery Bundle",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-072",
+    "name": "GoPro HERO11 Black",
+    "category": "cameras",
+    "price": 4900,
+    "stock": 15,
+    "variants": [
+      {
+        "id": "standard",
+        "type": "edition",
+        "label": "Standard Camera",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "accessory-bundle",
+        "type": "edition",
+        "label": "With Extra Battery & Mounts",
+        "priceModifier": 600,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-073",
+    "name": "GoPro Ultra Wide Lens Mod (HERO13 Black)",
+    "category": "cameras",
+    "price": 1350,
+    "stock": 14,
+    "variants": [
+      {
+        "id": "hb-series",
+        "type": "edition",
+        "label": "HB-Series Lens Mod",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
   }
 ]

@@ -8,7 +8,9 @@ const categoryLabels = {
   laptops: 'Laptops',
   gaming: 'Gaming',
   speakers: 'Speakers',
-  iphones: 'iPhones'
+  iphones: 'iPhones',
+  smartphones: 'Smartphones',
+  cameras: 'Cameras'
 };
 
 const jijiPricesGHS = {
@@ -21,7 +23,10 @@ const jijiPricesGHS = {
   'zgv-025': 5900, 'zgv-026': 8500, 'zgv-029': 4800, 'zgv-030': 3600,
   'zgv-031': 4650, 'zgv-032': 8525, 'zgv-033': 54250, 'zgv-034': 3800,
   'zgv-035': 3200, 'zgv-036': 2800, 'zgv-037': 2400, 'zgv-038': 1800,
-  'zgv-058': 7800, 'zgv-059': 5200, 'zgv-060': 4400, 'zgv-061': 8999
+  'zgv-058': 7800, 'zgv-059': 5200, 'zgv-060': 4400, 'zgv-061': 8999,
+  'zgv-062': 3450, 'zgv-063': 3750, 'zgv-064': 2150, 'zgv-065': 1400,
+  'zgv-066': 22500, 'zgv-067': 25200, 'zgv-068': 23000, 'zgv-069': 16200,
+  'zgv-070': 6800, 'zgv-071': 5800, 'zgv-072': 4900, 'zgv-073': 1350
 };
 
 const mappedImages = {
@@ -164,7 +169,7 @@ const products = [
   }),
   makeProduct({
     id: 'zgv-002', name: 'Bose QuietComfort 45', slug: 'bose-quietcomfort-45', category: 'headphones', brand: 'Bose',
-    price: 279.99, originalPrice: 329.99, discount: 15, rating: 4.7, reviewCount: 2187, stock: 31,
+    price: 279.99, originalPrice: 3600, discount: 0, rating: 4.7, reviewCount: 2187, stock: 31,
     isNew: false, isFeatured: true, isBestSeller: true,
     description: 'Comfortable over-ear headphones with quiet and aware listening modes, balanced sound and a lightweight fit. Enjoy up to 24 hours of listening and simple Bluetooth pairing for work or travel.',
     shortDescription: 'All-day comfort with quiet and aware modes',
@@ -177,7 +182,7 @@ const products = [
   }),
   makeProduct({
     id: 'zgv-003', name: 'JBL Tune 770NC', slug: 'jbl-tune-770nc', category: 'headphones', brand: 'JBL',
-    price: 99.99, originalPrice: 99.99, discount: 0, rating: 4.3, reviewCount: 876, stock: 58,
+    price: 99.99, originalPrice: 1675, discount: 0, rating: 4.3, reviewCount: 876, stock: 58,
     isNew: true, isFeatured: false, isBestSeller: false,
     description: 'Lightweight wireless headphones with JBL Pure Bass sound, adaptive noise cancelling and an impressive battery for long listening sessions. Ambient Aware and TalkThru help you stay connected to your surroundings.',
     shortDescription: 'JBL Pure Bass sound with up to 70-hour playtime',
@@ -282,7 +287,7 @@ const products = [
   }),
   makeProduct({
     id: 'zgv-009', name: 'Apple Watch Series 10', slug: 'apple-watch-series-10', category: 'smartwatches', brand: 'Apple',
-    price: 399.99, originalPrice: 399.99, discount: 0, rating: 4.8, reviewCount: 3102, stock: 22,
+    price: 399.99, originalPrice: 4500, discount: 0, rating: 4.8, reviewCount: 3102, stock: 22,
     isNew: true, isFeatured: true, isBestSeller: true,
     description: 'A thinner Apple Watch with a wide-angle Always-On Retina display, advanced workout features and health insights. Track heart health, sleep and activity, then stay connected with calls, messages and apps from your wrist.',
     shortDescription: 'A brighter display with advanced health and fitness tools',
@@ -314,7 +319,7 @@ const products = [
   }),
   makeProduct({
     id: 'zgv-011', name: 'Garmin Fenix 8', slug: 'garmin-fenix-8', category: 'smartwatches', brand: 'Garmin',
-    price: 799.99, originalPrice: 899.99, discount: 11, rating: 4.7, reviewCount: 892, stock: 9,
+    price: 799.99, originalPrice: 9000, discount: 0, rating: 4.7, reviewCount: 892, stock: 9,
     isNew: false, isFeatured: false, isBestSeller: false,
     description: 'A rugged multisport watch built for demanding training and outdoor navigation. Multi-band GPS, an AMOLED display, advanced performance tools and a dive-rated case support long expeditions and everyday fitness alike.',
     shortDescription: 'Rugged GPS watch with AMOLED and dive features',
@@ -327,7 +332,7 @@ const products = [
   }),
   makeProduct({
     id: 'zgv-012', name: 'Fitbit Sense 2', slug: 'fitbit-sense-2', category: 'smartwatches', brand: 'Fitbit',
-    price: 199.99, originalPrice: 249.99, discount: 20, rating: 4.1, reviewCount: 1203, stock: 47,
+    price: 199.99, originalPrice: 3000, discount: 0, rating: 4.1, reviewCount: 1203, stock: 47,
     isNew: false, isFeatured: false, isBestSeller: false,
     description: 'A health-focused smartwatch with continuous stress tracking, ECG, sleep insights and built-in GPS. Its lightweight design and multi-day battery make it a practical daily companion for building healthier routines.',
     shortDescription: 'Stress, sleep and heart-health insights in one watch',
@@ -1553,6 +1558,488 @@ const products = [
     shipping: { free: true, estimatedDays: '2-4 business days', weight: '4.5kg' },
     warranty: '18-Month Anker Warranty', returnPolicy: '30-day free returns',
     dateAdded: '2024-10-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-062',
+    name: 'Tecno POVA 7 Pro 5G',
+    slug: 'tecno-pova-7-pro-5g',
+    category: 'smartphones',
+    brand: 'Tecno',
+    price: 3450,
+    originalPrice: 3450,
+    discount: 0,
+    rating: 4.6,
+    reviewCount: 412,
+    stock: 18,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/products/tecno/tecno-pova-7-pro-5g.jpeg'],
+    thumbnail: 'assets/products/tecno/tecno-pova-7-pro-5g.jpeg',
+    description: 'Tecno POVA 7 Pro 5G pairs a 6.78-inch 1.5K 144Hz AMOLED display with the MediaTek Dimensity 7300 Ultimate processor, 64MP Sony IMX682 main camera, and a 6000mAh battery supporting 45W wired and 30W wireless magnetic fast charging.',
+    shortDescription: 'Dimensity 7300 Ultimate 5G, 6.78" 144Hz AMOLED, 6000mAh battery',
+    specs: {
+      Display: '6.78-inch 1.5K AMOLED, 144Hz, Gorilla Glass 7i',
+      Processor: 'MediaTek Dimensity 7300 Ultimate (4nm)',
+      'Memory & Storage': '8GB / 12GB RAM, 128GB / 256GB UFS 2.2',
+      'Rear Camera': '64MP Sony IMX682 + 8MP Ultra-Wide',
+      'Front Camera': '13MP',
+      Battery: '6000mAh, 45W wired + 30W wireless charging',
+      Connectivity: '5G, Dual SIM, Wi-Fi, Bluetooth, NFC',
+      'Operating System': 'Android with HiOS'
+    },
+    variants: [
+      { id: '128gb-8gb', label: '8GB / 128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb-12gb', label: '12GB / 256GB', type: 'storage', available: true, priceModifier: 450 }
+    ],
+    tags: ['tecno', 'pova', '5g', 'smartphone', 'gaming', 'amoled'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.195kg' },
+    warranty: '1 Year Tecno Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-12-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-063',
+    name: 'Tecno Camon 50',
+    slug: 'tecno-camon-50',
+    category: 'smartphones',
+    brand: 'Tecno',
+    price: 3750,
+    originalPrice: 3750,
+    discount: 0,
+    rating: 4.7,
+    reviewCount: 386,
+    stock: 15,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/products/tecno/tecno-camon-50.jpeg'],
+    thumbnail: 'assets/products/tecno/tecno-camon-50.jpeg',
+    description: 'Tecno Camon 50 is built for photography with a 50MP Sony LYTIA LYT-700C OIS main camera, 8MP ultra-wide lens, and 32MP front camera. Powered by the MediaTek Helio G200 Ultimate on a 6.78-inch 144Hz 1.5K AMOLED display with IP68/IP69K protection.',
+    shortDescription: '50MP Sony LYTIA OIS camera, 144Hz 1.5K AMOLED, IP68/IP69K',
+    specs: {
+      Display: '6.78-inch 1.5K AMOLED, 144Hz',
+      Processor: 'MediaTek Helio G200 Ultimate (6nm)',
+      'Memory & Storage': '8GB / 12GB RAM, 256GB Storage',
+      'Rear Camera': '50MP Sony LYT-700C OIS + 8MP Ultra-Wide',
+      'Front Camera': '32MP',
+      Battery: '6150mAh, 45W Fast Charging',
+      Durability: 'IP68 / IP69K dust and water resistance',
+      'Operating System': 'Android 16, HiOS 16'
+    },
+    variants: [
+      { id: 'moonlight-black', label: 'Moonlight Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'malachite-green', label: 'Malachite Green', type: 'color', available: true, priceModifier: 0 },
+      { id: '256gb-8gb', label: '8GB / 256GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb-12gb', label: '12GB / 256GB', type: 'storage', available: true, priceModifier: 500 }
+    ],
+    tags: ['tecno', 'camon', 'camera-phone', 'smartphone', 'amoled'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.195kg' },
+    warranty: '1 Year Tecno Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-12-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-064',
+    name: 'Tecno Spark 50',
+    slug: 'tecno-spark-50',
+    category: 'smartphones',
+    brand: 'Tecno',
+    price: 2150,
+    originalPrice: 2150,
+    discount: 0,
+    rating: 4.5,
+    reviewCount: 528,
+    stock: 26,
+    isNew: true,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/tecno/tecno-spark-50.jpeg'],
+    thumbnail: 'assets/products/tecno/tecno-spark-50.jpeg',
+    description: 'Tecno Spark 50 delivers multi-day endurance with a massive 7000mAh battery, 6.78-inch 120Hz smooth display, 50MP AI camera with FlashSnap, and IP64 dust and splash resistance.',
+    shortDescription: '7000mAh mega battery, 6.78" 120Hz display, 50MP AI camera, IP64',
+    specs: {
+      Display: '6.78-inch 120Hz HD+ Smooth Display',
+      Processor: 'MediaTek Helio G81',
+      'Memory & Storage': '4GB / 6GB / 8GB RAM, 128GB (expandable)',
+      'Rear Camera': '50MP AI Camera with FlashSnap',
+      'Front Camera': '8MP with dual flash',
+      Battery: '7000mAh Mega Battery',
+      Durability: 'IP64 dust and splash resistance',
+      'Operating System': 'Android 16, HiOS 16'
+    },
+    variants: [
+      { id: 'titanium-grey', label: 'Titanium Grey', type: 'color', available: true, priceModifier: 0 },
+      { id: '4gb-128gb', label: '4GB / 128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '6gb-128gb', label: '6GB / 128GB', type: 'storage', available: true, priceModifier: 200 },
+      { id: '8gb-128gb', label: '8GB / 128GB', type: 'storage', available: true, priceModifier: 350 }
+    ],
+    tags: ['tecno', 'spark', 'battery', 'smartphone', 'budget'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.205kg' },
+    warranty: '1 Year Tecno Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-12-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-065',
+    name: 'Tecno Spark 40 Pro',
+    slug: 'tecno-spark-40-pro',
+    category: 'smartphones',
+    brand: 'Tecno',
+    price: 1400,
+    originalPrice: 1400,
+    discount: 0,
+    rating: 4.4,
+    reviewCount: 640,
+    stock: 30,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: false,
+    images: ['assets/products/tecno/tecno-spark-40-pro.jpeg'],
+    thumbnail: 'assets/products/tecno/tecno-spark-40-pro.jpeg',
+    description: 'Tecno Spark 40 Pro features a slim 6.7mm profile with a 6.78-inch 144Hz AMOLED screen, MediaTek Helio G100 Ultimate chipset, 50MP main camera, stereo speakers, and 5200mAh battery with 45W fast charging.',
+    shortDescription: '6.78" 144Hz AMOLED, Helio G100 Ultimate, 50MP camera, 45W charge',
+    specs: {
+      Display: '6.78-inch 1.5K AMOLED, 144Hz, Gorilla Glass 7i',
+      Processor: 'MediaTek Helio G100 Ultimate (6nm)',
+      'Memory & Storage': '8GB RAM, 128GB / 256GB',
+      'Rear Camera': '50MP f/1.6 PDAF',
+      'Front Camera': '13MP f/2.2',
+      Battery: '5200mAh, 45W wired + 10W reverse charging',
+      Durability: 'IP64 dust and splash resistance',
+      'Operating System': 'Android 15, HIOS 15.1'
+    },
+    variants: [
+      { id: 'ink-black', label: 'Ink Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'moon-titanium', label: 'Moon Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 250 }
+    ],
+    tags: ['tecno', 'spark', 'amoled', 'smartphone'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.170kg' },
+    warranty: '1 Year Tecno Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-07-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-066',
+    name: 'Fujifilm X-H2 Mirrorless Camera (XF 16-80mm Kit)',
+    slug: 'fujifilm-x-h2-xf-16-80mm-kit',
+    category: 'cameras',
+    brand: 'Fujifilm',
+    price: 22500,
+    originalPrice: 22500,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 284,
+    stock: 6,
+    isNew: false,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/products/fujifilm/fujifilm-x-h2-kit.jpeg'],
+    thumbnail: 'assets/products/fujifilm/fujifilm-x-h2-kit.jpeg',
+    description: 'Fujifilm X-H2 (Renewed) paired with the versatile XF 16-80mm f/4 R OIS WR lens delivers 40.2MP APS-C stills, 8K/30p ProRes video, 7-stop in-body image stabilization, and dual CFexpress Type B / UHS-II SD card slots.',
+    shortDescription: '40.2MP X-Trans CMOS 5 HR, 8K/30p video, XF 16-80mm f/4 kit',
+    specs: {
+      Sensor: '40.2MP APS-C X-Trans CMOS 5 HR',
+      Processor: 'X-Processor 5',
+      Lens: 'FUJINON XF 16-80mm f/4 R OIS WR',
+      Video: '8K/30p, 4K/60p 10-bit 4:2:2 internal',
+      Stabilization: '7-stop 5-axis IBIS',
+      Viewfinder: '5.76M-dot OLED EVF, 120fps',
+      Storage: '1x CFexpress Type B, 1x UHS-II SD',
+      Condition: 'Renewed / Certified'
+    },
+    variants: [
+      { id: 'black-kit', label: 'Black + XF 16-80mm Kit', type: 'edition', available: true, priceModifier: 0 }
+    ],
+    tags: ['fujifilm', 'camera', 'mirrorless', 'x-h2', '8k', '40mp'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '1.10kg' },
+    warranty: '1 Year Seller Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-06-15'
+  }),
+
+  makeProduct({
+    id: 'zgv-067',
+    name: 'Fujifilm X-T6 Mirrorless Camera',
+    slug: 'fujifilm-x-t6-mirrorless-camera',
+    category: 'cameras',
+    brand: 'Fujifilm',
+    price: 25200,
+    originalPrice: 25200,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 142,
+    stock: 5,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: false,
+    images: ['assets/products/fujifilm/fujifilm-x-t6.jpeg'],
+    thumbnail: 'assets/products/fujifilm/fujifilm-x-t6.jpeg',
+    description: 'Fujifilm X-T6 introduces the 40.2MP X-Trans CMOS 6 HR sensor and X-Processor 6, Distance Mapping autofocus down to -8 EV, 8-stop IBIS, 8K/30p video, and 21 Film Simulations including FORTE CHROME, housed in classic tactile dial ergonomics.',
+    shortDescription: '40.2MP X-Trans CMOS 6 HR, X-Processor 6, 8-stop IBIS, 8K/30p',
+    specs: {
+      Sensor: '40.2MP APS-C X-Trans CMOS 6 HR',
+      Processor: 'X-Processor 6',
+      Autofocus: 'Distance Mapping AF, -8 EV sensitivity',
+      Video: '8K/30p 4:2:2 10-bit, 4K/60p, Full HD 240fps',
+      Stabilization: 'Up to 8-stop 5-axis IBIS',
+      'Film Simulations': '21 modes including FORTE CHROME',
+      Storage: 'Dual UHS-II SD card slots',
+      Battery: 'NP-W255 (up to 770 shots economy)'
+    },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: 'body-only', label: 'Body Only', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'xf-16-50-kit', label: 'With XF 16-50mm f/2.8-4.8 Kit', type: 'edition', available: true, priceModifier: 4800 }
+    ],
+    tags: ['fujifilm', 'camera', 'mirrorless', 'x-t6', '40mp', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.62kg' },
+    warranty: '1 Year Fujifilm Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-12-17'
+  }),
+
+  makeProduct({
+    id: 'zgv-068',
+    name: 'Fujifilm X-T5 Mirrorless Camera',
+    slug: 'fujifilm-x-t5-mirrorless-camera',
+    category: 'cameras',
+    brand: 'Fujifilm',
+    price: 23000,
+    originalPrice: 23000,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 735,
+    stock: 8,
+    isNew: false,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/products/fujifilm/fujifilm-x-t5.jpeg'],
+    thumbnail: 'assets/products/fujifilm/fujifilm-x-t5.jpeg',
+    description: 'Fujifilm X-T5 puts photography first with a 40.2MP X-Trans CMOS 5 HR sensor, 7-stop IBIS, 160MP Pixel Shift Multi-Shot, 3-way tilting LCD, and classic top-plate ISO, shutter speed, and exposure dials.',
+    shortDescription: '40.2MP X-Trans CMOS 5 HR, 7-stop IBIS, 6.2K/30p, classic dials',
+    specs: {
+      Sensor: '40.2MP APS-C X-Trans CMOS 5 HR',
+      Processor: 'X-Processor 5',
+      Video: '6.2K/30p, 4K/60p 10-bit 4:2:2',
+      Stabilization: '7-stop 5-axis IBIS',
+      Shutter: 'Up to 1/180,000s electronic shutter',
+      Screen: '3-inch 3-way tilting touchscreen LCD',
+      Storage: 'Dual UHS-II SD card slots',
+      Weight: '557g (with battery and card)'
+    },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: 'body-only', label: 'Body Only', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'xf-16-50-kit', label: 'With XF 16-50mm Kit', type: 'edition', available: true, priceModifier: 3900 }
+    ],
+    tags: ['fujifilm', 'camera', 'mirrorless', 'x-t5', '40mp'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.56kg' },
+    warranty: '1 Year Fujifilm Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-11-20'
+  }),
+
+  makeProduct({
+    id: 'zgv-069',
+    name: 'Fujifilm X-S20 Mirrorless Camera',
+    slug: 'fujifilm-x-s20-mirrorless-camera',
+    category: 'cameras',
+    brand: 'Fujifilm',
+    price: 16200,
+    originalPrice: 16200,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 498,
+    stock: 10,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/fujifilm/fujifilm-x-s20.jpeg'],
+    thumbnail: 'assets/products/fujifilm/fujifilm-x-s20.jpeg',
+    description: 'Fujifilm X-S20 combines a 26.1MP X-Trans CMOS 4 sensor and X-Processor 5 with a deep ergonomic grip, dedicated Vlog mode, 6.2K/30p open-gate video, 7-stop IBIS, and an all-day NP-W235 battery.',
+    shortDescription: '26.1MP X-Trans 4, X-Processor 5, 6.2K/30p open-gate, 7-stop IBIS',
+    specs: {
+      Sensor: '26.1MP APS-C X-Trans CMOS 4',
+      Processor: 'X-Processor 5 with AI Subject Detection',
+      Video: '6.2K/30p 4:2:2 10-bit open-gate, 4K/60p',
+      Stabilization: '7-stop 5-axis IBIS',
+      Screen: '3-inch vari-angle touchscreen LCD',
+      Battery: 'NP-W235 (up to 750 shots)',
+      Connectivity: 'Wi-Fi, Bluetooth, USB-C webcam/streaming',
+      Weight: '491g'
+    },
+    variants: [
+      { id: 'body-only', label: 'Body Only', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'xc-15-45-kit', label: 'With XC 15-45mm f/3.5-5.6 Kit', type: 'edition', available: true, priceModifier: 1800 }
+    ],
+    tags: ['fujifilm', 'camera', 'mirrorless', 'x-s20', 'vlog', 'creator'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.49kg' },
+    warranty: '1 Year Fujifilm Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-08-10'
+  }),
+
+  makeProduct({
+    id: 'zgv-070',
+    name: 'Fujifilm X-H1 Mirrorless Camera',
+    slug: 'fujifilm-x-h1-mirrorless-camera',
+    category: 'cameras',
+    brand: 'Fujifilm',
+    price: 6800,
+    originalPrice: 6800,
+    discount: 0,
+    rating: 4.6,
+    reviewCount: 315,
+    stock: 4,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: false,
+    images: ['assets/products/fujifilm/fujifilm-x-h1.jpeg'],
+    thumbnail: 'assets/products/fujifilm/fujifilm-x-h1.jpeg',
+    description: 'Fujifilm X-H1 (Pre-Owned / Certified) is a rugged magnesium-alloy mirrorless body with 5.5-stop 5-axis IBIS, ETERNA cinema film simulation, feather-touch shutter button, top sub-LCD status screen, and DCI 4K video.',
+    shortDescription: '24.3MP X-Trans III, 5.5-stop IBIS, ETERNA film sim, DCI 4K',
+    specs: {
+      Sensor: '24.3MP APS-C X-Trans CMOS III',
+      Processor: 'X-Processor Pro',
+      Video: 'DCI 4K/24p, UHD 4K/30p, F-Log internal',
+      Stabilization: '5.5-stop 5-axis IBIS',
+      Build: 'Weather-sealed magnesium alloy, top sub-LCD',
+      Storage: 'Dual UHS-II SD card slots',
+      Condition: 'Pre-Owned / Certified'
+    },
+    variants: [
+      { id: 'body-only', label: 'Body Only', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'vpb-xh1-kit', label: 'With VPB-XH1 Vertical Grip', type: 'edition', available: true, priceModifier: 1200 }
+    ],
+    tags: ['fujifilm', 'camera', 'mirrorless', 'x-h1', 'cinema'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.67kg' },
+    warranty: '6-Month Seller Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-05-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-071',
+    name: 'GoPro HERO13 Black (2-Battery Bundle)',
+    slug: 'gopro-hero13-black-bundle',
+    category: 'cameras',
+    brand: 'GoPro',
+    price: 5800,
+    originalPrice: 5800,
+    discount: 0,
+    rating: 4.9,
+    reviewCount: 518,
+    stock: 12,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: true,
+    images: ['assets/products/gopro/gopro-hero13-black-bundle.jpeg'],
+    thumbnail: 'assets/products/gopro/gopro-hero13-black-bundle.jpeg',
+    description: 'GoPro HERO13 Black 2-Battery Bundle (CHDCB-131-RT) captures 5.3K60 HDR video and 27MP photos with HyperSmooth 6.0 stabilization, 360-degree Horizon Lock, HB-Series Lens auto-detection, built-in GPS, Wi-Fi 6, magnetic latch mounting, and upgraded 1900mAh Enduro batteries.',
+    shortDescription: '5.3K60 HDR, 27MP, HyperSmooth 6.0, 2x 1900mAh Enduro batteries',
+    specs: {
+      Video: '5.3K60, 4K120, 2.7K240, 10-bit HLG HDR',
+      Photo: '27MP with 24.7MP frame grabs',
+      Stabilization: 'HyperSmooth 6.0 with 360 Horizon Lock',
+      Waterproof: '33ft (10m) without housing',
+      Battery: '2x 1900mAh Enduro batteries included',
+      Connectivity: 'Wi-Fi 6, Bluetooth, GPS, USB-C',
+      Mounting: 'Magnetic Latch + folding fingers + 1/4-20 thread'
+    },
+    variants: [
+      { id: '2-battery-bundle', label: '2-Battery Bundle', type: 'edition', available: true, priceModifier: 0 }
+    ],
+    tags: ['gopro', 'hero13', 'action-camera', '5.3k', 'waterproof', 'new'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.32kg' },
+    warranty: '1 Year GoPro Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-10-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-072',
+    name: 'GoPro HERO11 Black',
+    slug: 'gopro-hero11-black',
+    category: 'cameras',
+    brand: 'GoPro',
+    price: 4900,
+    originalPrice: 4900,
+    discount: 0,
+    rating: 4.7,
+    reviewCount: 1430,
+    stock: 15,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: true,
+    images: ['assets/products/gopro/gopro-hero11-black.jpeg'],
+    thumbnail: 'assets/products/gopro/gopro-hero11-black.jpeg',
+    description: 'GoPro HERO11 Black features an 8:7 1/1.9-inch CMOS sensor for 5.3K60 video and 27MP 10-bit photos, HyperSmooth 5.0 stabilization with 360-degree Horizon Lock, dual front and rear screens, 1720mAh Enduro battery, and 33ft waterproofing.',
+    shortDescription: '5.3K60 video, 27MP 10-bit photo, HyperSmooth 5.0, waterproof 33ft',
+    specs: {
+      Sensor: '1/1.9-inch 8:7 CMOS',
+      Video: '5.3K60, 4K120, 2.7K240',
+      Photo: '27MP 10-bit color',
+      Stabilization: 'HyperSmooth 5.0 with Horizon Lock',
+      Waterproof: '33ft (10m) without housing',
+      Battery: '1720mAh Enduro battery',
+      Weight: '153g'
+    },
+    variants: [
+      { id: 'standard', label: 'Standard Camera', type: 'edition', available: true, priceModifier: 0 },
+      { id: 'accessory-bundle', label: 'With Extra Battery & Mounts', type: 'edition', available: true, priceModifier: 600 }
+    ],
+    tags: ['gopro', 'hero11', 'action-camera', '5.3k', 'waterproof'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.24kg' },
+    warranty: '1 Year GoPro Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2025-04-12'
+  }),
+
+  makeProduct({
+    id: 'zgv-073',
+    name: 'GoPro Ultra Wide Lens Mod (HERO13 Black)',
+    slug: 'gopro-ultra-wide-lens-mod-hero13',
+    category: 'cameras',
+    brand: 'GoPro',
+    price: 1350,
+    originalPrice: 1350,
+    discount: 0,
+    rating: 4.8,
+    reviewCount: 196,
+    stock: 14,
+    isNew: true,
+    isFeatured: false,
+    isBestSeller: false,
+    images: ['assets/products/gopro/gopro-ultra-wide-lens-mod.jpeg'],
+    thumbnail: 'assets/products/gopro/gopro-ultra-wide-lens-mod.jpeg',
+    description: 'GoPro HB-Series Ultra Wide Lens Mod expands the HERO13 Black field of view to 177 degrees (36% wider and 48% taller), adds 1:1 aspect ratio capture and 4K60 HyperSmooth stabilization with 360 Horizon Lock, and auto-detects when attached.',
+    shortDescription: '177-degree FOV, 4K60 HyperSmooth, 1:1 capture, HERO13 Black auto-detect',
+    specs: {
+      Compatibility: 'GoPro HERO13 Black',
+      'Field of View': 'Up to 177 degrees (36% wider, 48% taller)',
+      Stabilization: 'Up to 4K60 HyperSmooth + 360 Horizon Lock',
+      'Aspect Ratio': 'Supports 1:1, 16:9, and 9:16',
+      Durability: 'Scratch-resistant, hydrophobic, waterproof when mounted',
+      Included: 'Lens Mod, front/rear caps, microfiber cloth'
+    },
+    variants: [
+      { id: 'hb-series', label: 'HB-Series Lens Mod', type: 'edition', available: true, priceModifier: 0 }
+    ],
+    tags: ['gopro', 'hero13', 'lens-mod', 'ultra-wide', 'accessory'],
+    shipping: { free: true, estimatedDays: '2-4 business days', weight: '0.12kg' },
+    warranty: '1 Year GoPro Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-10-01'
   })
 
 ];

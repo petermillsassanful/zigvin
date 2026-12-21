@@ -334,7 +334,8 @@ function initBrandSlideshow() {
           'jbl': 'JBL',
           'playstation': 'Sony',
           'tecno': 'Tecno',
-          'instax': 'Fujifilm'
+          'instax': 'Fujifilm',
+          'dji': 'DJI'
         };
         const brandName = brandMap[brand];
         if (brandName) {
