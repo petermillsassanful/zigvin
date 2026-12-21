@@ -61,11 +61,7 @@ function initDb(customPath) {
 
   seedDeliveryZones(db);
   seedPromoCodes(db);
-
-  const catalogCount = db.prepare('SELECT COUNT(*) AS cnt FROM catalog_products').get();
-  if (catalogCount && catalogCount.cnt === 0) {
-    seedCatalog(db);
-  }
+  seedCatalog(db);
 
   dbInstance = db;
   return db;
