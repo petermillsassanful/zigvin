@@ -47,8 +47,21 @@ async function init() {
   if (thanksEl) thanksEl.textContent = firstName ? `Thank you, ${firstName}.` : 'Thank you for your order.';
 
   const copyEl = document.querySelector('#success-copy');
+  const paystackRef = urlParams.get('reference') || urlParams.get('trxref') || '';
   if (copyEl) {
-    if (paymentMethod === 'bank_transfer') {
+    if (paystackRef) {
+      copyEl.textContent = 'Verifying your Paystack payment...';
+      try {
+        const verifyRes = await apiGet(`/api/payments/paystack/verify?reference=${encodeURIComponent(paystackRef)}`);
+        if (verifyRes?.success) {
+          copyEl.textContent = 'Payment confirmed. Your order is being prepared and we have sent your confirmation.';
+        } else {
+          copyEl.textContent = verifyRes?.message || 'Payment verification is pending. Check your order status below.';
+        }
+      } catch (err) {
+        copyEl.textContent = err?.message || 'We are confirming your payment. Check your order status below.';
+      }
+    } else if (paymentMethod === 'bank_transfer') {
       let bankLine = '';
       try {
         const cfg = await apiGet('/api/config/public');

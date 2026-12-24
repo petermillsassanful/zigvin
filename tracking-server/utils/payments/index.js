@@ -15,12 +15,28 @@ function getProvider(name) {
   return provider;
 }
 
+function isPaystackMethod(method) {
+  return ['paystack', 'card', 'momo'].includes(String(method || '').trim().toLowerCase());
+}
+
+function getProviderForMethod(method) {
+  if (isPaystackMethod(method)) {
+    return paystackProvider;
+  }
+  return getProvider();
+}
+
 function getEnabledPaymentMethods() {
-  const raw = process.env.ENABLED_PAYMENT_METHODS || 'bank_transfer,pay_on_delivery';
-  return raw
-    .split(',')
-    .map((m) => m.trim().toLowerCase())
-    .filter(Boolean);
+  if (process.env.ENABLED_PAYMENT_METHODS) {
+    return process.env.ENABLED_PAYMENT_METHODS
+      .split(',')
+      .map((m) => m.trim().toLowerCase())
+      .filter(Boolean);
+  }
+  if (paystackProvider.isPaystackConfigured()) {
+    return ['paystack', 'bank_transfer', 'pay_on_delivery'];
+  }
+  return ['bank_transfer', 'pay_on_delivery'];
 }
 
 function getHoldHours() {
@@ -49,6 +65,8 @@ function getPublicPaymentConfig() {
 
 module.exports = {
   getProvider,
+  getProviderForMethod,
+  isPaystackMethod,
   getEnabledPaymentMethods,
   getHoldHours,
   getPublicPaymentConfig

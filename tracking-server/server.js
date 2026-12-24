@@ -19,6 +19,7 @@ const deliveryRoutes = require('./routes/delivery');
 const promoRoutes = require('./routes/promo');
 const configRoutes = require('./routes/config');
 const smsRoutes = require('./routes/sms');
+const { router: paymentRoutes, handlePaystackWebhook } = require('./routes/payments');
 
 function validateStartupEnv() {
   if (process.env.NODE_ENV === 'production') {
@@ -72,6 +73,7 @@ function createApp(options = {}) {
     },
     credentials: true
   }));
+  app.post('/api/payments/paystack/webhook', express.raw({ type: 'application/json', limit: '100kb' }), handlePaystackWebhook);
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
 
@@ -89,6 +91,7 @@ function createApp(options = {}) {
   app.use('/api/promo', promoRoutes);
   app.use('/api/config', configRoutes);
   app.use('/api/sms', smsRoutes);
+  app.use('/api/payments', paymentRoutes);
 
   app.use((req, res) => {
     res.status(404).json({

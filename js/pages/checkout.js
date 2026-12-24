@@ -25,6 +25,7 @@ let paymentMethod = 'bank_transfer';
 let address = {};
 
 const PAYMENT_LABELS = {
+  paystack: 'Card / Mobile Money (Paystack)',
   bank_transfer: 'Bank Transfer',
   pay_on_delivery: 'Pay on Delivery',
   card: 'Card',
@@ -389,6 +390,15 @@ function renderPaymentStep() {
       </section>`;
     }
 
+    if (method === 'paystack' || method === 'card' || method === 'momo') {
+      return `<section class="payment-panel" data-payment-panel="${esc(method)}" ${hiddenAttr}>
+        <div class="bank-details">
+          <h3>Pay securely with Paystack</h3>
+          <p>Pay with Visa, Mastercard, or Mobile Money (MTN MoMo, Telecel Cash, AT Money). You will be redirected to Paystack to complete payment.</p>
+        </div>
+      </section>`;
+    }
+
     return `<section class="payment-panel" data-payment-panel="${esc(method)}" ${hiddenAttr}>
       <div class="bank-details">
         <h3>${esc(PAYMENT_LABELS[method] || method)}</h3>
@@ -699,6 +709,11 @@ async function placeOrder() {
 
     ZigvinStore.clearCart();
     removeStorageItem('zigvin_promo_code');
+
+    if (result.authorizationUrl) {
+      window.location.href = result.authorizationUrl;
+      return;
+    }
 
     window.location.href =
       'order-success.html' +

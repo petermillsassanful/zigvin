@@ -15,7 +15,7 @@ const { getTaxRate, resolveVariantSelection } = require('../utils/catalog');
 const { normalizeDeliveryMethod, getDeliveryQuote } = require('../utils/delivery');
 const { evaluatePromoCode } = require('../utils/promo');
 const { restoreOrderStock, expireStaleHolds } = require('../utils/holds');
-const { getProvider, getEnabledPaymentMethods, getHoldHours } = require('../utils/payments');
+const { getProvider, getProviderForMethod, isPaystackMethod, getEnabledPaymentMethods, getHoldHours } = require('../utils/payments');
 const { onPaymentConfirmed } = require('../utils/payment-events');
 const renderOrderConfirmationEmail = require('../emails/order-confirmation');
 const renderOrderStatusEmail = require('../emails/order-status');
@@ -241,7 +241,7 @@ router.post('/', async (req, res, next) => {
       tax = Number((discountedSubtotal * taxRate).toFixed(2));
       serverTotal = Number((discountedSubtotal + tax + shippingCost).toFixed(2));
 
-      if (paymentMethod === 'bank_transfer') {
+      if (paymentMethod === 'bank_transfer' || isPaystackMethod(paymentMethod)) {
         const holdMs = getHoldHours() * 60 * 60 * 1000;
         holdExpiresAt = new Date(Date.now() + holdMs).toISOString();
       }
@@ -336,7 +336,7 @@ router.post('/', async (req, res, next) => {
         }
       }
 
-      const provider = getProvider();
+      const provider = getProviderForMethod(paymentMethod);
       paymentRecord = provider.createPaymentRecord({
         orderId,
         method: paymentMethod,
@@ -365,7 +365,9 @@ router.post('/', async (req, res, next) => {
 
       const initialNote = paymentMethod === 'bank_transfer'
         ? `Order received. Awaiting bank transfer using reference ${orderNumber}.`
-        : 'Order received for pay on delivery.';
+        : isPaystackMethod(paymentMethod)
+          ? `Order received. Awaiting Paystack payment (${paymentRecord.reference}).`
+          : 'Order received for pay on delivery.';
 
       db.prepare(
         `INSERT INTO order_status_history (order_id, status, description, created_at)
@@ -374,6 +376,43 @@ router.post('/', async (req, res, next) => {
     });
 
     insertTx();
+
+    let authorizationUrl = null;
+    if (isPaystackMethod(paymentMethod)) {
+      const paystackProvider = getProvider('paystack');
+      const baseUrl = String(process.env.APP_BASE_URL || process.env.SITE_URL || 'http://localhost:5504').replace(/\/+$/, '');
+      const callbackUrl = `${baseUrl}/order-success.html?order=${encodeURIComponent(orderNumber)}&tracking=${encodeURIComponent(trackingNumber)}&delivery=${encodeURIComponent(estimatedDelivery)}&payment=${encodeURIComponent(paymentMethod)}&reference=${encodeURIComponent(paymentRecord.reference)}`;
+      try {
+        const initRes = await paystackProvider.initializeTransaction({
+          email: data.customerEmail,
+          amount: serverTotal,
+          reference: paymentRecord.reference,
+          callbackUrl,
+          method: paymentMethod,
+          metadata: {
+            orderId,
+            orderNumber,
+            trackingNumber
+          }
+        });
+        authorizationUrl = initRes.authorizationUrl;
+      } catch (payErr) {
+        db.transaction(() => {
+          restoreOrderStock(db, orderId, 'cancel');
+          const failTime = new Date().toISOString();
+          db.prepare("UPDATE orders SET status = 'Cancelled', payment_status = 'failed', hold_expires_at = NULL, updated_at = ? WHERE id = ?")
+            .run(failTime, orderId);
+          db.prepare("UPDATE payments SET status = 'failed' WHERE order_id = ?")
+            .run(orderId);
+          db.prepare("INSERT INTO order_status_history (order_id, status, description, created_at) VALUES (?, 'Cancelled', 'Paystack payment could not be initialized.', ?)")
+            .run(orderId, failTime);
+        })();
+        return res.status(502).json({
+          success: false,
+          message: payErr.message || 'Unable to initialize Paystack payment.'
+        });
+      }
+    }
 
     try {
       const confirmationEmail = renderOrderConfirmationEmail({
@@ -433,6 +472,7 @@ router.post('/', async (req, res, next) => {
       paymentStatus,
       holdExpiresAt,
       paymentReference: paymentRecord.reference,
+      authorizationUrl,
       subtotal: serverSubtotal,
       discount,
       shippingCost,

@@ -1364,6 +1364,95 @@ async function main() {
       const rows = db.prepare("SELECT * FROM sms_log WHERE template = 'broadcast' AND related_id = ?").all(data.campaignId);
       assert(rows.length === activeCount, `Expected ${activeCount} broadcast SMS rows, got ${rows.length}`);
     });
+
+    await check('53. Paystack webhook signature and idempotent payment confirmation work cleanly', async () => {
+      const crypto = require('crypto');
+      const prevKey = process.env.PAYSTACK_SECRET_KEY;
+      const prevMethods = process.env.ENABLED_PAYMENT_METHODS;
+      process.env.PAYSTACK_SECRET_KEY = 'sk_test_smoke_dummy_key_0000000000';
+      process.env.ENABLED_PAYMENT_METHODS = 'paystack,bank_transfer,pay_on_delivery';
+      const origFetch = global.fetch;
+      global.fetch = async (url, opts) => {
+        if (String(url).startsWith('https://api.paystack.co/transaction/initialize')) {
+          const parsed = JSON.parse(opts.body);
+          return new Response(JSON.stringify({
+            status: true,
+            data: {
+              authorization_url: `https://checkout.paystack.com/test-${parsed.reference}`,
+              access_code: 'ac_test',
+              reference: parsed.reference
+            }
+          }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        return origFetch(url, opts);
+      };
+
+      try {
+        const orderRes = await fetch(`${base}/api/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: 'Paystack Buyer',
+            customerEmail: 'paystack-buyer@example.com',
+            items: [{ productId: 'zgv-008', quantity: 1 }],
+            shippingAddress: { street: 'Oxford St', city: 'Accra Central', region: 'Greater Accra', country: 'Ghana', phone: '0245550199' },
+            deliveryMethod: 'standard',
+            paymentMethod: 'paystack'
+          })
+        });
+        const orderData = await orderRes.json();
+        assert(
+          orderRes.status === 201 && orderData.authorizationUrl && orderData.paymentReference,
+          `Paystack order failed: ${orderRes.status} ${JSON.stringify(orderData)}`
+        );
+
+        const payload = JSON.stringify({
+          event: 'charge.success',
+          data: {
+            status: 'success',
+            reference: orderData.paymentReference,
+            id: 99887766,
+            amount: Math.round(orderData.total * 100),
+            currency: 'GHS'
+          }
+        });
+        const sig = crypto.createHmac('sha512', process.env.PAYSTACK_SECRET_KEY).update(payload).digest('hex');
+
+        const badWebhook = await fetch(`${base}/api/payments/paystack/webhook`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-paystack-signature': '0000' },
+          body: payload
+        });
+        assert(badWebhook.status === 401, `Invalid Paystack signature should be 401, got ${badWebhook.status}`);
+
+        const okWebhook1 = await fetch(`${base}/api/payments/paystack/webhook`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-paystack-signature': sig },
+          body: payload
+        });
+        assert(okWebhook1.status === 200, `Valid Paystack webhook failed: ${okWebhook1.status}`);
+
+        const okWebhook2 = await fetch(`${base}/api/payments/paystack/webhook`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-paystack-signature': sig },
+          body: payload
+        });
+        assert(okWebhook2.status === 200, `Duplicate Paystack webhook failed: ${okWebhook2.status}`);
+
+        const db = getDb();
+        const orderRow = db.prepare('SELECT status, payment_status, hold_expires_at FROM orders WHERE tracking_number = ?').get(orderData.trackingNumber);
+        assert(
+          orderRow.status === 'Payment Confirmed' && orderRow.payment_status === 'paid' && orderRow.hold_expires_at === null,
+          `Order not marked paid cleanly: ${JSON.stringify(orderRow)}`
+        );
+      } finally {
+        global.fetch = origFetch;
+        if (prevKey === undefined) delete process.env.PAYSTACK_SECRET_KEY;
+        else process.env.PAYSTACK_SECRET_KEY = prevKey;
+        if (prevMethods === undefined) delete process.env.ENABLED_PAYMENT_METHODS;
+        else process.env.ENABLED_PAYMENT_METHODS = prevMethods;
+      }
+    });
   } finally {
     await new Promise((resolve) => server.close(resolve));
     closeDb();
