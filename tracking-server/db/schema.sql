@@ -200,6 +200,40 @@ CREATE TABLE IF NOT EXISTS admin_log (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS sms_subscribers (
+  id TEXT PRIMARY KEY,
+  phone TEXT NOT NULL UNIQUE,
+  country TEXT NOT NULL DEFAULT 'Ghana',
+  active INTEGER NOT NULL DEFAULT 1,
+  source TEXT DEFAULT 'website',
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sms_log (
+  id TEXT PRIMARY KEY,
+  to_phone TEXT NOT NULL,
+  template TEXT NOT NULL,
+  message TEXT NOT NULL,
+  status TEXT NOT NULL,
+  error TEXT NULL,
+  related_id TEXT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS sms_campaigns (
+  id TEXT PRIMARY KEY,
+  campaign_date TEXT NOT NULL,
+  template TEXT NOT NULL,
+  message TEXT NOT NULL,
+  status TEXT NOT NULL,
+  total INTEGER NOT NULL DEFAULT 0,
+  sent INTEGER NOT NULL DEFAULT 0,
+  failed INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL,
+  completed_at TEXT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 CREATE INDEX IF NOT EXISTS idx_orders_user_id ON orders(user_id);
 CREATE INDEX IF NOT EXISTS idx_orders_tracking_number ON orders(tracking_number);
@@ -216,3 +250,6 @@ CREATE INDEX IF NOT EXISTS idx_promo_redemptions_code_email ON promo_redemptions
 CREATE INDEX IF NOT EXISTS idx_payments_order_id ON payments(order_id);
 CREATE INDEX IF NOT EXISTS idx_payments_reference ON payments(reference);
 CREATE INDEX IF NOT EXISTS idx_admin_log_order_id ON admin_log(order_id);
+CREATE INDEX IF NOT EXISTS idx_sms_subscribers_phone ON sms_subscribers(phone);
+CREATE INDEX IF NOT EXISTS idx_sms_log_related ON sms_log(related_id, template);
+CREATE INDEX IF NOT EXISTS idx_sms_campaigns_date ON sms_campaigns(campaign_date);

@@ -49,6 +49,15 @@ curl http://localhost:3001/api/health
 | `BANK_NAME` | Bank name shown at checkout when `bank_transfer` is enabled. |
 | `BANK_ACCOUNT_NAME` | Account holder name shown for bank transfers. |
 | `BANK_ACCOUNT_NUMBER` | Account number shown for bank transfers. |
+| `SMS_MODE` | `console` (default, writes `.txt` files to `sms-outbox/`), `arkesel`, or `hubtel`. |
+| `SMS_SENDER_ID` | Sender ID shown on SMS messages (default `ZIGVIN`, max 11 characters). |
+| `ARKESEL_API_KEY` | Arkesel API key, required when `SMS_MODE=arkesel`. |
+| `HUBTEL_CLIENT_ID` | Hubtel client ID, required when `SMS_MODE=hubtel`. |
+| `HUBTEL_CLIENT_SECRET` | Hubtel client secret, required when `SMS_MODE=hubtel`. |
+| `SMS_DAILY_ENABLED` | Set to `false` to disable the automatic daily SMS digest (default `true`). |
+| `SMS_DAILY_HOUR` | Hour (0-23, Ghana/UTC time) to send the daily SMS digest (default `9`). |
+| `SMS_DAILY_MINUTE` | Minute (0-59) to send the daily SMS digest (default `0`). |
+| `SMS_DAILY_CUSTOM_MESSAGE` | Optional fixed message for the daily digest. When blank, a product + promo code digest is generated automatically. |
 
 ## Scripts
 
@@ -130,6 +139,55 @@ curl -X PUT http://localhost:3001/api/orders/status \
   -H "x-admin-key: YOUR_ADMIN_API_KEY" \
   -d '{"trackingNumber":"ZGV-20261102-63CF58","status":"Shipped"}'
 ```
+
+## SMS Notifications
+
+### Order updates (Ghana)
+
+Orders shipped to Ghana with a valid Ghana phone number automatically receive SMS updates:
+
+- Order confirmation (with tracking link) when the order is placed.
+- Payment Confirmed, Processing, Shipped, Out for Delivery, Delivered and Cancelled updates when staff change the order status or mark payment as paid.
+
+Status SMS messages respect the customer account's `notify_order_updates` preference. Customers outside Ghana are skipped. Order SMS failures are logged and never block an order or status update.
+
+### Daily news digest
+
+Customers can opt in to daily deals and news with `POST /api/sms/subscribe` (the storefront footer has a Ghana phone form). Subscribers receive a welcome SMS and a daily digest at `SMS_DAILY_HOUR:SMS_DAILY_MINUTE` Ghana time (UTC). Each day's digest includes a rotating in-stock product, an active promo code, a shop link and a one-click unsubscribe link.
+
+Daily sends are deduplicated per subscriber per day in `sms_campaigns` and `sms_log`, so restarts do not resend the same digest. Set `SMS_DAILY_ENABLED=false` to turn the scheduler off, or `SMS_DAILY_CUSTOM_MESSAGE` to send a fixed daily message.
+
+Useful endpoints (admin endpoints require `x-admin-key`):
+
+```bash
+# Subscribe / unsubscribe a Ghana number
+curl -X POST http://localhost:3001/api/sms/subscribe \
+  -H "Content-Type: application/json" \
+  -d '{"phone":"024 000 0000","source":"footer"}'
+
+curl -X POST http://localhost:3001/api/sms/unsubscribe \
+  -H "Content-Type: application/json" \
+  -d '{"phone":"024 000 0000"}'
+
+# Preview today's automatic digest
+curl http://localhost:3001/api/sms/daily/preview -H "x-admin-key: YOUR_ADMIN_API_KEY"
+
+# Send today's digest now (optional custom message)
+curl -X POST http://localhost:3001/api/sms/daily/send \
+  -H "Content-Type: application/json" \
+  -H "x-admin-key: YOUR_ADMIN_API_KEY" \
+  -d '{"message":"ZIGVIN Daily: Flash sale on iPhone and Samsung accessories today only. Shop zigvin.vercel.app"}'
+
+# One-off broadcast to all active SMS subscribers
+curl -X POST http://localhost:3001/api/sms/broadcast \
+  -H "Content-Type: application/json" \
+  -H "x-admin-key: YOUR_ADMIN_API_KEY" \
+  -d '{"message":"ZIGVIN: Weekend deals are live. Up to 20% off selected audio."}'
+```
+
+### SMS providers
+
+For local testing keep `SMS_MODE=console`; messages are written to `tracking-server/sms-outbox/` so you can inspect the exact text without spending credits. For production, set `SMS_MODE=arkesel` with `ARKESEL_API_KEY`, or `SMS_MODE=hubtel` with `HUBTEL_CLIENT_ID` and `HUBTEL_CLIENT_SECRET`.
 
 ## Deploying to Railway
 

@@ -193,6 +193,61 @@ const initNavbar = () => {
       if (submitBtn) { submitBtn.textContent = originalText; submitBtn.disabled = false; }
     }
   }));
+
+  const initFooterSmsSignup = () => {
+    const footerColumn = document.querySelector('.footer-column[aria-labelledby="footer-newsletter-heading"]');
+    if (!footerColumn || footerColumn.querySelector('.sms-newsletter-form')) return;
+
+    const form = document.createElement('form');
+    form.className = 'sms-newsletter-form';
+    form.noValidate = true;
+    form.innerHTML = `
+      <label class="sr-only" for="footer-sms-phone">Ghana phone number for SMS deals and news</label>
+      <input id="footer-sms-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ghana phone for SMS news" required>
+      <button type="submit">Get SMS</button>
+    `;
+    const feedback = document.createElement('p');
+    feedback.className = 'footer-newsletter-feedback';
+    feedback.setAttribute('aria-live', 'polite');
+
+    const anchor = footerColumn.querySelector('.footer-contact');
+    footerColumn.insertBefore(form, anchor || null);
+    footerColumn.insertBefore(feedback, anchor || null);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = form.querySelector('input[type="tel"]');
+      const raw = input?.value.trim() || '';
+      const cleaned = raw.replace(/[\s\-().]/g, '');
+      const valid = /^(?:0\d{9}|\+?233\d{9}|00233\d{9})$/.test(cleaned);
+      if (!input || !valid) {
+        input?.setAttribute('aria-invalid', 'true');
+        feedback.textContent = 'Enter a valid Ghana number, e.g. 024 000 0000.';
+        input?.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn?.textContent;
+      if (submitBtn) { submitBtn.textContent = 'Sending...'; submitBtn.disabled = true; }
+      feedback.textContent = '';
+
+      try {
+        await apiPost('/api/sms/subscribe', { phone: raw, source: 'footer' });
+        feedback.textContent = 'Subscribed. Daily deals and news will arrive by SMS.';
+        form.reset();
+        showToast('You are subscribed to SMS deals.', 'success');
+      } catch (err) {
+        feedback.textContent = err.message || 'Could not subscribe. Please try again.';
+        showToast(err.message || 'SMS subscription failed.', 'error');
+      } finally {
+        if (submitBtn) { submitBtn.textContent = originalText; submitBtn.disabled = false; }
+      }
+    });
+  };
+  initFooterSmsSignup();
+
   function setActiveNavLink() {
     const page = document.body.dataset.page;
     document.querySelectorAll('.nav-link, .category-link, .mobile-drawer-links a').forEach(link => {

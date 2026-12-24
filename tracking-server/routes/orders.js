@@ -4,6 +4,13 @@ const { z } = require('zod');
 const { getDb } = require('../db');
 const { getOptionalUser, requireAuth, requireAdmin } = require('../middleware/auth');
 const { sendMail, hasSentEmail } = require('../utils/mailer');
+const {
+  isGhanaCountry,
+  normalizeGhanaPhone,
+  sendSms,
+  sendOrderStatusSms,
+  buildOrderConfirmationSms
+} = require('../utils/sms');
 const { getTaxRate, resolveVariantSelection } = require('../utils/catalog');
 const { normalizeDeliveryMethod, getDeliveryQuote } = require('../utils/delivery');
 const { evaluatePromoCode } = require('../utils/promo');
@@ -92,6 +99,7 @@ router.post('/', async (req, res, next) => {
     const data = parsed.data;
     const authUser = getOptionalUser(req);
     const db = getDb();
+    const customerPhone = String(data.shippingAddress.phone || authUser?.phone || '').trim();
 
     const enabledMethods = getEnabledPaymentMethods();
     const paymentMethod = String(data.paymentMethod || enabledMethods[0] || 'bank_transfer').trim().toLowerCase();
@@ -278,7 +286,7 @@ router.post('/', async (req, res, next) => {
         authUser ? authUser.id : null,
         data.customerName,
         data.customerEmail,
-        data.shippingAddress.phone || '',
+        customerPhone,
         data.shippingAddress.street,
         data.shippingAddress.city,
         quote.region,
@@ -396,6 +404,26 @@ router.post('/', async (req, res, next) => {
       console.warn('Order confirmation email skipped:', emailErr.message);
     }
 
+    try {
+      if (isGhanaCountry(data.shippingAddress.country)) {
+        const ghanaPhone = normalizeGhanaPhone(customerPhone);
+        if (ghanaPhone) {
+          await sendSms({
+            toPhone: ghanaPhone,
+            template: 'order-confirmation',
+            message: buildOrderConfirmationSms({
+              orderNumber,
+              trackingNumber,
+              total: serverTotal
+            }),
+            relatedId: orderId
+          });
+        }
+      }
+    } catch (smsErr) {
+      console.warn('Order confirmation SMS skipped:', smsErr.message);
+    }
+
     return res.status(201).json({
       success: true,
       orderId: orderNumber,
@@ -478,7 +506,7 @@ router.get('/track', (req, res, next) => {
   }
 });
 
-router.put('/payment', requireAdmin, (req, res, next) => {
+router.put('/payment', requireAdmin, async (req, res, next) => {
   try {
     const parsed = paymentUpdateSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -535,6 +563,11 @@ router.put('/payment', requireAdmin, (req, res, next) => {
 
     if (wasUnpaid && status === 'paid' && refreshedOrder.payment_status === 'paid') {
       onPaymentConfirmed(formattedOrder);
+      try {
+        await sendOrderStatusSms(db, refreshedOrder, 'Payment Confirmed');
+      } catch (smsErr) {
+        console.warn('Order payment SMS skipped:', smsErr.message);
+      }
     }
 
     return res.json({
@@ -632,6 +665,12 @@ router.put('/status', requireAdmin, async (req, res, next) => {
       } catch (emailErr) {
         console.warn('Order status email skipped:', emailErr.message);
       }
+    }
+
+    try {
+      await sendOrderStatusSms(db, updated, status);
+    } catch (smsErr) {
+      console.warn('Order status SMS skipped:', smsErr.message);
     }
 
     return res.json({

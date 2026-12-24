@@ -744,6 +744,14 @@ async function init() {
     return;
   }
 
+  const phoneInput = $('#phone');
+  if (phoneInput && !phoneInput.parentElement.querySelector('.checkout-sms-hint')) {
+    const hint = document.createElement('p');
+    hint.className = 'form-hint checkout-sms-hint';
+    hint.textContent = 'Ghana orders receive free SMS delivery updates.';
+    phoneInput.insertAdjacentElement('afterend', hint);
+  }
+
   let savedData = null;
   try {
     const accountAddresses = JSON.parse(getStorageItem('zigvin_addresses') || '[]');

@@ -7,6 +7,7 @@ const cookieParser = require('cookie-parser');
 
 const { initDb, getDb, checkpointAndCloseDb } = require('./db');
 const { validateMailConfig } = require('./utils/mailer');
+const { validateSmsConfig, startDailySmsScheduler } = require('./utils/sms');
 const { expireStaleHolds } = require('./utils/holds');
 const authRoutes = require('./routes/auth');
 const orderRoutes = require('./routes/orders');
@@ -17,6 +18,7 @@ const cartRoutes = require('./routes/cart');
 const deliveryRoutes = require('./routes/delivery');
 const promoRoutes = require('./routes/promo');
 const configRoutes = require('./routes/config');
+const smsRoutes = require('./routes/sms');
 
 function validateStartupEnv() {
   if (process.env.NODE_ENV === 'production') {
@@ -31,6 +33,7 @@ function validateStartupEnv() {
     }
   }
   validateMailConfig();
+  validateSmsConfig();
 }
 
 function getAllowedOrigins() {
@@ -85,6 +88,7 @@ function createApp(options = {}) {
   app.use('/api/delivery', deliveryRoutes);
   app.use('/api/promo', promoRoutes);
   app.use('/api/config', configRoutes);
+  app.use('/api/sms', smsRoutes);
 
   app.use((req, res) => {
     res.status(404).json({
@@ -132,6 +136,8 @@ if (require.main === module) {
   }, 5 * 60 * 1000);
   holdExpiryTimer.unref();
 
+  const dailySmsTimer = startDailySmsScheduler(getDb());
+
   const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`ZIGVIN API server listening on 0.0.0.0:${PORT}`);
   });
@@ -140,8 +146,9 @@ if (require.main === module) {
   function handleShutdown(signal) {
     if (shuttingDown) return;
     shuttingDown = true;
-    console.log(`Received ${signal}. Stopping hold timer and closing database...`);
+    console.log(`Received ${signal}. Stopping timers and closing database...`);
     clearInterval(holdExpiryTimer);
+    if (dailySmsTimer) clearInterval(dailySmsTimer);
 
     const forceTimer = setTimeout(() => {
       checkpointAndCloseDb();

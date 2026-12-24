@@ -7,6 +7,8 @@ process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
 process.env.ADMIN_API_KEY = process.env.ADMIN_API_KEY || crypto.randomBytes(32).toString('hex');
 process.env.MAIL_MODE = 'console';
+process.env.SMS_MODE = 'console';
+process.env.SMS_DAILY_ENABLED = 'false';
 process.env.APP_BASE_URL = 'http://localhost:5504';
 
 const { createApp } = require('../server');
@@ -27,7 +29,9 @@ async function main() {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'zigvin-smoke-'));
   const dbPath = path.join(tempDir, 'smoke.db');
   const outboxDir = path.join(tempDir, 'outbox');
+  const smsOutboxDir = path.join(tempDir, 'sms-outbox');
   process.env.OUTBOX_DIR = outboxDir;
+  process.env.SMS_OUTBOX_DIR = smsOutboxDir;
   const app = createApp({ dbPath });
 
   const server = await new Promise((resolve) => {
@@ -37,8 +41,10 @@ async function main() {
   const port = server.address().port;
   const base = `http://127.0.0.1:${port}`;
   let failures = 0;
+  let totalChecks = 0;
 
   async function check(name, fn) {
+    totalChecks++;
     try {
       await fn();
       console.log(`PASS: ${name}`);
@@ -1088,6 +1094,276 @@ async function main() {
       const uk = await (await fetch(`${base}/api/delivery/quote?country=United+Kingdom&region=England&method=express&subtotal=5000`)).json();
       assert(uk.success && uk.fee === 450 && uk.freeShippingApplied === false, `Unexpected UK quote: ${JSON.stringify(uk)}`);
     });
+
+    await check('46. Ghana orders send confirmation SMS; non-Ghana orders do not', async () => {
+      const db = getDb();
+      const ghanaRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Ama Mensah',
+          customerEmail: 'ama-sms@example.com',
+          items: [{ productId: 'zgv-036', quantity: 1 }],
+          shippingAddress: { street: '12 Osu', city: 'Accra', region: 'Greater Accra', country: 'Ghana', phone: '024 555 0101' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'pay_on_delivery'
+        })
+      });
+      const ghanaOrder = await ghanaRes.json();
+      assert(ghanaRes.status === 201, `Ghana order failed: ${ghanaRes.status} ${ghanaOrder.message || ''}`);
+      const ghanaId = db.prepare('SELECT id FROM orders WHERE tracking_number = ?').get(ghanaOrder.trackingNumber).id;
+      const ghanaSms = db.prepare("SELECT * FROM sms_log WHERE related_id = ? AND template = 'order-confirmation'").get(ghanaId);
+      assert(
+        ghanaSms && ghanaSms.status === 'sent' && ghanaSms.to_phone === '233245550101',
+        `Missing Ghana confirmation SMS: ${JSON.stringify(ghanaSms)}`
+      );
+      assert(ghanaSms.message.includes(ghanaOrder.trackingNumber), 'Confirmation SMS missing tracking number');
+
+      const ukRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'UK Buyer',
+          customerEmail: 'uk-sms@example.com',
+          items: [{ productId: 'zgv-036', quantity: 1 }],
+          shippingAddress: { street: '1 Oxford St', city: 'London', region: 'England', country: 'United Kingdom', phone: '+447700900123' },
+          deliveryMethod: 'express',
+          paymentMethod: 'bank_transfer'
+        })
+      });
+      const ukOrder = await ukRes.json();
+      assert(ukRes.status === 201, `UK order failed: ${ukRes.status} ${ukOrder.message || ''}`);
+      const ukId = db.prepare('SELECT id FROM orders WHERE tracking_number = ?').get(ukOrder.trackingNumber).id;
+      const ukSms = db.prepare("SELECT * FROM sms_log WHERE related_id = ? AND template = 'order-confirmation'").get(ukId);
+      assert(!ukSms, 'Non-Ghana order should not send SMS');
+      assert(
+        fs.existsSync(smsOutboxDir) && fs.readdirSync(smsOutboxDir).some((f) => f.endsWith('.txt')),
+        'Console SMS outbox should contain message files'
+      );
+    });
+
+    await check('47. order status SMS covers Processing/Shipped and skips duplicates and opted-out users', async () => {
+      const db = getDb();
+      const createRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'SMS Status Buyer',
+          customerEmail: 'sms-status@example.com',
+          items: [{ productId: 'zgv-037', quantity: 1 }],
+          shippingAddress: { street: '5 Spintex', city: 'Accra', region: 'Greater Accra', country: 'Ghana', phone: '055 111 2222' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'pay_on_delivery'
+        })
+      });
+      const order = await createRes.json();
+      assert(createRes.status === 201, `SMS status order failed: ${createRes.status} ${order.message || ''}`);
+      const orderId = db.prepare('SELECT id FROM orders WHERE tracking_number = ?').get(order.trackingNumber).id;
+
+      const putStatus = (status) => fetch(`${base}/api/orders/status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': process.env.ADMIN_API_KEY },
+        body: JSON.stringify({ trackingNumber: order.trackingNumber, status })
+      });
+
+      const processing = await putStatus('Processing');
+      assert(processing.status === 200, `Processing update failed: ${processing.status}`);
+      const procRows = db.prepare("SELECT * FROM sms_log WHERE related_id = ? AND template = 'order-status-processing'").all(orderId);
+      assert(
+        procRows.length === 1 && procRows[0].status === 'sent' && procRows[0].to_phone === '233551112222' && procRows[0].message.includes(order.trackingNumber),
+        `Unexpected Processing SMS: ${JSON.stringify(procRows)}`
+      );
+
+      await putStatus('Processing');
+      const procRowsAgain = db.prepare("SELECT * FROM sms_log WHERE related_id = ? AND template = 'order-status-processing'").all(orderId);
+      assert(procRowsAgain.length === 1, 'Duplicate Processing status should not resend SMS');
+
+      await putStatus('Shipped');
+      const shipRows = db.prepare("SELECT * FROM sms_log WHERE related_id = ? AND template = 'order-status-shipped'").all(orderId);
+      assert(shipRows.length === 1 && shipRows[0].message.includes('has shipped'), `Unexpected Shipped SMS: ${JSON.stringify(shipRows)}`);
+
+      const optedOutOrder = db.prepare("SELECT id FROM orders WHERE customer_phone = '0553333333'").get();
+      assert(optedOutOrder, 'Expected opted-out order from check 18');
+      const skipped = db.prepare("SELECT * FROM sms_log WHERE related_id = ? AND template = 'order-status-shipped'").get(optedOutOrder.id);
+      assert(!skipped, 'SMS status update must respect notify_order_updates=false');
+    });
+
+    await check('48. marking payment paid sends a Payment Confirmed SMS once', async () => {
+      const db = getDb();
+      const createRes = await fetch(`${base}/api/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customerName: 'Payment SMS Buyer',
+          customerEmail: 'payment-sms@example.com',
+          items: [{ productId: 'zgv-038', quantity: 1 }],
+          shippingAddress: { street: '8 East Legon', city: 'Accra', region: 'Greater Accra', country: 'Ghana', phone: '055 444 5555' },
+          deliveryMethod: 'standard',
+          paymentMethod: 'bank_transfer'
+        })
+      });
+      const order = await createRes.json();
+      assert(createRes.status === 201, `Payment SMS order failed: ${createRes.status} ${order.message || ''}`);
+      const orderId = db.prepare('SELECT id FROM orders WHERE tracking_number = ?').get(order.trackingNumber).id;
+
+      const payRes = await fetch(`${base}/api/orders/payment`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': process.env.ADMIN_API_KEY },
+        body: JSON.stringify({ orderNumber: order.orderId, status: 'paid', reference: 'BANK-SMS-1' })
+      });
+      assert(payRes.status === 200, `Payment update failed: ${payRes.status}`);
+
+      const rows = db.prepare("SELECT * FROM sms_log WHERE related_id = ? AND template = 'order-status-payment-confirmed'").all(orderId);
+      assert(
+        rows.length === 1 && rows[0].to_phone === '233554445555' && rows[0].message.includes('Payment for order'),
+        `Unexpected Payment Confirmed SMS: ${JSON.stringify(rows)}`
+      );
+
+      await fetch(`${base}/api/orders/status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': process.env.ADMIN_API_KEY },
+        body: JSON.stringify({ trackingNumber: order.trackingNumber, status: 'Payment Confirmed' })
+      });
+      const after = db.prepare("SELECT * FROM sms_log WHERE related_id = ? AND template = 'order-status-payment-confirmed'").all(orderId);
+      assert(after.length === 1, 'Payment Confirmed SMS should not duplicate');
+    });
+
+    await check('49. SMS subscribe validates Ghana numbers, sends welcome SMS, and supports phone unsubscribe', async () => {
+      const db = getDb();
+      const bad = await fetch(`${base}/api/sms/subscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: '12345' })
+      });
+      assert(bad.status === 400, `Expected 400 for invalid phone, got ${bad.status}`);
+
+      const sub = await fetch(`${base}/api/sms/subscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: '024 777 8888', source: 'smoke' })
+      });
+      const subData = await sub.json();
+      assert(
+        sub.status === 200 && subData.success && subData.phone === '233247778888' && subData.smsSent === true,
+        `Subscribe failed: ${JSON.stringify(subData)}`
+      );
+      const row = db.prepare('SELECT * FROM sms_subscribers WHERE phone = ?').get('233247778888');
+      assert(row && Number(row.active) === 1, 'Subscriber not stored active');
+      const welcome = db.prepare("SELECT * FROM sms_log WHERE related_id = ? AND template = 'sms-welcome'").get(row.id);
+      assert(
+        welcome && welcome.status === 'sent' && welcome.message.includes('/api/sms/unsubscribe?token='),
+        'Welcome SMS missing unsubscribe link'
+      );
+
+      const unsub = await fetch(`${base}/api/sms/unsubscribe`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: '0247778888' })
+      });
+      assert(unsub.status === 200, `Unsubscribe failed: ${unsub.status}`);
+      const off = db.prepare('SELECT active FROM sms_subscribers WHERE phone = ?').get('233247778888');
+      assert(Number(off.active) === 0, 'Subscriber not deactivated');
+
+      const now = new Date().toISOString();
+      const insertSub = db.prepare(
+        "INSERT INTO sms_subscribers (id, phone, country, active, source, created_at, updated_at) VALUES (?, ?, 'Ghana', ?, 'smoke', ?, ?)"
+      );
+      insertSub.run(crypto.randomUUID(), '233207779999', 1, now, now);
+      insertSub.run(crypto.randomUUID(), '233501234567', 1, now, now);
+      insertSub.run(crypto.randomUUID(), '233209999999', 0, now, now);
+    });
+
+    await check('50. daily SMS digest sends to active subscribers once per day with auto content and opt-out link', async () => {
+      const db = getDb();
+      const { runDailySmsCampaign } = require('../utils/sms');
+      const date = new Date('2026-12-22T09:00:00.000Z');
+
+      const first = await runDailySmsCampaign(db, { date });
+      assert(
+        first.ok && !first.skipped && first.total === 2 && first.sent === 2 && first.failed === 0,
+        `Unexpected daily result: ${JSON.stringify(first)}`
+      );
+      const rows = db.prepare("SELECT * FROM sms_log WHERE related_id = 'daily-2026-12-22' AND template = 'daily-news'").all();
+      assert(rows.length === 2, `Expected 2 daily SMS rows, got ${rows.length}`);
+      for (const row of rows) {
+        assert(row.message.length <= 320, `Daily SMS exceeds 320 chars: ${row.message.length}`);
+        assert(row.message.includes('Stop: http://localhost:5504/api/sms/unsubscribe?token='), 'Daily SMS missing tokenized opt-out link');
+        assert(row.message.includes('Shop: http://localhost:5504/product.html?id='), 'Daily SMS missing product link');
+      }
+      assert(!rows.some((r) => r.to_phone === '233209999999'), 'Inactive subscriber received daily SMS');
+
+      const campaign = db.prepare("SELECT * FROM sms_campaigns WHERE id = 'daily-2026-12-22'").get();
+      assert(
+        campaign && campaign.status === 'completed' && campaign.sent === 2 && campaign.total === 2,
+        `Campaign not recorded: ${JSON.stringify(campaign)}`
+      );
+
+      const second = await runDailySmsCampaign(db, { date });
+      assert(second.skipped && second.sent === 2, `Second daily run should be skipped: ${JSON.stringify(second)}`);
+      const forced = await runDailySmsCampaign(db, { date, force: true });
+      assert(forced.ok && !forced.skipped && forced.sent === 2, `Forced daily run should dedupe: ${JSON.stringify(forced)}`);
+      const rowsAfter = db.prepare("SELECT COUNT(*) AS cnt FROM sms_log WHERE related_id = 'daily-2026-12-22' AND template = 'daily-news'").get().cnt;
+      assert(rowsAfter === 2, `Daily SMS duplicated on force run: ${rowsAfter}`);
+
+      const previewNoAuth = await fetch(`${base}/api/sms/daily/preview`);
+      assert(previewNoAuth.status === 401, `Daily preview should require admin, got ${previewNoAuth.status}`);
+      const previewRes = await fetch(`${base}/api/sms/daily/preview`, {
+        headers: { 'x-admin-key': process.env.ADMIN_API_KEY }
+      });
+      const preview = await previewRes.json();
+      assert(
+        previewRes.status === 200 && preview.success && preview.message.length > 10 && preview.subscribers === 2,
+        `Unexpected daily preview: ${JSON.stringify(preview)}`
+      );
+    });
+
+    await check('51. one-click unsubscribe link deactivates subscriber and invalid tokens are rejected', async () => {
+      const db = getDb();
+      const { createUnsubscribeToken } = require('../utils/sms');
+      const token = createUnsubscribeToken('233207779999');
+      assert(token && token.includes('.'), 'Could not create unsubscribe token');
+
+      const res = await fetch(`${base}/api/sms/unsubscribe?token=${encodeURIComponent(token)}`);
+      const html = await res.text();
+      assert(
+        res.status === 200 && res.headers.get('content-type').includes('text/html') && html.includes('Unsubscribed'),
+        `Unexpected unsubscribe page: ${res.status}`
+      );
+      const row = db.prepare('SELECT active FROM sms_subscribers WHERE phone = ?').get('233207779999');
+      assert(Number(row.active) === 0, 'Token unsubscribe did not deactivate subscriber');
+
+      const bad = await fetch(`${base}/api/sms/unsubscribe?token=233207779999.deadbeefdeadbeefdeadbeef`);
+      assert(bad.status === 400, `Invalid token should return 400, got ${bad.status}`);
+    });
+
+    await check('52. admin broadcast requires the admin key and sends only to active subscribers', async () => {
+      const db = getDb();
+      const now = new Date().toISOString();
+      db.prepare(
+        "INSERT INTO sms_subscribers (id, phone, country, active, source, created_at, updated_at) VALUES (?, ?, 'Ghana', 1, 'smoke', ?, ?)"
+      ).run(crypto.randomUUID(), '233241112223', now, now);
+      const activeCount = db.prepare('SELECT COUNT(*) AS cnt FROM sms_subscribers WHERE active = 1').get().cnt;
+
+      const unauth = await fetch(`${base}/api/sms/broadcast`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'ZIGVIN test broadcast message' })
+      });
+      assert(unauth.status === 401, `Broadcast without admin key should be 401, got ${unauth.status}`);
+
+      const res = await fetch(`${base}/api/sms/broadcast`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': process.env.ADMIN_API_KEY },
+        body: JSON.stringify({ message: 'ZIGVIN: Weekend deals are live now.' })
+      });
+      const data = await res.json();
+      assert(
+        res.status === 200 && data.success && data.total === activeCount && data.sent === activeCount && data.failed === 0,
+        `Unexpected broadcast result: ${JSON.stringify(data)}`
+      );
+      const rows = db.prepare("SELECT * FROM sms_log WHERE template = 'broadcast' AND related_id = ?").all(data.campaignId);
+      assert(rows.length === activeCount, `Expected ${activeCount} broadcast SMS rows, got ${rows.length}`);
+    });
   } finally {
     await new Promise((resolve) => server.close(resolve));
     closeDb();
@@ -1098,7 +1374,7 @@ async function main() {
     console.error(`${failures} smoke check(s) failed.`);
     process.exit(1);
   }
-  console.log('All 45 smoke checks passed.');
+  console.log(`All ${totalChecks} smoke checks passed.`);
 }
 
 main().catch((err) => {

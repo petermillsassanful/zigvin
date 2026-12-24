@@ -505,16 +505,19 @@
     justify-content: center;
   }
 
-  .newsletter-form {
+  .newsletter-form,
+  .sms-newsletter-form {
     flex-direction: column;
     gap: 8px;
   }
 
-  .newsletter-form input {
+  .newsletter-form input,
+  .sms-newsletter-form input {
     border-radius: var(--radius-sm);
   }
 
-  .newsletter-form button {
+  .newsletter-form button,
+  .sms-newsletter-form button {
     width: 100%;
     padding: 12px;
     border-radius: var(--radius-sm);

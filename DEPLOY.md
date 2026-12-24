@@ -46,8 +46,19 @@ Generate fresh, unique random secrets for production (for example with `openssl 
 | `BANK_ACCOUNT_NAME` | Your business account name | Displayed to bank transfer customers at checkout. |
 | `BANK_ACCOUNT_NUMBER` | Your bank account number | Displayed to bank transfer customers at checkout. |
 | `COOKIE_SAMESITE` | `lax` | Keeps session cookies first-party through the Vercel `/api` rewrite. |
+| `SMS_MODE` | `arkesel` or `hubtel` | Live SMS provider. Leave `console` only for staging (messages are not delivered). |
+| `SMS_SENDER_ID` | `ZIGVIN` | Sender ID shown on customer SMS (max 11 characters). |
+| `ARKESEL_API_KEY` | Your Arkesel API key | Required when `SMS_MODE=arkesel`. |
+| `HUBTEL_CLIENT_ID` | Your Hubtel client ID | Required when `SMS_MODE=hubtel`. |
+| `HUBTEL_CLIENT_SECRET` | Your Hubtel client secret | Required when `SMS_MODE=hubtel`. |
+| `SMS_DAILY_ENABLED` | `true` | Enables the automatic daily deals/news SMS digest. Set `false` to pause it. |
+| `SMS_DAILY_HOUR` | `9` | Ghana time (UTC) hour for the daily digest. |
+| `SMS_DAILY_MINUTE` | `0` | Minute for the daily digest. |
+| `SMS_DAILY_CUSTOM_MESSAGE` | blank | Optional fixed daily message; blank auto-generates a product + promo digest. |
 
 When enabling real email delivery (`MAIL_MODE=smtp` and `ALLOW_CONSOLE_MAIL_IN_PROD=false`), also set `MAIL_FROM`, `MAIL_REPLY_TO`, and either `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`/`SMTP_PASS` or `GMAIL_USER`/`GMAIL_APP_PASSWORD`. Confirm `TAX_RATE` (default `0.10`) and tax exclusivity with your accountant before launch.
+
+Ghana orders send transactional SMS automatically once `SMS_MODE` is set to a live provider. Daily news SMS only goes to customers who opted in through the storefront footer or `POST /api/sms/subscribe`. Use `console` mode locally to inspect messages in `tracking-server/sms-outbox/` before enabling live sends.
 
 ---
 
