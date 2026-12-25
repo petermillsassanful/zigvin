@@ -20,6 +20,7 @@ const promoRoutes = require('./routes/promo');
 const configRoutes = require('./routes/config');
 const smsRoutes = require('./routes/sms');
 const { router: paymentRoutes, handlePaystackWebhook } = require('./routes/payments');
+const adminRoutes = require('./routes/admin');
 
 function validateStartupEnv() {
   if (process.env.NODE_ENV === 'production') {
@@ -92,6 +93,7 @@ function createApp(options = {}) {
   app.use('/api/config', configRoutes);
   app.use('/api/sms', smsRoutes);
   app.use('/api/payments', paymentRoutes);
+  app.use('/api/admin', adminRoutes);
 
   app.use((req, res) => {
     res.status(404).json({

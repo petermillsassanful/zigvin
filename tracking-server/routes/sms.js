@@ -39,7 +39,8 @@ const unsubscribeSchema = z.object({
 });
 
 const broadcastSchema = z.object({
-  message: z.string().trim().min(10, 'Message must be at least 10 characters.').max(320, 'Message must be 320 characters or fewer.')
+  message: z.string().trim().min(10, 'Message must be at least 10 characters.').max(320, 'Message must be 320 characters or fewer.'),
+  includeRegisteredUsers: z.boolean().optional().default(false)
 });
 
 const dailySendSchema = z.object({
@@ -188,13 +189,21 @@ router.post('/broadcast', requireAdmin, async (req, res, next) => {
 
     const db = getDb();
     const subscribers = db.prepare('SELECT id, phone FROM sms_subscribers WHERE active = 1').all();
+    const phoneSet = new Set(subscribers.map((s) => s.phone));
+    if (parsed.data.includeRegisteredUsers) {
+      const users = db.prepare('SELECT phone FROM users WHERE phone IS NOT NULL').all();
+      for (const u of users) {
+        const normalized = normalizeGhanaPhone(u.phone);
+        if (normalized) phoneSet.add(normalized);
+      }
+    }
     const campaignId = `broadcast-${crypto.randomUUID()}`;
     let sent = 0;
     let failed = 0;
 
-    for (const sub of subscribers) {
+    for (const phone of phoneSet) {
       const result = await sendSms({
-        toPhone: sub.phone,
+        toPhone: phone,
         template: 'broadcast',
         message: parsed.data.message,
         relatedId: campaignId
@@ -206,7 +215,7 @@ router.post('/broadcast', requireAdmin, async (req, res, next) => {
     return res.json({
       success: true,
       campaignId,
-      total: subscribers.length,
+      total: phoneSet.size,
       sent,
       failed
     });

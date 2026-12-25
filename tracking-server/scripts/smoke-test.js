@@ -1453,6 +1453,36 @@ async function main() {
         else process.env.ENABLED_PAYMENT_METHODS = prevMethods;
       }
     });
+
+    await check('54. admin users list and bulk email broadcast work with admin key', async () => {
+      const unauth = await fetch(`${base}/api/admin/users`);
+      assert(unauth.status === 401, `Admin users without key should be 401, got ${unauth.status}`);
+
+      const usersRes = await fetch(`${base}/api/admin/users`, {
+        headers: { 'x-admin-key': process.env.ADMIN_API_KEY }
+      });
+      const usersData = await usersRes.json();
+      assert(
+        usersRes.status === 200 && usersData.success && Array.isArray(usersData.registeredUsers) && usersData.counts.registeredUsers >= 1,
+        `Unexpected admin users response: ${JSON.stringify(usersData)}`
+      );
+      assert(usersData.registeredUsers[0].passwordHash === undefined && usersData.registeredUsers[0].password_hash === undefined, 'Password hash leaked');
+
+      const emailRes = await fetch(`${base}/api/admin/email/broadcast`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-admin-key': process.env.ADMIN_API_KEY },
+        body: JSON.stringify({
+          subject: 'Weekend Tech Deals at ZIGVIN',
+          message: 'New phones and cameras are in stock now. Visit our store to see the latest prices.',
+          audience: 'all'
+        })
+      });
+      const emailData = await emailRes.json();
+      assert(
+        emailRes.status === 200 && emailData.success && emailData.total >= 1 && emailData.sent === emailData.total && emailData.failed === 0,
+        `Unexpected email broadcast result: ${JSON.stringify(emailData)}`
+      );
+    });
   } finally {
     await new Promise((resolve) => server.close(resolve));
     closeDb();
