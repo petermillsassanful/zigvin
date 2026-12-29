@@ -2440,13 +2440,5 @@
         "available": true
       }
     ]
-  },
-  {
-    "id": "zgv-test-1",
-    "name": "TEST ITEM - do not buy",
-    "category": "earphones",
-    "price": 1,
-    "stock": 2,
-    "variants": []
   }
 ]

@@ -3212,36 +3212,6 @@ const products = [
     warranty: '1 Year Samsung Warranty',
     returnPolicy: '30-day free returns',
     dateAdded: '2026-04-01'
-  }),
-
-  makeProduct({
-    id: 'zgv-test-1',
-    name: 'TEST ITEM - do not buy',
-    slug: 'test-item-do-not-buy',
-    category: 'earphones',
-    brand: 'ZIGVIN',
-    price: 1,
-    originalPrice: 1,
-    discount: 0,
-    rating: 5.0,
-    reviewCount: 0,
-    stock: 2,
-    isNew: false,
-    isFeatured: false,
-    isBestSeller: false,
-    images: ['assets/products/samsung/samsung-hw-q600f.jpeg'],
-    thumbnail: 'assets/products/samsung/samsung-hw-q600f.jpeg',
-    description: 'Temporary test item for live Paystack payment verification. Do not buy.',
-    shortDescription: 'Temporary live Paystack test item (GHS 1)',
-    specs: {
-      Purpose: 'Live Paystack payment test'
-    },
-    variants: [],
-    tags: ['test'],
-    shipping: { free: false, estimatedDays: '1-2 business days', weight: '0.1kg' },
-    warranty: 'N/A',
-    returnPolicy: 'N/A',
-    dateAdded: '2026-12-29'
   })
 
 ];

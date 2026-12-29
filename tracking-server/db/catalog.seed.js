@@ -76,6 +76,13 @@ function seedCatalog(db, catalogJsonPath) {
         skipped++;
       }
     }
+
+    // Ensure retired temporary test product is deactivated while preserving any order records
+    db.prepare(
+      `UPDATE catalog_products
+       SET active = 0, stock = 0, updated_at = ?
+       WHERE product_id = 'zgv-test-1' AND (active != 0 OR stock != 0)`
+    ).run(now);
   });
 
   tx();
