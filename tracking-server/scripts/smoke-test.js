@@ -1483,6 +1483,192 @@ async function main() {
         `Unexpected email broadcast result: ${JSON.stringify(emailData)}`
       );
     });
+
+    await check('55. Paystack verify success, failure (restocks once), abandonment/retry (no duplicate orders), hold-expiry verify, and late payment alert', async () => {
+      const crypto = require('crypto');
+      const { expireStalePaystackHolds } = require('../utils/paystack-holds');
+      const prevKey = process.env.PAYSTACK_SECRET_KEY;
+      const prevMethods = process.env.ENABLED_PAYMENT_METHODS;
+      process.env.PAYSTACK_SECRET_KEY = 'sk_test_smoke_dummy_key_0000000000';
+      process.env.ENABLED_PAYMENT_METHODS = 'paystack,bank_transfer,pay_on_delivery';
+      const origFetch = global.fetch;
+
+      const verifyModes = new Map();
+      global.fetch = async (url, opts) => {
+        const u = String(url);
+        if (u.startsWith('https://api.paystack.co/transaction/initialize')) {
+          const parsed = JSON.parse(opts.body);
+          return new Response(JSON.stringify({
+            status: true,
+            data: {
+              authorization_url: `https://checkout.paystack.com/test-${parsed.reference}`,
+              access_code: 'ac_test',
+              reference: parsed.reference
+            }
+          }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        if (u.startsWith('https://api.paystack.co/transaction/verify/')) {
+          const ref = decodeURIComponent(u.split('/').pop());
+          const mode = verifyModes.get(ref) || { status: 'abandoned', gateway_response: 'Abandoned' };
+          if (mode.throwErr) {
+            throw new Error('Simulated Paystack network timeout');
+          }
+          return new Response(JSON.stringify({
+            status: true,
+            data: {
+              id: 55667788,
+              reference: ref,
+              status: mode.status,
+              gateway_response: mode.gateway_response || mode.status,
+              amount: mode.amount,
+              currency: 'GHS'
+            }
+          }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        return origFetch(url, opts);
+      };
+
+      const db = getDb();
+      try {
+        // A. Failure: verify cancels & restocks immediately; duplicate webhook + expiry restock only once
+        const prodId = 'zgv-025';
+        db.prepare('UPDATE catalog_products SET stock = 10 WHERE product_id = ?').run(prodId);
+        const stockBefore = db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get(prodId).stock;
+        const failOrderRes = await fetch(`${base}/api/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: 'Fail Buyer',
+            customerEmail: 'fail-buyer@example.com',
+            items: [{ productId: prodId, quantity: 2 }],
+            shippingAddress: { street: 'Ring Rd', city: 'Accra Central', region: 'Greater Accra', country: 'Ghana', phone: '0245550111' },
+            deliveryMethod: 'standard',
+            paymentMethod: 'paystack'
+          })
+        });
+        const failOrder = await failOrderRes.json();
+        assert(failOrderRes.status === 201, `Fail order create failed: ${failOrderRes.status}`);
+        assert(db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get(prodId).stock === stockBefore - 2, 'Stock not deducted');
+
+        verifyModes.set(failOrder.paymentReference, { status: 'failed', gateway_response: 'Insufficient funds', amount: Math.round(failOrder.total * 100) });
+        const verifyFailRes = await fetch(`${base}/api/payments/paystack/verify?reference=${encodeURIComponent(failOrder.paymentReference)}`);
+        const verifyFailData = await verifyFailRes.json();
+        assert(verifyFailRes.status === 400 && verifyFailData.status === 'failed' && verifyFailData.cancelled === true && verifyFailData.gatewayResponse === 'Insufficient funds', `Unexpected verify fail: ${JSON.stringify(verifyFailData)}`);
+        assert(db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get(prodId).stock === stockBefore, 'Failed order did not restore stock');
+
+        // Send charge.failed webhook too -> must NOT restock a second time
+        const failedPayload = JSON.stringify({
+          event: 'charge.failed',
+          data: { status: 'failed', reference: failOrder.paymentReference, gateway_response: 'Insufficient funds' }
+        });
+        const failSig = crypto.createHmac('sha512', process.env.PAYSTACK_SECRET_KEY).update(failedPayload).digest('hex');
+        await fetch(`${base}/api/payments/paystack/webhook`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-paystack-signature': failSig },
+          body: failedPayload
+        });
+        assert(db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get(prodId).stock === stockBefore, 'Duplicate failed webhook double-restocked');
+
+        // B. Late payment on cancelled order: records paid, logs admin alert, does not silently reject
+        const latePayload = JSON.stringify({
+          event: 'charge.success',
+          data: { status: 'success', reference: failOrder.paymentReference, id: 77889900, amount: Math.round(failOrder.total * 100), currency: 'GHS' }
+        });
+        const lateSig = crypto.createHmac('sha512', process.env.PAYSTACK_SECRET_KEY).update(latePayload).digest('hex');
+        const lateRes = await fetch(`${base}/api/payments/paystack/webhook`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-paystack-signature': lateSig },
+          body: latePayload
+        });
+        assert(lateRes.status === 200, `Late payment webhook failed: ${lateRes.status}`);
+        const lateOrderRow = db.prepare('SELECT id, status, payment_status FROM orders WHERE tracking_number = ?').get(failOrder.trackingNumber);
+        assert(lateOrderRow.status === 'Cancelled' && lateOrderRow.payment_status === 'paid', `Late payment not recorded on order: ${JSON.stringify(lateOrderRow)}`);
+        const lateAdminLog = db.prepare("SELECT * FROM admin_log WHERE order_id = ? AND action = 'late_payment_on_cancelled_order'").get(lateOrderRow.id);
+        assert(Boolean(lateAdminLog), 'Missing admin_log alert for late payment');
+
+        // C. Abandonment + Retry + Replace (no duplicate orders) + Hold-expiry verify
+        const abOrderRes = await fetch(`${base}/api/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: 'Abandon Buyer',
+            customerEmail: 'abandon-buyer@example.com',
+            items: [{ productId: prodId, quantity: 1 }],
+            shippingAddress: { street: 'Oxford St', city: 'Accra Central', region: 'Greater Accra', country: 'Ghana', phone: '0245550122' },
+            deliveryMethod: 'standard',
+            paymentMethod: 'paystack'
+          })
+        });
+        const abOrder = await abOrderRes.json();
+        assert(abOrderRes.status === 201, 'Abandon order create failed');
+        verifyModes.set(abOrder.paymentReference, { status: 'abandoned', gateway_response: 'User cancelled', amount: Math.round(abOrder.total * 100) });
+
+        const verifyAbRes = await fetch(`${base}/api/payments/paystack/verify?reference=${encodeURIComponent(abOrder.paymentReference)}`);
+        const verifyAbData = await verifyAbRes.json();
+        assert(verifyAbRes.status === 400 && verifyAbData.cancelled === false && verifyAbData.message === 'Payment not confirmed yet.', `Abandoned order should not cancel: ${JSON.stringify(verifyAbData)}`);
+        assert(db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get(prodId).stock === stockBefore - 1, 'Abandoned order should keep hold');
+
+        // Retry reuses same order (no duplicate order)
+        const retryRes = await fetch(`${base}/api/payments/paystack/retry`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderNumber: abOrder.orderId, reference: abOrder.paymentReference })
+        });
+        const retryData = await retryRes.json();
+        assert(retryRes.status === 200 && retryData.orderNumber === abOrder.orderId && retryData.reference !== abOrder.paymentReference && retryData.authorizationUrl, `Retry failed: ${JSON.stringify(retryData)}`);
+        assert(db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get(prodId).stock === stockBefore - 1, 'Retry created duplicate stock hold');
+
+        // Switching payment method via replaceOrderNumber cancels & restocks the abandoned order atomically
+        const switchRes = await fetch(`${base}/api/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: 'Abandon Buyer',
+            customerEmail: 'abandon-buyer@example.com',
+            items: [{ productId: prodId, quantity: 1 }],
+            shippingAddress: { street: 'Oxford St', city: 'Accra Central', region: 'Greater Accra', country: 'Ghana', phone: '0245550122' },
+            deliveryMethod: 'standard',
+            paymentMethod: 'bank_transfer',
+            replaceOrderNumber: abOrder.orderId
+          })
+        });
+        assert(switchRes.status === 201, 'Replace order failed');
+        const replacedOld = db.prepare('SELECT status FROM orders WHERE tracking_number = ?').get(abOrder.trackingNumber);
+        assert(replacedOld.status === 'Cancelled', 'Old abandoned order was not cancelled when replaced');
+        assert(db.prepare('SELECT stock FROM catalog_products WHERE product_id = ?').get(prodId).stock === stockBefore - 1, 'Replacing order left duplicate stock hold');
+
+        // D. Hold-expiry verify: if verify throws or returns pending, do NOT cancel; if verify returns success, mark paid
+        const expOrderRes = await fetch(`${base}/api/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: 'Expiry Buyer',
+            customerEmail: 'expiry-buyer@example.com',
+            items: [{ productId: prodId, quantity: 1 }],
+            shippingAddress: { street: 'Oxford St', city: 'Accra Central', region: 'Greater Accra', country: 'Ghana', phone: '0245550133' },
+            deliveryMethod: 'standard',
+            paymentMethod: 'paystack'
+          })
+        });
+        const expOrder = await expOrderRes.json();
+        db.prepare('UPDATE orders SET hold_expires_at = ? WHERE tracking_number = ?').run('2020-01-01T00:00:00.000Z', expOrder.trackingNumber);
+
+        verifyModes.set(expOrder.paymentReference, { throwErr: true });
+        const exp1 = await expireStalePaystackHolds(db);
+        assert(exp1.kept >= 1 && db.prepare('SELECT status FROM orders WHERE tracking_number = ?').get(expOrder.trackingNumber).status === 'Order Placed', 'Hold expiry cancelled order when Paystack verify failed');
+
+        verifyModes.set(expOrder.paymentReference, { status: 'success', gateway_response: 'Successful', amount: Math.round(expOrder.total * 100) });
+        const exp2 = await expireStalePaystackHolds(db);
+        const expRow = db.prepare('SELECT status, payment_status FROM orders WHERE tracking_number = ?').get(expOrder.trackingNumber);
+        assert(exp2.paid === 1 && expRow.status === 'Payment Confirmed' && expRow.payment_status === 'paid', `Hold expiry did not mark paid on Paystack success: ${JSON.stringify(expRow)}`);
+      } finally {
+        global.fetch = origFetch;
+        if (prevKey === undefined) delete process.env.PAYSTACK_SECRET_KEY;
+        else process.env.PAYSTACK_SECRET_KEY = prevKey;
+        if (prevMethods === undefined) delete process.env.ENABLED_PAYMENT_METHODS;
+        else process.env.ENABLED_PAYMENT_METHODS = prevMethods;
+      }
+    });
   } finally {
     await new Promise((resolve) => server.close(resolve));
     closeDb();

@@ -1,6 +1,17 @@
 const crypto = require('crypto');
 
+const RESTOCK_REASONS = ['cancel', 'expired_hold', 'payment_failed'];
+
 function restoreOrderStock(db, orderId, reason) {
+  const alreadyRestocked = db.prepare(
+    `SELECT id FROM stock_movements
+     WHERE order_id = ? AND reason IN ('cancel', 'expired_hold')
+     LIMIT 1`
+  ).get(orderId);
+  if (alreadyRestocked) {
+    return false;
+  }
+
   const items = db.prepare(
     'SELECT product_id, quantity FROM order_items WHERE order_id = ? AND product_id IS NOT NULL'
   ).all(orderId);
@@ -22,6 +33,42 @@ function restoreOrderStock(db, orderId, reason) {
       movementStmt.run(crypto.randomUUID(), item.product_id, qty, reason, orderId, now);
     }
   }
+  return true;
+}
+
+function cancelUnpaidOrderAndRestock(db, orderId, { reason = 'cancel', description = 'Order cancelled and stock restored.' } = {}) {
+  const now = new Date().toISOString();
+  const tx = db.transaction(() => {
+    const cancelInfo = db.prepare(
+      `UPDATE orders
+       SET status = 'Cancelled',
+           payment_status = 'failed',
+           hold_expires_at = NULL,
+           updated_at = ?
+       WHERE id = ? AND status != 'Cancelled' AND payment_status != 'paid'`
+    ).run(now, orderId);
+
+    if (cancelInfo.changes === 0) {
+      return false;
+    }
+
+    restoreOrderStock(db, orderId, reason);
+
+    db.prepare(
+      `UPDATE payments
+       SET status = 'failed'
+       WHERE order_id = ? AND status = 'pending'`
+    ).run(orderId);
+
+    db.prepare(
+      `INSERT INTO order_status_history (order_id, status, description, created_at)
+       VALUES (?, 'Cancelled', ?, ?)`
+    ).run(orderId, description, now);
+
+    return true;
+  });
+
+  return tx();
 }
 
 function expireStaleHolds(db) {
@@ -31,40 +78,28 @@ function expireStaleHolds(db) {
      WHERE payment_status = 'pending'
        AND hold_expires_at IS NOT NULL
        AND hold_expires_at <= ?
-       AND status != 'Cancelled'`
+       AND status != 'Cancelled'
+       AND LOWER(COALESCE(payment_method, '')) NOT IN ('paystack', 'card', 'momo')`
   ).all(now);
 
   if (expiredOrders.length === 0) return [];
 
-  const tx = db.transaction(() => {
-    for (const order of expiredOrders) {
-      restoreOrderStock(db, order.id, 'expired_hold');
-      db.prepare(
-        `UPDATE orders
-         SET status = 'Cancelled',
-             payment_status = 'failed',
-             updated_at = ?
-         WHERE id = ?`
-      ).run(now, order.id);
-
-      db.prepare(
-        `UPDATE payments
-         SET status = 'failed'
-         WHERE order_id = ? AND status = 'pending'`
-      ).run(order.id);
-
-      db.prepare(
-        `INSERT INTO order_status_history (order_id, status, description, created_at)
-         VALUES (?, 'Cancelled', 'Payment hold expired and the order was cancelled.', ?)`
-      ).run(order.id, now);
+  const cancelled = [];
+  for (const order of expiredOrders) {
+    const didCancel = cancelUnpaidOrderAndRestock(db, order.id, {
+      reason: 'expired_hold',
+      description: 'Payment hold expired and the order was cancelled.'
+    });
+    if (didCancel) {
+      cancelled.push(order);
     }
-  });
-
-  tx();
-  return expiredOrders;
+  }
+  return cancelled;
 }
 
 module.exports = {
+  RESTOCK_REASONS,
   restoreOrderStock,
+  cancelUnpaidOrderAndRestock,
   expireStaleHolds
 };

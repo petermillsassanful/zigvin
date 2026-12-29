@@ -9,6 +9,7 @@ const { initDb, getDb, checkpointAndCloseDb } = require('./db');
 const { validateMailConfig } = require('./utils/mailer');
 const { validateSmsConfig, startDailySmsScheduler } = require('./utils/sms');
 const { expireStaleHolds } = require('./utils/holds');
+const { expireStalePaystackHolds } = require('./utils/paystack-holds');
 const authRoutes = require('./routes/auth');
 const orderRoutes = require('./routes/orders');
 const reviewRoutes = require('./routes/reviews');
@@ -128,6 +129,9 @@ if (require.main === module) {
 
   try {
     expireStaleHolds(getDb());
+    expireStalePaystackHolds(getDb()).catch((err) => {
+      console.error('Initial Paystack hold expiry pass failed:', err.message);
+    });
   } catch (err) {
     console.error('Initial hold expiry pass failed:', err.message);
   }
@@ -135,6 +139,9 @@ if (require.main === module) {
   const holdExpiryTimer = setInterval(() => {
     try {
       expireStaleHolds(getDb());
+      expireStalePaystackHolds(getDb()).catch((err) => {
+        console.error('Scheduled Paystack hold expiry pass failed:', err.message);
+      });
     } catch (err) {
       console.error('Scheduled hold expiry pass failed:', err.message);
     }

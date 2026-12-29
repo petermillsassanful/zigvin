@@ -14,8 +14,9 @@ const {
 const { getTaxRate, resolveVariantSelection } = require('../utils/catalog');
 const { normalizeDeliveryMethod, getDeliveryQuote } = require('../utils/delivery');
 const { evaluatePromoCode } = require('../utils/promo');
-const { restoreOrderStock, expireStaleHolds } = require('../utils/holds');
+const { restoreOrderStock, cancelUnpaidOrderAndRestock, expireStaleHolds } = require('../utils/holds');
 const { getProvider, getProviderForMethod, isPaystackMethod, getEnabledPaymentMethods, getHoldHours } = require('../utils/payments');
+const { getPaystackHoldMinutes } = require('../utils/payments/paystack');
 const { onPaymentConfirmed } = require('../utils/payment-events');
 const renderOrderConfirmationEmail = require('../emails/order-confirmation');
 const renderOrderStatusEmail = require('../emails/order-status');
@@ -66,7 +67,8 @@ const createOrderSchema = z.object({
   }),
   deliveryMethod: z.string().trim().optional().default('standard'),
   paymentMethod: z.string().trim().optional().default('bank_transfer'),
-  promoCode: z.string().trim().nullable().optional()
+  promoCode: z.string().trim().nullable().optional(),
+  replaceOrderNumber: z.string().trim().nullable().optional()
 });
 
 const statusUpdateSchema = z.object({
@@ -139,6 +141,27 @@ router.post('/', async (req, res, next) => {
 
     const insertTx = db.transaction(() => {
       expireStaleHolds(db);
+
+      const replaceRaw = data.replaceOrderNumber ? String(data.replaceOrderNumber).trim() : '';
+      if (replaceRaw) {
+        const oldOrder = db.prepare(
+          `SELECT * FROM orders
+           WHERE (UPPER(order_number) = UPPER(?) OR UPPER(REPLACE(order_number, '#', '')) = UPPER(REPLACE(?, '#', '')))
+             AND status = 'Order Placed'
+             AND payment_status = 'pending'
+           LIMIT 1`
+        ).get(replaceRaw, replaceRaw);
+        if (oldOrder) {
+          const sameUser = authUser && oldOrder.user_id && oldOrder.user_id === authUser.id;
+          const sameEmail = String(oldOrder.customer_email || '').toLowerCase() === data.customerEmail;
+          if (sameUser || sameEmail) {
+            cancelUnpaidOrderAndRestock(db, oldOrder.id, {
+              reason: 'cancel',
+              description: `Replaced by new order ${orderNumber}.`
+            });
+          }
+        }
+      }
 
       const selectProduct = db.prepare('SELECT * FROM catalog_products WHERE product_id = ?');
       const requestedTotalsByProduct = new Map();
@@ -241,7 +264,10 @@ router.post('/', async (req, res, next) => {
       tax = Number((discountedSubtotal * taxRate).toFixed(2));
       serverTotal = Number((discountedSubtotal + tax + shippingCost).toFixed(2));
 
-      if (paymentMethod === 'bank_transfer' || isPaystackMethod(paymentMethod)) {
+      if (isPaystackMethod(paymentMethod)) {
+        const holdMs = getPaystackHoldMinutes() * 60 * 1000;
+        holdExpiresAt = new Date(Date.now() + holdMs).toISOString();
+      } else if (paymentMethod === 'bank_transfer') {
         const holdMs = getHoldHours() * 60 * 60 * 1000;
         holdExpiresAt = new Date(Date.now() + holdMs).toISOString();
       }

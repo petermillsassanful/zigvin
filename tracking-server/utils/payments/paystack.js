@@ -18,6 +18,11 @@ function generatePaymentReference() {
   return `ZGV-PAY-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
 }
 
+function getPaystackHoldMinutes() {
+  const raw = Number(process.env.PAYSTACK_HOLD_MINUTES);
+  return Number.isFinite(raw) && raw > 0 ? raw : 30;
+}
+
 function createPaymentRecord({ orderId, method, amount, currency = 'GHS' }) {
   return {
     id: crypto.randomUUID(),
@@ -146,15 +151,11 @@ function markOrderPaidFromPaystack(db, { reference, providerReference = null, pa
       throw err;
     }
 
-    if (orderRow.status === 'Cancelled') {
-      const err = new Error('This order was cancelled and cannot be marked as paid.');
-      err.status = 409;
-      throw err;
-    }
-
     if (orderRow.payment_status === 'paid' && paymentRow.status === 'paid') {
       return {
         alreadyPaid: true,
+        latePayment: orderRow.status === 'Cancelled',
+        requiresAdminReview: orderRow.status === 'Cancelled',
         orderRow,
         paymentRow
       };
@@ -175,6 +176,60 @@ function markOrderPaidFromPaystack(db, { reference, providerReference = null, pa
 
     const now = new Date().toISOString();
     const provRef = providerReference ? String(providerReference).trim() : cleanRef;
+
+    if (orderRow.status === 'Cancelled') {
+      db.prepare(
+        `UPDATE payments
+         SET status = 'paid',
+             paid_at = COALESCE(paid_at, ?),
+             provider_reference = COALESCE(?, provider_reference)
+         WHERE id = ?`
+      ).run(now, provRef, paymentRow.id);
+
+      db.prepare(
+        `UPDATE orders
+         SET payment_status = 'paid',
+             hold_expires_at = NULL,
+             updated_at = ?
+         WHERE id = ?`
+      ).run(now, orderRow.id);
+
+      db.prepare(
+        `INSERT INTO order_status_history (order_id, status, description, created_at)
+         VALUES (?, 'Cancelled', ?, ?)`
+      ).run(
+        orderRow.id,
+        `Late Paystack payment (${provRef}) received after order cancellation. Admin alerted to reinstate or refund.`,
+        now
+      );
+
+      db.prepare(
+        `INSERT INTO admin_log (id, action, order_id, detail, created_at)
+         VALUES (?, 'late_payment_on_cancelled_order', ?, ?, ?)`
+      ).run(
+        crypto.randomUUID(),
+        orderRow.id,
+        JSON.stringify({
+          orderNumber: orderRow.order_number,
+          trackingNumber: orderRow.tracking_number,
+          reference: cleanRef,
+          providerReference: provRef,
+          amount: Number(orderRow.total || 0),
+          currency
+        }),
+        now
+      );
+
+      const updatedOrder = db.prepare('SELECT * FROM orders WHERE id = ?').get(orderRow.id);
+      const updatedPayment = db.prepare('SELECT * FROM payments WHERE id = ?').get(paymentRow.id);
+      return {
+        alreadyPaid: false,
+        latePayment: true,
+        requiresAdminReview: true,
+        orderRow: updatedOrder,
+        paymentRow: updatedPayment
+      };
+    }
 
     db.prepare(
       `UPDATE payments
@@ -251,6 +306,7 @@ function updatePaymentStatus(db, { orderRow, status, reference = null }) {
 module.exports = {
   name: 'paystack',
   isPaystackConfigured,
+  getPaystackHoldMinutes,
   generatePaymentReference,
   createPaymentRecord,
   initializeTransaction,

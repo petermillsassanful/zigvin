@@ -645,6 +645,8 @@ async function placeOrder() {
   btn.textContent = 'Placing order...';
 
   try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const replaceOrder = urlParams.get('replaceOrder') || sessionStorage.getItem('zigvin_pending_paystack_order') || null;
     const result = await apiPost('/api/orders', {
       customerName: `${address.firstName} ${address.lastName}`.trim(),
       customerEmail: address.email,
@@ -664,7 +666,8 @@ async function placeOrder() {
       },
       deliveryMethod: selectedDelivery,
       paymentMethod,
-      promoCode: promoCode || null
+      promoCode: promoCode || null,
+      replaceOrderNumber: replaceOrder
     });
 
     if (!result.success) {
@@ -707,13 +710,15 @@ async function placeOrder() {
     });
     localStorage.setItem('zigvin_orders', JSON.stringify(orders));
 
-    ZigvinStore.clearCart();
-    removeStorageItem('zigvin_promo_code');
-
     if (result.authorizationUrl) {
+      try { sessionStorage.setItem('zigvin_pending_paystack_order', result.orderId); } catch {}
       window.location.href = result.authorizationUrl;
       return;
     }
+
+    try { sessionStorage.removeItem('zigvin_pending_paystack_order'); } catch {}
+    ZigvinStore.clearCart();
+    removeStorageItem('zigvin_promo_code');
 
     window.location.href =
       'order-success.html' +
@@ -936,6 +941,11 @@ async function init() {
     if (activeStep === 2) renderDeliveryOptions();
     if (activeStep === 4) renderReview();
   });
+
+  const requestedStep = Number(new URLSearchParams(window.location.search).get('step'));
+  if (requestedStep === 3 && (await validateAddress().catch(() => false))) {
+    showStep(3);
+  }
 }
 
 runPageInit('checkout', init);

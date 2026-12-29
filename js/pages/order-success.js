@@ -1,6 +1,6 @@
 import { runPageInit } from '../core/page-safety.js';
-import { getStorageItem } from '../core/store.js';
-import { apiGet } from '../core/api.js';
+import ZigvinStore, { getStorageItem, removeStorageItem } from '../core/store.js';
+import { apiGet, apiPost } from '../core/api.js';
 import { getFeaturedProducts } from '../data/products.js';
 import { renderProductCard, initProductActions, initProductImageFallbacks } from '../components/product-card.js';
 
@@ -19,11 +19,21 @@ async function init() {
   const trackingNumber = urlParams.get('tracking') || order?.trackingNumber || '';
   const estimatedDelivery = urlParams.get('delivery') || order?.estimatedDelivery || '';
   const paymentMethod = urlParams.get('payment') || order?.payment?.method || '';
+  const paystackRef = urlParams.get('reference') || urlParams.get('trxref') || '';
 
   const orderIdElement = document.querySelector('#success-order-id');
   const trackingElement = document.querySelector('#success-tracking-number');
   const estimatedElement = document.querySelector('#success-estimated-delivery');
   const trackLink = document.querySelector('#track-order-link');
+  const checkEl = document.querySelector('#success-check');
+  const eyebrowEl = document.querySelector('#success-eyebrow');
+  const titleEl = document.querySelector('#success-title');
+  const thanksEl = document.querySelector('#success-thanks');
+  const copyEl = document.querySelector('#success-copy');
+  const retryActionsEl = document.querySelector('#paystack-retry-actions');
+  const retryBtn = document.querySelector('#retry-paystack-btn');
+  const otherWayLink = document.querySelector('#pay-other-way-link');
+  const successActionsEl = document.querySelector('#success-actions');
 
   if (orderIdElement) orderIdElement.textContent = orderId || '—';
   if (trackingElement) trackingElement.textContent = trackingNumber || '—';
@@ -43,25 +53,110 @@ async function init() {
     }
   })();
   const firstName = order?.shipping?.firstName || saved?.firstName;
-  const thanksEl = document.querySelector('#success-thanks');
   if (thanksEl) thanksEl.textContent = firstName ? `Thank you, ${firstName}.` : 'Thank you for your order.';
 
-  const copyEl = document.querySelector('#success-copy');
-  const paystackRef = urlParams.get('reference') || urlParams.get('trxref') || '';
-  if (copyEl) {
-    if (paystackRef) {
-      copyEl.textContent = 'Verifying your Paystack payment...';
+  const isPaystackFlow = Boolean(paystackRef) || ['paystack', 'card', 'momo'].includes(String(paymentMethod).toLowerCase());
+
+  if (isPaystackFlow) {
+    if (checkEl) checkEl.hidden = true;
+    if (eyebrowEl) eyebrowEl.textContent = 'ZIGVIN / PAYMENT VERIFICATION';
+    if (titleEl) titleEl.textContent = 'Verifying Payment';
+    if (copyEl) copyEl.textContent = 'Checking your payment status with Paystack...';
+    if (successActionsEl) successActionsEl.hidden = true;
+
+    if (!paystackRef) {
+      if (eyebrowEl) eyebrowEl.textContent = 'ZIGVIN / PAYMENT PENDING';
+      if (titleEl) titleEl.textContent = 'Payment Not Confirmed Yet';
+      if (copyEl) copyEl.textContent = 'Payment not confirmed yet. You can try Paystack again or choose another payment method.';
+      if (retryActionsEl) retryActionsEl.hidden = false;
+      if (otherWayLink && orderId) otherWayLink.href = `checkout.html?step=3&replaceOrder=${encodeURIComponent(orderId)}`;
+    } else {
       try {
         const verifyRes = await apiGet(`/api/payments/paystack/verify?reference=${encodeURIComponent(paystackRef)}`);
-        if (verifyRes?.success) {
-          copyEl.textContent = 'Payment confirmed. Your order is being prepared and we have sent your confirmation.';
+        ZigvinStore.clearCart();
+        removeStorageItem('zigvin_promo_code');
+        try { sessionStorage.removeItem('zigvin_pending_paystack_order'); } catch {}
+
+        if (verifyRes?.latePayment) {
+          if (checkEl) checkEl.hidden = true;
+          if (eyebrowEl) eyebrowEl.textContent = 'ZIGVIN / ADMIN REVIEW';
+          if (titleEl) titleEl.textContent = 'Payment Received — Review Needed';
+          if (copyEl) {
+            copyEl.textContent = verifyRes.message || 'Your payment arrived after this order was cancelled. Our team has been alerted to reinstate your order or issue a refund.';
+          }
+          if (successActionsEl) successActionsEl.hidden = false;
         } else {
-          copyEl.textContent = verifyRes?.message || 'Payment verification is pending. Check your order status below.';
+          if (checkEl) checkEl.hidden = false;
+          if (eyebrowEl) eyebrowEl.textContent = 'ZIGVIN / ORDER RECEIVED';
+          if (titleEl) titleEl.textContent = 'Order Confirmed';
+          if (copyEl) copyEl.textContent = 'Payment confirmed. Your order is being prepared and we have sent your confirmation.';
+          if (successActionsEl) successActionsEl.hidden = false;
         }
       } catch (err) {
-        copyEl.textContent = err?.message || 'We are confirming your payment. Check your order status below.';
+        const data = err?.data || {};
+        const status = String(data.status || '').toLowerCase();
+        const isCancelled = Boolean(data.cancelled) || status === 'failed';
+        const reason = data.gatewayResponse || err?.message || 'Payment not confirmed yet.';
+
+        if (checkEl) checkEl.hidden = true;
+        if (retryActionsEl) retryActionsEl.hidden = false;
+        if (successActionsEl) successActionsEl.hidden = false;
+
+        if (isCancelled) {
+          try { sessionStorage.removeItem('zigvin_pending_paystack_order'); } catch {}
+          if (eyebrowEl) eyebrowEl.textContent = 'ZIGVIN / PAYMENT FAILED';
+          if (titleEl) titleEl.textContent = 'Payment Failed';
+          if (copyEl) {
+            copyEl.textContent = `Your payment did not go through (${reason}). Your order was cancelled and your cart items are still saved so you can try again or pay another way.`;
+          }
+          if (otherWayLink) otherWayLink.href = 'checkout.html?step=3';
+          if (retryBtn) {
+            retryBtn.addEventListener('click', () => {
+              window.location.href = 'checkout.html?step=3';
+            });
+          }
+        } else {
+          if (eyebrowEl) eyebrowEl.textContent = 'ZIGVIN / PAYMENT PENDING';
+          if (titleEl) titleEl.textContent = 'Payment Not Confirmed Yet';
+          if (copyEl) {
+            copyEl.textContent = 'Payment not confirmed yet. You can try Paystack again or switch to another payment method.';
+          }
+          if (otherWayLink && orderId) {
+            otherWayLink.href = `checkout.html?step=3&replaceOrder=${encodeURIComponent(orderId)}`;
+          }
+          if (retryBtn) {
+            retryBtn.addEventListener('click', async () => {
+              if (!orderId) {
+                window.location.href = 'checkout.html?step=3';
+                return;
+              }
+              retryBtn.disabled = true;
+              retryBtn.textContent = 'Opening Paystack...';
+              try {
+                const retryRes = await apiPost('/api/payments/paystack/retry', {
+                  orderNumber: orderId,
+                  reference: paystackRef,
+                  method: paymentMethod || 'paystack'
+                });
+                if (retryRes?.alreadyPaid) {
+                  window.location.reload();
+                  return;
+                }
+                if (retryRes?.authorizationUrl) {
+                  window.location.href = retryRes.authorizationUrl;
+                  return;
+                }
+                window.location.href = 'checkout.html?step=3';
+              } catch {
+                window.location.href = 'checkout.html?step=3';
+              }
+            });
+          }
+        }
       }
-    } else if (paymentMethod === 'bank_transfer') {
+    }
+  } else if (copyEl) {
+    if (paymentMethod === 'bank_transfer') {
       let bankLine = '';
       try {
         const cfg = await apiGet('/api/config/public');
@@ -70,8 +165,7 @@ async function init() {
           bankLine = ` Transfer to ${bank.bankName} (${bank.accountName}${bank.accountNumber ? `, ${bank.accountNumber}` : ''}).`;
         }
       } catch {}
-      const holdHours = order?.payment?.holdExpiresAt ? '24 hours' : '24 hours';
-      copyEl.textContent = `Use ${orderId} as your payment reference. Your order is held for ${holdHours} while we confirm your transfer.${bankLine}`;
+      copyEl.textContent = `Use ${orderId} as your payment reference. Your order is held for 24 hours while we confirm your transfer.${bankLine}`;
     } else if (paymentMethod === 'pay_on_delivery') {
       copyEl.textContent = 'Your order has been received. Payment will be collected when your items arrive.';
     } else {
