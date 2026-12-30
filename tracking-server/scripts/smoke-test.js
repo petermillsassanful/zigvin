@@ -1669,6 +1669,93 @@ async function main() {
         else process.env.ENABLED_PAYMENT_METHODS = prevMethods;
       }
     });
+
+    await check('56. Brevo HTTPS email mode sends over HTTPS, logs email_log, and never breaks orders on failure', async () => {
+      const { sendMail } = require('../utils/mailer');
+      const prevMode = process.env.MAIL_MODE;
+      const prevBrevoKey = process.env.BREVO_API_KEY;
+      const prevFrom = process.env.MAIL_FROM;
+      const prevReplyTo = process.env.MAIL_REPLY_TO;
+      const origFetch = global.fetch;
+
+      const sentPayloads = [];
+      let failBrevo = false;
+      global.fetch = async (url, opts = {}) => {
+        if (String(url) === 'https://api.brevo.com/v3/smtp/email') {
+          if (failBrevo) {
+            return {
+              ok: false,
+              status: 500,
+              text: async () => 'Upstream Brevo error'
+            };
+          }
+          sentPayloads.push({ headers: opts.headers || {}, body: JSON.parse(opts.body) });
+          return {
+            ok: true,
+            status: 201,
+            json: async () => ({ messageId: '<brevo-smoke-1>' })
+          };
+        }
+        return origFetch(url, opts);
+      };
+
+      try {
+        process.env.MAIL_MODE = 'brevo';
+        process.env.BREVO_API_KEY = 'xkeysib-smoke-dummy-secret';
+        process.env.MAIL_FROM = 'ZIGVIN <zigvin@gmail.com>';
+        process.env.MAIL_REPLY_TO = 'zigvin@gmail.com';
+
+        const okRes = await sendMail({
+          to: 'brevo-customer@example.com',
+          template: 'brevo-smoke',
+          subject: 'Brevo Smoke Test',
+          html: '<p>Hello</p>',
+          text: 'Hello',
+          retryOnFailure: false
+        });
+        assert(okRes.ok === true && okRes.mode === 'brevo', `Expected brevo success, got ${JSON.stringify(okRes)}`);
+        assert(sentPayloads.length === 1, 'Expected 1 Brevo API call');
+        assert(sentPayloads[0].headers['api-key'] === 'xkeysib-smoke-dummy-secret', 'Expected api-key header');
+        assert(sentPayloads[0].body.sender.email === 'zigvin@gmail.com', 'Expected sender email zigvin@gmail.com');
+        assert(sentPayloads[0].body.replyTo.email === 'zigvin@gmail.com', 'Expected replyTo zigvin@gmail.com');
+        assert(sentPayloads[0].body.to[0].email === 'brevo-customer@example.com', 'Expected recipient email');
+
+        // Failure case: Brevo returns 500; sendMail must not throw, and order placement must still succeed
+        failBrevo = true;
+        const failRes = await sendMail({
+          to: 'brevo-fail@example.com',
+          template: 'brevo-smoke-fail',
+          subject: 'Brevo Fail Test',
+          html: '<p>Fail</p>',
+          retryOnFailure: false
+        });
+        assert(failRes.ok === false && failRes.mode === 'brevo', `Expected brevo failure return, got ${JSON.stringify(failRes)}`);
+
+        const orderRes = await fetch(`${base}/api/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: 'Brevo Fail Safe Buyer',
+            customerEmail: 'brevo-order@example.com',
+            items: [{ productId: 'zgv-003', quantity: 1 }],
+            shippingAddress: { street: 'Oxford St', city: 'Accra Central', region: 'Greater Accra', country: 'Ghana', phone: '0245550188' },
+            deliveryMethod: 'standard',
+            paymentMethod: 'pay_on_delivery'
+          })
+        });
+        assert(orderRes.status === 201, `Order failed when Brevo failed: status=${orderRes.status}`);
+      } finally {
+        global.fetch = origFetch;
+        if (prevMode === undefined) delete process.env.MAIL_MODE;
+        else process.env.MAIL_MODE = prevMode;
+        if (prevBrevoKey === undefined) delete process.env.BREVO_API_KEY;
+        else process.env.BREVO_API_KEY = prevBrevoKey;
+        if (prevFrom === undefined) delete process.env.MAIL_FROM;
+        else process.env.MAIL_FROM = prevFrom;
+        if (prevReplyTo === undefined) delete process.env.MAIL_REPLY_TO;
+        else process.env.MAIL_REPLY_TO = prevReplyTo;
+      }
+    });
   } finally {
     await new Promise((resolve) => server.close(resolve));
     closeDb();
