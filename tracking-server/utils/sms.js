@@ -205,9 +205,9 @@ function buildOrderStatusSms({ orderNumber, trackingNumber, status }) {
     case 'Out for Delivery':
       return `ZIGVIN: Order ${orderNumber} is out for delivery today. Keep your phone on. Track: ${trackingNumber}.`;
     case 'Delivered':
-      return `ZIGVIN: Order ${orderNumber} was delivered. Contact support@zigvin.com within 7 days if anything is wrong.`;
+      return `ZIGVIN: Order ${orderNumber} was delivered. Contact zigvin@gmail.com within 7 days if anything is wrong.`;
     case 'Cancelled':
-      return `ZIGVIN: Order ${orderNumber} was cancelled. Contact support@zigvin.com if you have questions.`;
+      return `ZIGVIN: Order ${orderNumber} was cancelled. Contact zigvin@gmail.com if you have questions.`;
     default:
       return null;
   }

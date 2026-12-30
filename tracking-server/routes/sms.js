@@ -61,7 +61,7 @@ function renderUnsubscribePage(ok, phone) {
   const title = ok ? 'Unsubscribed' : 'Invalid unsubscribe link';
   const message = ok
     ? `You have been unsubscribed from ZIGVIN daily SMS updates${phone ? ` for +${phone}` : ''}. You will still receive order delivery updates for your purchases.`
-    : 'This unsubscribe link is invalid. Contact support@zigvin.com and we will remove your number.';
+    : 'This unsubscribe link is invalid. Contact zigvin@gmail.com and we will remove your number.';
 
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} | ZIGVIN</title>

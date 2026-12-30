@@ -82,7 +82,7 @@ function renderEmailLayout({ title, bodyHtml, buttonText, buttonUrl, extraHtml =
           <tr>
             <td style="padding:20px 32px 28px;border-top:1px solid #e5e7eb;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.5;color:#6b7280;">
               <div>ZIGVIN Electronics Ltd, Accra Mall, Spintex Road, Accra, Ghana</div>
-              <div style="margin-top:4px;">support@zigvin.com | +233 55 000 0000</div>
+              <div style="margin-top:4px;">zigvin@gmail.com | +233 55 957 7236</div>
             </td>
           </tr>
         </table>

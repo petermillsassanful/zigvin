@@ -130,9 +130,9 @@ async function deliverSmtp({ to, subject, html, text }) {
   const transporter = createTransporter();
   const defaultFrom = process.env.GMAIL_USER
     ? `"ZIGVIN" <${process.env.GMAIL_USER}>`
-    : 'ZIGVIN <support@zigvin.com>';
+    : 'ZIGVIN <zigvin@gmail.com>';
   const from = process.env.MAIL_FROM || defaultFrom;
-  const replyTo = process.env.MAIL_REPLY_TO || 'support@zigvin.com';
+  const replyTo = process.env.MAIL_REPLY_TO || 'zigvin@gmail.com';
 
   return transporter.sendMail({
     from,

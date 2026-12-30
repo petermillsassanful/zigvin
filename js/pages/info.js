@@ -106,7 +106,7 @@ const SECTIONS = {
             <span class="job-listing-meta">Accra Mall Store · Full-time</span>
           </div>
           <p>Assist customers with product advice, explain specifications on headphones, laptops, and phones, process in-store sales, and maintain product displays.</p>
-          <a class="job-apply-link" href="mailto:careers@zigvin.com?subject=Application%20for%20Retail%20Sales%20Associate">Apply by email: careers@zigvin.com &rarr;</a>
+          <a class="job-apply-link" href="mailto:zigvin@gmail.com?subject=Application%20for%20Retail%20Sales%20Associate">Apply by email: zigvin@gmail.com &rarr;</a>
         </div>
 
         <div class="job-listing">
@@ -115,7 +115,7 @@ const SECTIONS = {
             <span class="job-listing-meta">Spintex Road Hub · Full-time</span>
           </div>
           <p>Inspect incoming stock for intact seals, prepare and securely pack daily courier dispatches, maintain accurate stock records, and assist with inventory counts.</p>
-          <a class="job-apply-link" href="mailto:careers@zigvin.com?subject=Application%20for%20Logistics%20Assistant">Apply by email: careers@zigvin.com &rarr;</a>
+          <a class="job-apply-link" href="mailto:zigvin@gmail.com?subject=Application%20for%20Logistics%20Assistant">Apply by email: zigvin@gmail.com &rarr;</a>
         </div>
 
         <div class="job-listing">
@@ -124,7 +124,7 @@ const SECTIONS = {
             <span class="job-listing-meta">Accra Office · Full-time</span>
           </div>
           <p>Answer incoming calls and WhatsApp messages, respond to order tracking queries, help customers initiate warranty claims, and resolve delivery questions.</p>
-          <a class="job-apply-link" href="mailto:careers@zigvin.com?subject=Application%20for%20Customer%20Service%20Rep">Apply by email: careers@zigvin.com &rarr;</a>
+          <a class="job-apply-link" href="mailto:zigvin@gmail.com?subject=Application%20for%20Customer%20Service%20Rep">Apply by email: zigvin@gmail.com &rarr;</a>
         </div>
       </section>
 
@@ -133,7 +133,7 @@ const SECTIONS = {
           <h2>Want to send a speculative application?</h2>
           <p>Send your CV and a brief introduction to our hiring team.</p>
         </div>
-        <a class="btn btn-primary btn-lg" href="mailto:careers@zigvin.com">Email Your CV</a>
+        <a class="btn btn-primary btn-lg" href="mailto:zigvin@gmail.com">Email Your CV</a>
       </section>
     `
   },
@@ -156,8 +156,8 @@ const SECTIONS = {
             <h2>Media contact</h2>
             <p style="color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 12px;">For interview requests, product photography, or corporate statements, contact our communications desk:</p>
             <p style="color: var(--color-text-secondary); line-height: 1.7;">
-              <strong>Email:</strong> <a href="mailto:press@zigvin.com" style="color: var(--color-primary);">press@zigvin.com</a><br>
-              <strong>Phone:</strong> <a href="tel:+233550000000" style="color: inherit;">+233 55 000 0000</a><br>
+              <strong>Email:</strong> <a href="mailto:zigvin@gmail.com" style="color: var(--color-primary);">zigvin@gmail.com</a><br>
+              <strong>Phone:</strong> <a href="tel:+233559577236" style="color: inherit;">+233 55 957 7236</a><br>
               <strong>Hours:</strong> Monday to Friday, 8:30am to 5:00pm GMT
             </p>
           </article>
@@ -271,7 +271,7 @@ const SECTIONS = {
           <h2>Need a corporate quote?</h2>
           <p>Contact our business team with your list of required equipment.</p>
         </div>
-        <a class="btn btn-primary btn-lg" href="mailto:business@zigvin.com?subject=Corporate%20Procurement%20Inquiry">Request Quote</a>
+        <a class="btn btn-primary btn-lg" href="mailto:zigvin@gmail.com?subject=Corporate%20Procurement%20Inquiry">Request Quote</a>
       </section>
     `
   },
@@ -351,7 +351,7 @@ const SECTIONS = {
           <h2>Ready to register as an affiliate?</h2>
           <p>Email your details to our team to get your unique referral link.</p>
         </div>
-        <a class="btn btn-primary btn-lg" href="mailto:affiliates@zigvin.com?subject=Affiliate%20Registration">Register Now</a>
+        <a class="btn btn-primary btn-lg" href="mailto:zigvin@gmail.com?subject=Affiliate%20Registration">Register Now</a>
       </section>
     `
   },
@@ -390,7 +390,7 @@ const SECTIONS = {
           <h2>Interested in partnering as a supplier?</h2>
           <p>Send your company profile, business registration certificate, and brand catalogue to our team.</p>
         </div>
-        <a class="btn btn-primary btn-lg" href="mailto:merchants@zigvin.com?subject=Merchant%20Supplier%20Application">Contact Merchant Desk</a>
+        <a class="btn btn-primary btn-lg" href="mailto:zigvin@gmail.com?subject=Merchant%20Supplier%20Application">Contact Merchant Desk</a>
       </section>
     `
   },

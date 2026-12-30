@@ -365,7 +365,7 @@ function renderPaymentStep() {
       const holdHours = Number(publicConfig.holdHours || 24);
       const accountNumberHtml = bank.accountNumber
         ? `<p><strong>Account Number:</strong> ${esc(bank.accountNumber)}</p>`
-        : '<p><strong>Account Number:</strong> Provided after checkout or via support@zigvin.com</p>';
+        : '<p><strong>Account Number:</strong> Provided after checkout or via zigvin@gmail.com</p>';
       return `<section class="payment-panel" data-payment-panel="bank_transfer" ${hiddenAttr}>
         <div class="bank-details">
           <h3>Bank transfer details</h3>

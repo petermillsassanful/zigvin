@@ -8,7 +8,7 @@ function renderPasswordChangedEmail({ firstName, changedAt }) {
   const bodyHtml = `
     <p style="margin:0 0 16px;">Hi ${escapeHtml(name)},</p>
     <p style="margin:0 0 16px;">Your ZIGVIN password was changed on ${escapeHtml(when)}.</p>
-    <p style="margin:0;">If this was not you, reply to this email or contact support@zigvin.com straight away.</p>
+    <p style="margin:0;">If this was not you, reply to this email or contact zigvin@gmail.com straight away.</p>
   `;
 
   const html = renderEmailLayout({
@@ -20,10 +20,10 @@ function renderPasswordChangedEmail({ firstName, changedAt }) {
     `Hi ${name},`,
     '',
     `Your ZIGVIN password was changed on ${when}.`,
-    'If this was not you, reply to this email or contact support@zigvin.com straight away.',
+    'If this was not you, reply to this email or contact zigvin@gmail.com straight away.',
     '',
     'ZIGVIN Electronics Ltd, Accra Mall, Spintex Road, Accra, Ghana',
-    'support@zigvin.com | +233 55 000 0000'
+    'zigvin@gmail.com | +233 55 957 7236'
   ].join('\n');
 
   return { subject, html, text };

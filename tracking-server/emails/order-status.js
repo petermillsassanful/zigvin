@@ -62,7 +62,7 @@ function renderOrderStatusEmail(order) {
     `Track your order: ${trackUrl}`,
     '',
     'ZIGVIN Electronics Ltd, Accra Mall, Spintex Road, Accra, Ghana',
-    'support@zigvin.com | +233 55 000 0000'
+    'zigvin@gmail.com | +233 55 957 7236'
   ].join('\n');
 
   return { subject, html, text };

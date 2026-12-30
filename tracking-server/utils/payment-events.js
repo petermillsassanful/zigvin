@@ -6,7 +6,7 @@ function onPaymentConfirmed(order) {
 
 async function alertAdminLatePayment(order, payment) {
   const adminTo = String(
-    process.env.ADMIN_ALERT_EMAIL || process.env.GMAIL_USER || process.env.MAIL_REPLY_TO || 'support@zigvin.com'
+    process.env.ADMIN_ALERT_EMAIL || process.env.GMAIL_USER || process.env.MAIL_REPLY_TO || 'zigvin@gmail.com'
   ).trim();
   const ref = payment?.provider_reference || payment?.reference || '';
   const total = Number(order?.total || payment?.amount || 0).toFixed(2);

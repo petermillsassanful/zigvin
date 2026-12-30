@@ -161,7 +161,7 @@ async function trackOrder(trackingNumber, email) {
       resultDiv.innerHTML = `
         <div class="track-error">
           <p>Tracking service is temporarily offline.</p>
-          <p>Please try again in a few minutes or contact support at support@zigvin.com</p>
+          <p>Please try again in a few minutes or contact support at zigvin@gmail.com</p>
         </div>
       `;
     }
@@ -227,7 +227,7 @@ function initContactForm() {
     } catch { messages = []; }
     messages.push({ name, email, subject, message, date: new Date().toISOString() });
     if (!setStorageItem('zigvin_messages', JSON.stringify(messages))) {
-      feedback.textContent = 'We could not save your message right now. Please email support@zigvin.com.';
+      feedback.textContent = 'We could not save your message right now. Please email zigvin@gmail.com.';
       feedback.hidden = false;
       return;
     }
