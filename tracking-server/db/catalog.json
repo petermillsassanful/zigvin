@@ -3,7 +3,7 @@
     "id": "zgv-025",
     "name": "Apple iPhone 16",
     "category": "iphones",
-    "price": 5900,
+    "price": 8500,
     "stock": 25,
     "variants": [
       {
@@ -188,7 +188,7 @@
     "id": "zgv-026",
     "name": "Apple iPhone 16 Pro",
     "category": "iphones",
-    "price": 8500,
+    "price": 9400,
     "stock": 18,
     "variants": [
       {
@@ -230,22 +230,22 @@
         "id": "256gb",
         "type": "storage",
         "label": "256GB",
-        "priceModifier": 800,
+        "priceModifier": 300,
         "available": true
       },
       {
         "id": "512gb",
         "type": "storage",
         "label": "512GB",
-        "priceModifier": 1600,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       },
       {
         "id": "1tb",
         "type": "storage",
         "label": "1TB",
-        "priceModifier": 2400,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       }
     ]
   },
@@ -551,7 +551,7 @@
     "id": "zgv-029",
     "name": "Apple iPhone 15",
     "category": "iphones",
-    "price": 4800,
+    "price": 5800,
     "stock": 32,
     "variants": [
       {
@@ -600,15 +600,15 @@
         "id": "256gb",
         "type": "storage",
         "label": "256GB",
-        "priceModifier": 500,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       },
       {
         "id": "512gb",
         "type": "storage",
         "label": "512GB",
-        "priceModifier": 1000,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       }
     ]
   },
@@ -616,7 +616,7 @@
     "id": "zgv-030",
     "name": "Apple iPhone 14",
     "category": "iphones",
-    "price": 3600,
+    "price": 4200,
     "stock": 41,
     "variants": [
       {
@@ -672,15 +672,15 @@
         "id": "256gb",
         "type": "storage",
         "label": "256GB",
-        "priceModifier": 400,
+        "priceModifier": 300,
         "available": true
       },
       {
         "id": "512gb",
         "type": "storage",
         "label": "512GB",
-        "priceModifier": 800,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       }
     ]
   },
@@ -787,7 +787,7 @@
     "id": "zgv-058",
     "name": "Apple iPhone 15 Pro Max",
     "category": "iphones",
-    "price": 7800,
+    "price": 8800,
     "stock": 14,
     "variants": [
       {
@@ -829,15 +829,15 @@
         "id": "512gb",
         "type": "storage",
         "label": "512GB",
-        "priceModifier": 700,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       },
       {
         "id": "1tb",
         "type": "storage",
         "label": "1TB",
-        "priceModifier": 1400,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       }
     ]
   },
@@ -845,7 +845,7 @@
     "id": "zgv-059",
     "name": "Apple iPhone 14 Pro",
     "category": "iphones",
-    "price": 5200,
+    "price": 6000,
     "stock": 22,
     "variants": [
       {
@@ -887,15 +887,15 @@
         "id": "256gb",
         "type": "storage",
         "label": "256GB",
-        "priceModifier": 500,
+        "priceModifier": 400,
         "available": true
       },
       {
         "id": "512gb",
         "type": "storage",
         "label": "512GB",
-        "priceModifier": 1000,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       }
     ]
   },
@@ -903,7 +903,7 @@
     "id": "zgv-060",
     "name": "Apple iPhone 13 Pro Max",
     "category": "iphones",
-    "price": 4400,
+    "price": 5000,
     "stock": 19,
     "variants": [
       {
@@ -945,15 +945,15 @@
         "id": "256gb",
         "type": "storage",
         "label": "256GB",
-        "priceModifier": 400,
+        "priceModifier": 500,
         "available": true
       },
       {
         "id": "512gb",
         "type": "storage",
         "label": "512GB",
-        "priceModifier": 800,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       }
     ]
   },
@@ -961,7 +961,7 @@
     "id": "zgv-034",
     "name": "Apple iPhone 13 Pro",
     "category": "iphones",
-    "price": 3800,
+    "price": 4600,
     "stock": 16,
     "variants": [
       {
@@ -996,14 +996,14 @@
         "id": "256gb",
         "type": "storage",
         "label": "256GB",
-        "priceModifier": 400,
+        "priceModifier": 250,
         "available": true
       },
       {
         "id": "512gb",
         "type": "storage",
         "label": "512GB",
-        "priceModifier": 800,
+        "priceModifier": 300,
         "available": true
       }
     ]
@@ -1012,7 +1012,7 @@
     "id": "zgv-035",
     "name": "Apple iPhone 13",
     "category": "iphones",
-    "price": 3200,
+    "price": 3700,
     "stock": 28,
     "variants": [
       {
@@ -1061,14 +1061,14 @@
         "id": "256gb",
         "type": "storage",
         "label": "256GB",
-        "priceModifier": 350,
+        "priceModifier": 150,
         "available": true
       },
       {
         "id": "512gb",
         "type": "storage",
         "label": "512GB",
-        "priceModifier": 700,
+        "priceModifier": 300,
         "available": true
       }
     ]
@@ -1077,7 +1077,7 @@
     "id": "zgv-036",
     "name": "Apple iPhone 12 Pro",
     "category": "iphones",
-    "price": 2800,
+    "price": 3450,
     "stock": 24,
     "variants": [
       {
@@ -1119,15 +1119,15 @@
         "id": "256gb",
         "type": "storage",
         "label": "256GB",
-        "priceModifier": 300,
+        "priceModifier": 150,
         "available": true
       },
       {
         "id": "512gb",
         "type": "storage",
         "label": "512GB",
-        "priceModifier": 600,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       }
     ]
   },
@@ -1135,7 +1135,7 @@
     "id": "zgv-037",
     "name": "Apple iPhone 12",
     "category": "iphones",
-    "price": 2400,
+    "price": 2500,
     "stock": 35,
     "variants": [
       {
@@ -1191,15 +1191,15 @@
         "id": "128gb",
         "type": "storage",
         "label": "128GB",
-        "priceModifier": 250,
+        "priceModifier": 450,
         "available": true
       },
       {
         "id": "256gb",
         "type": "storage",
         "label": "256GB",
-        "priceModifier": 500,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       }
     ]
   },
@@ -1207,7 +1207,7 @@
     "id": "zgv-038",
     "name": "Apple iPhone 11",
     "category": "iphones",
-    "price": 1800,
+    "price": 2300,
     "stock": 30,
     "variants": [
       {
@@ -1270,8 +1270,8 @@
         "id": "256gb",
         "type": "storage",
         "label": "256GB",
-        "priceModifier": 400,
-        "available": true
+        "priceModifier": 0,
+        "available": false
       }
     ]
   },
