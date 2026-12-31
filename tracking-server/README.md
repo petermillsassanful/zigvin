@@ -42,7 +42,7 @@ curl http://localhost:3001/api/health
 | `SMTP_USER` | Custom SMTP username. |
 | `SMTP_PASS` | Custom SMTP password. |
 | `TAX_RATE` | Decimal tax rate applied to discounted subtotal (default `0.10`). Confirm the exact rate and tax-inclusivity with an accountant before launch. |
-| `FREE_SHIPPING_THRESHOLD` | Discounted subtotal in GHS required for free standard delivery (default `500`). |
+| `FREE_SHIPPING_THRESHOLD` | Discounted subtotal in GHS required for free standard delivery (default `5000`). |
 | `PAYMENTS_PROVIDER` | Active payment provider (`manual` or future `paystack`). |
 | `ENABLED_PAYMENT_METHODS` | Comma-separated enabled methods shown at checkout (default `bank_transfer,pay_on_delivery`). |
 | `HOLD_HOURS` | Hours an unpaid bank transfer order holds reserved stock (default `24`). |

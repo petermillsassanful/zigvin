@@ -1,6 +1,6 @@
 function getFreeShippingThreshold() {
   const raw = Number(process.env.FREE_SHIPPING_THRESHOLD);
-  return Number.isFinite(raw) && raw >= 0 ? raw : 500;
+  return Number.isFinite(raw) && raw >= 0 ? raw : 5000;
 }
 
 function normalizeDeliveryMethod(raw) {

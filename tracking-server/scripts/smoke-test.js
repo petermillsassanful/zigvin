@@ -564,8 +564,8 @@ async function main() {
       const q1 = await (await fetch(`${base}/api/delivery/quote?region=Greater+Accra&city=Tema&method=standard&subtotal=200`)).json();
       assert(q1.fee === 30 && q1.availableMethods.some((m) => m.id === 'next-day'), `Expected Tema standard 30 with next-day, got ${q1.fee}`);
 
-      const qFree = await (await fetch(`${base}/api/delivery/quote?region=Ashanti&method=standard&subtotal=500`)).json();
-      assert(qFree.fee === 0 && qFree.freeShippingApplied === true, 'Expected free standard shipping at subtotal 500');
+      const qFree = await (await fetch(`${base}/api/delivery/quote?region=Ashanti&method=standard&subtotal=5000`)).json();
+      assert(qFree.fee === 0 && qFree.freeShippingApplied === true, 'Expected free standard shipping at subtotal 5000');
       assert(!qFree.availableMethods.some((m) => m.id === 'next-day'), 'Next Day must not be available in Ashanti');
 
       const qExp = await (await fetch(`${base}/api/delivery/quote?region=Northern&method=express&subtotal=2000`)).json();
@@ -638,7 +638,7 @@ async function main() {
     await check('24. pay on delivery rejected outside Greater Accra and public config exposes enabled methods', async () => {
       const cfg = await (await fetch(`${base}/api/config/public`)).json();
       assert(cfg.success && Array.isArray(cfg.enabledPaymentMethods) && cfg.enabledPaymentMethods.includes('bank_transfer'), 'Public config missing enabledPaymentMethods');
-      assert(cfg.freeShippingThreshold === 500, 'Public config threshold mismatch');
+      assert(cfg.freeShippingThreshold === 5000, 'Public config threshold mismatch');
 
       const podFail = await fetch(`${base}/api/orders`, {
         method: 'POST',
@@ -834,7 +834,7 @@ async function main() {
 
     await check('33. (G) free standard delivery applies at the threshold', async () => {
       const below = await (await fetch(`${base}/api/delivery/quote?region=Upper+East&method=standard&subtotal=499`)).json();
-      const atThresh = await (await fetch(`${base}/api/delivery/quote?region=Upper+East&method=standard&subtotal=500`)).json();
+      const atThresh = await (await fetch(`${base}/api/delivery/quote?region=Upper+East&method=standard&subtotal=5000`)).json();
       assert(below.fee === 100 && atThresh.fee === 0 && atThresh.freeShippingApplied === true, 'Free shipping threshold check failed');
     });
 

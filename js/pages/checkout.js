@@ -12,7 +12,7 @@ let promoCode = (getStorageItem('zigvin_promo_code') || '').toUpperCase();
 let promoState = { valid: false, discount: 0, freeShipping: false, type: null, message: '' };
 let regionsList = [];
 let publicConfig = {
-  freeShippingThreshold: 500,
+  freeShippingThreshold: 5000,
   taxRate: 0.10,
   enabledPaymentMethods: ['bank_transfer', 'pay_on_delivery'],
   holdHours: 24,

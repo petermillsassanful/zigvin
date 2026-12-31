@@ -72,8 +72,8 @@ export const initCartDrawer = () => {
       <div class="cart-drawer-body">${itemsHtml}</div>
       ${cart.length ? `<footer class="cart-drawer-footer">
         <div class="drawer-subtotal"><span>Subtotal (${count} ${count === 1 ? 'item' : 'items'})</span><strong>${formatPrice(subtotal)}</strong></div>
-        <p class="drawer-shipping-note ${subtotal >= 500 ? 'is-unlocked' : ''}">${subtotal >= 500 ? 'Free shipping applied' : `Add ${formatPrice(500 - subtotal)} more for free shipping`}</p>
-        ${subtotal < 500 ? `<div class="drawer-progress" role="progressbar" aria-label="Free shipping progress" aria-valuemin="0" aria-valuemax="500" aria-valuenow="${Math.min(500, subtotal)}"><span class="drawer-progress-fill" style="width:${Math.min(100, subtotal / 500 * 100)}%"></span></div>` : ''}
+        <p class="drawer-shipping-note ${subtotal >= 5000 ? 'is-unlocked' : ''}">${subtotal >= 5000 ? 'Free shipping applied' : `Add ${formatPrice(5000 - subtotal)} more for free shipping`}</p>
+        ${subtotal < 5000 ? `<div class="drawer-progress" role="progressbar" aria-label="Free shipping progress" aria-valuemin="0" aria-valuemax="5000" aria-valuenow="${Math.min(5000, subtotal)}"><span class="drawer-progress-fill" style="width:${Math.min(100, subtotal / 5000 * 100)}%"></span></div>` : ''}
         <a href="cart.html" class="btn btn-outline btn-block" data-drawer-navigate>View Cart</a>
         ${checkoutControl}
       </footer>` : ''}`;

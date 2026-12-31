@@ -21,7 +21,7 @@ const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '
 let promoCode = (getStorageItem('zigvin_promo_code') || '').toUpperCase();
 let validatedPromo = { valid: false, code: '', type: null, discount: 0, freeShipping: false, message: '' };
 let validationByKey = new Map();
-let publicConfig = { freeShippingThreshold: 500, taxRate: 0.10 };
+let publicConfig = { freeShippingThreshold: 5000, taxRate: 0.10 };
 let hasCartStockIssue = false;
 
 const lineKey = (id, variant) => `${id}::${String(variant || '')}`;
@@ -33,7 +33,7 @@ function getTotals() {
   const discount = cart.reduce((sum, item) => sum + Math.max(0, (Number(item.originalPrice ?? item.price) - Number(item.price)) * Number(item.quantity)), 0);
   const promo = validatedPromo.valid ? Number(validatedPromo.discount) || 0 : 0;
   const discountedSubtotal = Math.max(0, subtotal - promo);
-  const freeThreshold = Number(publicConfig.freeShippingThreshold ?? 500);
+  const freeThreshold = Number(publicConfig.freeShippingThreshold ?? 5000);
   const freeShipping = Boolean(validatedPromo.valid && validatedPromo.freeShipping) || discountedSubtotal >= freeThreshold;
   const shippingText = freeShipping ? 'Free' : 'Calculated at checkout';
   const taxRate = Number(publicConfig.taxRate ?? 0.10);

@@ -228,7 +228,7 @@ function init() {
   };
 
   $('[data-original-price]').hidden = product.discount === 0; $('[data-original-price]').textContent = formatPrice(product.originalPrice); $('[data-discount]').textContent = product.discount ? `Save ${formatPrice(product.originalPrice - product.price)} (${product.discount}% off)` : '';
-  $('[data-short-description]').textContent = product.shortDescription; $('[data-shipping]').textContent = `Free shipping over GH₵ 500 · ${product.shipping.estimatedDays}`; $('[data-warranty]').textContent = product.warranty;
+  $('[data-short-description]').textContent = product.shortDescription; $('[data-shipping]').textContent = `Free shipping over GH₵ 5,000 · ${product.shipping.estimatedDays}`; $('[data-warranty]').textContent = product.warranty;
   $('#product-thumbnails').innerHTML = product.images.map((src, i) => `<button class="product-gallery-thumb product-thumbnail ${i === 0 ? 'is-active' : ''}" type="button" data-image-index="${i}" aria-label="Show product image ${i + 1}"><img src="${escape(src)}" alt="" loading="lazy"></button>`).join('');
   document.querySelectorAll('[data-image-index]').forEach((button) => { button.addEventListener('click', () => setImage(Number(button.dataset.imageIndex))); button.querySelector('img')?.addEventListener('error', () => { const stub = document.createElement('span'); stub.textContent = String(Number(button.dataset.imageIndex) + 1).padStart(2, '0'); stub.setAttribute('aria-hidden', 'true'); button.replaceChildren(stub); }, { once: true }); }); setImage(0);
   initImageLightbox(product.images);
