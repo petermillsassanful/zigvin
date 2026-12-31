@@ -3212,6 +3212,129 @@ const products = [
     warranty: '1 Year Samsung Warranty',
     returnPolicy: '30-day free returns',
     dateAdded: '2026-04-01'
+  }),
+
+  makeProduct({
+    id: 'zgv-104',
+    name: 'Apple iPhone XR',
+    slug: 'apple-iphone-xr',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 1950,
+    originalPrice: 1950,
+    discount: 0,
+    rating: 0,
+    reviewCount: 0,
+    stock: 10,
+    isNew: false,
+    isFeatured: false,
+    isBestSeller: false,
+    images: [
+      'assets/products/iphones/xr black.jpeg',
+      'assets/products/iphones/xr White.jpeg'
+    ],
+    thumbnail: 'assets/products/iphones/xr black.jpeg',
+    description: 'Apple iPhone XR features a 6.1-inch Liquid Retina HD display, A12 Bionic chip, 12MP Wide camera with Portrait mode, Face ID, and all-day battery life.',
+    shortDescription: '6.1-inch Liquid Retina, A12 Bionic, 12MP camera, Face ID',
+    specs: {
+      Chip: 'A12 Bionic',
+      Display: '6.1-inch Liquid Retina HD',
+      Camera: '12MP Wide camera',
+      'Operating System': 'iOS 18'
+    },
+    variants: [
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0, image: 'assets/products/iphones/xr black.jpeg' },
+      { id: 'white', label: 'White', type: 'color', available: true, priceModifier: 0, image: 'assets/products/iphones/xr White.jpeg' },
+      { id: '64gb', label: '64GB', type: 'storage', available: true, priceModifier: 0 },
+      { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 250 }
+    ],
+    tags: ['iphone', 'xr', 'apple', 'smartphone'],
+    shipping: { free: true, estimatedDays: '1-2 business days', weight: '0.19kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-12-31'
+  }),
+
+  makeProduct({
+    id: 'zgv-105',
+    name: 'Apple iPhone 17 Pro',
+    slug: 'apple-iphone-17-pro',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 14000,
+    originalPrice: 14000,
+    discount: 0,
+    rating: 0,
+    reviewCount: 0,
+    stock: 6,
+    isNew: true,
+    isFeatured: false,
+    isBestSeller: false,
+    images: [
+      'assets/products/iphones/Apple iPhone 17 Pro _ Next-Generation Smartphone.jpeg',
+      'assets/products/iphones/iPhone 17 Pro, iPhone 17 Pro Max.jpeg'
+    ],
+    thumbnail: 'assets/products/iphones/Apple iPhone 17 Pro _ Next-Generation Smartphone.jpeg',
+    description: 'Apple iPhone 17 Pro (Non-Active) with A19 Pro chip, ProMotion 120Hz Super Retina XDR display, and pro triple-camera system.',
+    shortDescription: '256GB Non-Active, A19 Pro, 120Hz ProMotion, Pro camera',
+    specs: {
+      Chip: 'Apple A19 Pro',
+      Display: '6.3-inch Super Retina XDR OLED, 120Hz ProMotion',
+      Condition: 'Non-Active',
+      'Operating System': 'iOS 26, upgradeable to iOS 27'
+    },
+    variants: [
+      { id: 'cosmic-orange', label: 'Cosmic Orange', type: 'color', available: true, priceModifier: 0 },
+      { id: 'deep-blue', label: 'Deep Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 0 }
+    ],
+    tags: ['iphone', '17-pro', 'apple', 'smartphone', 'non-active'],
+    shipping: { free: true, estimatedDays: '1-2 business days', weight: '0.20kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-12-31'
+  }),
+
+  makeProduct({
+    id: 'zgv-106',
+    name: 'Apple iPhone 17 Pro Max',
+    slug: 'apple-iphone-17-pro-max',
+    category: 'iphones',
+    brand: 'Apple',
+    price: 16500,
+    originalPrice: 16500,
+    discount: 0,
+    rating: 0,
+    reviewCount: 0,
+    stock: 5,
+    isNew: true,
+    isFeatured: true,
+    isBestSeller: false,
+    images: [
+      'assets/products/iphones/iPhone 17 Pro, iPhone 17 Pro Max.jpeg',
+      'assets/products/iphones/iPhone 17 Pro, iPhone 17 Pro Max (1).jpeg'
+    ],
+    thumbnail: 'assets/products/iphones/iPhone 17 Pro, iPhone 17 Pro Max.jpeg',
+    description: 'Apple iPhone 17 Pro Max (Non-Active) with 6.9-inch Super Retina XDR ProMotion display, A19 Pro chip, and flagship pro camera system.',
+    shortDescription: '256GB Non-Active, 6.9-inch 120Hz ProMotion, A19 Pro',
+    specs: {
+      Chip: 'Apple A19 Pro',
+      Display: '6.9-inch Super Retina XDR OLED, 120Hz ProMotion',
+      Condition: 'Non-Active',
+      'Operating System': 'iOS 26, upgradeable to iOS 27'
+    },
+    variants: [
+      { id: 'cosmic-orange', label: 'Cosmic Orange', type: 'color', available: true, priceModifier: 0 },
+      { id: 'deep-blue', label: 'Deep Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
+      { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 0 }
+    ],
+    tags: ['iphone', '17-pro-max', 'apple', 'smartphone', 'non-active'],
+    shipping: { free: true, estimatedDays: '1-2 business days', weight: '0.23kg' },
+    warranty: '1 Year Apple Warranty',
+    returnPolicy: '30-day free returns',
+    dateAdded: '2026-12-31'
   })
 
 ];

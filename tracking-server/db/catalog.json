@@ -2440,5 +2440,116 @@
         "available": true
       }
     ]
+  },
+  {
+    "id": "zgv-104",
+    "name": "Apple iPhone XR",
+    "category": "iphones",
+    "price": 1950,
+    "stock": 10,
+    "variants": [
+      {
+        "id": "black",
+        "type": "color",
+        "label": "Black",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "white",
+        "type": "color",
+        "label": "White",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "64gb",
+        "type": "storage",
+        "label": "64GB",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "128gb",
+        "type": "storage",
+        "label": "128GB",
+        "priceModifier": 250,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-105",
+    "name": "Apple iPhone 17 Pro",
+    "category": "iphones",
+    "price": 14000,
+    "stock": 6,
+    "variants": [
+      {
+        "id": "cosmic-orange",
+        "type": "color",
+        "label": "Cosmic Orange",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "deep-blue",
+        "type": "color",
+        "label": "Deep Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "zgv-106",
+    "name": "Apple iPhone 17 Pro Max",
+    "category": "iphones",
+    "price": 16500,
+    "stock": 5,
+    "variants": [
+      {
+        "id": "cosmic-orange",
+        "type": "color",
+        "label": "Cosmic Orange",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "deep-blue",
+        "type": "color",
+        "label": "Deep Blue",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "silver",
+        "type": "color",
+        "label": "Silver",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
+        "id": "256gb",
+        "type": "storage",
+        "label": "256GB",
+        "priceModifier": 0,
+        "available": true
+      }
+    ]
   }
 ]

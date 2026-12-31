@@ -102,6 +102,12 @@ function openQuickView(product) {
     dialog.querySelectorAll(`[data-variant-type="${CSS.escape(button.dataset.variantType)}"]`).forEach((option) => { option.classList.toggle('is-selected', option === button); option.setAttribute('aria-pressed', String(option === button)); });
     dialog.querySelector(`[data-variant-label="${CSS.escape(button.dataset.variantType)}"]`).textContent = button.dataset.variantLabelValue;
     selectedVariants[button.dataset.variantType] = product.variants.find((variant) => variant.id === button.dataset.variantId);
+    const chosenVariant = selectedVariants[button.dataset.variantType];
+    if (chosenVariant?.image) {
+      const mainImage = dialog.querySelector('[data-main-image]');
+      if (mainImage) mainImage.src = chosenVariant.image;
+      dialog.querySelectorAll('.quick-view-thumb').forEach((thumb) => thumb.classList.toggle('is-active', thumb.dataset.imageSrc === chosenVariant.image));
+    }
     const modifier = Object.values(selectedVariants).reduce((sum, variant) => sum + (Number(variant?.priceModifier) || 0), 0);
     const finalVPrice = Math.max(0, product.price + modifier);
     const pEl = dialog.querySelector('[data-quick-price]');
