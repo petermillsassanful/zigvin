@@ -52,7 +52,7 @@ const mappedImages = {
   ],
   'zgv-010': ['Samsung Galaxy Watch 7 44mm Bluetooth AI Smartwatch w_Energy Score, Wellness Tips, Heart Rate Tracking, Sleep Monitor, Fitness Tracker, 2024, Green [US Version, 1Yr Manufacturer Warranty].jpeg'],
   'zgv-011': [
-    'Garmin fēnix 8 – 47 mm, AMOLED, Sapphire, Premium Multisport GPS Smartwatch, Long-Lasting Battery Life, Dive-Rated, Built-in LED Flashlight, Carbon Gray DLC Titanium with Pebble Gray Band.jpeg',
+    'Garmin fēnix 8 - 47 mm, AMOLED, Sapphire, Premium Multisport GPS Smartwatch, Long-Lasting Battery Life, Dive-Rated, Built-in LED Flashlight, Carbon Gray DLC Titanium with Pebble Gray Band.jpeg',
     'Garmin fenix 8 47 mm, AMOLED Smart Watch - Sapphire, Carbon Gray DLC Titanium with Black_Pebble Silicone Band, Watches _ 010-02904-20 _ P_C. Richard & Son',
     'Garmin fenix 8 AMOLED GPS Watch Long-term Review.jpeg'
   ],
@@ -147,7 +147,7 @@ const products = [
     shortDescription: 'A18 chip, 6.1-inch Super Retina XDR, dual 48MP cameras, Camera Control',
     specs: {
       Display: '6.1-inch Super Retina XDR OLED (2556 x 1179 at 460 ppi), Dynamic Island, 2000 nits peak',
-      Chip: 'Apple A18 chip — 6-core CPU, 5-core GPU, 16-core Neural Engine',
+      Chip: 'Apple A18 chip - 6-core CPU, 5-core GPU, 16-core Neural Engine',
       'Storage Options': '128GB, 256GB, 512GB',
       'Main Camera': '48MP Fusion (26 mm, f/1.6, sensor-shift OIS)',
       'Ultra Wide': '12MP (13 mm, f/2.2, 120° FOV, Macro support)',
@@ -253,7 +253,7 @@ const products = [
     shortDescription: 'A18 Pro chip, 6.3-inch ProMotion, 48MP triple camera, titanium',
     specs: {
       Display: '6.3-inch Super Retina XDR ProMotion',
-      Chip: 'A18 Pro — 6-core CPU, 6-core GPU',
+      Chip: 'A18 Pro - 6-core CPU, 6-core GPU',
       'Storage Options': '128GB, 256GB, 512GB, 1TB',
       'Main Camera': '48MP Fusion (f/1.78)',
       'Ultra Wide': '48MP (f/2.2)',
@@ -262,7 +262,7 @@ const products = [
       Battery: 'Up to 27 hours video playback',
       Connectivity: '5G, Wi-Fi 7, Bluetooth 5.3',
       'Face ID': 'Yes',
-      'Water Resistance': 'IP68 — 6m for 30 minutes',
+      'Water Resistance': 'IP68 - 6m for 30 minutes',
       'Operating System': 'iOS 18',
       Build: 'Titanium frame, textured matte glass'
     },
@@ -375,7 +375,7 @@ const products = [
     isNew: false, isFeatured: true, isBestSeller: false,
     description: 'The 13-inch MacBook Pro with the Apple M1 chip delivers remarkable speed and efficiency. Featuring a brilliant 13.3-inch Retina display with P3 wide color, active cooling system for sustained performance, Magic Keyboard with Touch Bar and Touch ID, and up to 20 hours of battery life.',
     shortDescription: 'Apple M1 chip, 13.3-inch Retina display, Touch Bar, up to 20-hour battery',
-    specs: { Processor: 'Apple M1 chip — 8-core CPU, 8-core GPU, 16-core Neural Engine', Display: '13.3-inch Retina display (2560 x 1600), 500 nits, P3 wide color', Memory: '8GB unified memory', Storage: '256GB / 512GB SSD', Battery: 'Up to 20 hours video playback', Keyboard: 'Magic Keyboard with Touch Bar and Touch ID', Ports: 'Two Thunderbolt / USB 4 ports, 3.5mm headphone jack', 'Operating System': 'macOS Sequoia', Weight: '1.4kg' },
+    specs: { Processor: 'Apple M1 chip - 8-core CPU, 8-core GPU, 16-core Neural Engine', Display: '13.3-inch Retina display (2560 x 1600), 500 nits, P3 wide color', Memory: '8GB unified memory', Storage: '256GB / 512GB SSD', Battery: 'Up to 20 hours video playback', Keyboard: 'Magic Keyboard with Touch Bar and Touch ID', Ports: 'Two Thunderbolt / USB 4 ports, 3.5mm headphone jack', 'Operating System': 'macOS Sequoia', Weight: '1.4kg' },
     variants: [
       { id: 'space-gray', label: 'Space Gray', type: 'color', available: true, priceModifier: 0 },
       { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
@@ -534,14 +534,14 @@ const products = [
     isBestSeller: true,
     images: ['assets/VR/Meta Quest 3S.jpeg'],
     thumbnail: 'assets/VR/Meta Quest 3S.jpeg',
-    description: "The Quest 3S is Meta's most affordable mixed reality headset. It runs the full Meta Horizon Store library — thousands of games, apps and fitness titles. The Snapdragon XR2 Gen 2 chip keeps things smooth, and mixed reality lets you see your room while virtual objects sit in it. Battery lasts about 2.5 hours of gaming before you need a break. Comes with two Touch Plus controllers. Good starting point if you want to try VR without spending a lot.",
+    description: "The Quest 3S is Meta's most affordable mixed reality headset. It runs the full Meta Horizon Store library - thousands of games, apps and fitness titles. The Snapdragon XR2 Gen 2 chip keeps things smooth, and mixed reality lets you see your room while virtual objects sit in it. Battery lasts about 2.5 hours of gaming before you need a break. Comes with two Touch Plus controllers. Good starting point if you want to try VR without spending a lot.",
     shortDescription: 'Affordable VR headset. Full game library access. Mixed reality. 128GB or 256GB.',
     specs: {
       'Processor': 'Snapdragon XR2 Gen 2',
       'Resolution': '1832 x 1920 per eye',
       'Refresh Rate': '90Hz (120Hz experimental)',
       'Storage': '128GB / 256GB',
-      'Battery': 'Approx. 2.2 – 2.5 hrs gaming',
+      'Battery': 'Approx. 2.2 - 2.5 hrs gaming',
       'Weight': '514g',
       'Controllers': 'Touch Plus (2 included)',
       'Mixed Reality': 'Full colour passthrough',
@@ -578,17 +578,17 @@ const products = [
     isBestSeller: false,
     images: ['assets/VR/Sony PlayStation VR2img1.jpeg'],
     thumbnail: 'assets/VR/Sony PlayStation VR2img1.jpeg',
-    description: 'PS VR2 is built specifically for PlayStation 5 — one USB-C cable connects it and that is all the setup you need. The OLED display runs at 4K HDR and the field of view feels wide enough that you stop thinking about the headset after a few minutes. Eye tracking works well for menu navigation. The Sense controllers have haptic feedback and adaptive triggers, same as the DualSense. Only works with PS5, not PC or mobile.',
+    description: 'PS VR2 is built specifically for PlayStation 5 - one USB-C cable connects it and that is all the setup you need. The OLED display runs at 4K HDR and the field of view feels wide enough that you stop thinking about the headset after a few minutes. Eye tracking works well for menu navigation. The Sense controllers have haptic feedback and adaptive triggers, same as the DualSense. Only works with PS5, not PC or mobile.',
     shortDescription: 'PS5-only VR. 4K HDR OLED. One cable setup. Sense controllers included.',
     specs: {
       'Display': 'OLED, 2000 x 2040 per eye',
-      'HDR': 'Yes — 4K HDR',
+      'HDR': 'Yes - 4K HDR',
       'Refresh Rate': '90Hz / 120Hz',
       'Field of View': '110 degrees',
       'Eye Tracking': 'Yes',
       'Connection': 'Single USB-C to PS5',
       'Controllers': 'PS VR2 Sense (2 included)',
-      'Haptic Feedback': 'Yes — headset + controllers',
+      'Haptic Feedback': 'Yes - headset + controllers',
       'Adaptive Triggers': 'Yes',
       'Compatible With': 'PlayStation 5 only',
       'Weight': '560g',
@@ -626,18 +626,18 @@ const products = [
       'assets/VR/Apple Vision Pro img2.jpeg'
     ],
     thumbnail: 'assets/VR/Apple Vision Pro img1.jpeg',
-    description: "Vision Pro is Apple's spatial computer. You wear it on your face and your Mac apps, photos, and videos float in the space around you. The micro-OLED screens are genuinely sharp — watching a film on it feels like sitting in front of a large screen. You control everything with your eyes, hands, and voice — no controller. Battery lasts about 2 hours from the external pack. It is expensive, it is heavy after an hour, and the app library is still growing. But nothing else feels like this yet.",
+    description: "Vision Pro is Apple's spatial computer. You wear it on your face and your Mac apps, photos, and videos float in the space around you. The micro-OLED screens are genuinely sharp - watching a film on it feels like sitting in front of a large screen. You control everything with your eyes, hands, and voice - no controller. Battery lasts about 2 hours from the external pack. It is expensive, it is heavy after an hour, and the app library is still growing. But nothing else feels like this yet.",
     shortDescription: 'Spatial computer. Eye, hand and voice control. No controller needed. M2 + R1 chips.',
     specs: {
       'Chips': 'M2 + R1 co-processor',
       'Display': 'Micro-OLED, 23 million pixels per eye',
-      'Input': 'Eyes, hands, voice — no controller',
-      'Eye Tracking': 'Yes — high precision',
+      'Input': 'Eyes, hands, voice - no controller',
+      'Eye Tracking': 'Yes - high precision',
       'Audio': 'Spatial Audio, works with AirPods',
       'Battery': 'Approx. 2 hrs (external pack included)',
       'Storage': '256GB / 512GB / 1TB',
       'Operating System': 'visionOS 2',
-      'Weight': '600 – 650g with Light Seal',
+      'Weight': '600 - 650g with Light Seal',
       'Compatible Apps': 'visionOS + iPad apps',
       'Requires': 'Wi-Fi, Apple ID'
     },
@@ -719,7 +719,7 @@ const products = [
     shortDescription: 'A17 Pro chip, titanium design, 5x Telephoto, Action button',
     specs: {
       Display: '6.7-inch Super Retina XDR ProMotion',
-      Chip: 'A17 Pro — 6-core CPU, 6-core GPU',
+      Chip: 'A17 Pro - 6-core CPU, 6-core GPU',
       'Storage Options': '256GB, 512GB, 1TB',
       'Main Camera': '48MP (f/1.78)',
       'Ultra Wide': '12MP (f/2.2)',
@@ -1273,7 +1273,7 @@ const products = [
       'Battery Life': 'Up to 12 hours',
       'Waterproof': 'IP67',
       'Bluetooth': '5.1',
-      'PartyBoost': 'Yes — pair with compatible JBL speakers',
+      'PartyBoost': 'Yes - pair with compatible JBL speakers',
       'Charging': 'USB-C',
       'Weight': '550g'
     },
@@ -1399,7 +1399,7 @@ const products = [
     specs: {
       'Output Power': '240W RMS',
       'Battery Life': 'Up to 18 hours',
-      'AI Sound Boost': 'Yes — auto-optimises sound',
+      'AI Sound Boost': 'Yes - auto-optimises sound',
       'Splashproof': 'IPX4',
       'Inputs': '3.5mm aux, mic, guitar',
       'Weight': '17.1kg'

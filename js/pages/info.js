@@ -415,17 +415,17 @@ const SECTIONS = {
             <tbody>
               <tr>
                 <td><strong>40mm / 41mm / 42mm</strong></td>
-                <td>130mm – 180mm (13cm – 18cm)</td>
+                <td>130mm - 180mm (13cm - 18cm)</td>
                 <td>Recommended for smaller to medium wrists. Lightweight and low-profile.</td>
               </tr>
               <tr>
                 <td><strong>44mm / 45mm / 46mm</strong></td>
-                <td>150mm – 200mm (15cm – 20cm)</td>
+                <td>150mm - 200mm (15cm - 20cm)</td>
                 <td>Standard fit for most adults. Provides larger screen area for notifications.</td>
               </tr>
               <tr>
                 <td><strong>49mm (Ultra)</strong></td>
-                <td>165mm – 210mm (16.5cm – 21cm)</td>
+                <td>165mm - 210mm (16.5cm - 21cm)</td>
                 <td>Designed for larger wrists or rugged outdoor and sports use.</td>
               </tr>
             </tbody>

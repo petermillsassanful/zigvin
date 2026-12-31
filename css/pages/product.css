@@ -9,7 +9,7 @@
    PRODUCT IMAGE ZOOM / LIGHTBOX
    =============================================================== */
 
-/* Main image — show zoom cursor */
+/* Main image - show zoom cursor */
 .product-main-image,
 #product-main-image img {
   cursor: zoom-in;
@@ -208,7 +208,7 @@
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
 }
 
-/* Constrained image container — never oversized */
+/* Constrained image container - never oversized */
 .related-products .product-card-image {
   position: relative;
   aspect-ratio: 1 / 1;

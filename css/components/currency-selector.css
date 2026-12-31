@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Currency Selector — ZIGVIN
+   Currency Selector - ZIGVIN
    Component: currency-selector.css
    Covers: utility-bar trigger, mobile drawer row, modal dialog, chips, list
    ========================================================================== */
@@ -65,7 +65,7 @@
 
 
 /* --------------------------------------------------------------------------
-   2. MOBILE DRAWER — CURRENCY ROW
+   2. MOBILE DRAWER - CURRENCY ROW
    -------------------------------------------------------------------------- */
 
 .mobile-currency-row {
@@ -131,7 +131,7 @@
 
 
 /* --------------------------------------------------------------------------
-   3. CURRENCY MODAL — DIALOG ELEMENT
+   3. CURRENCY MODAL - DIALOG ELEMENT
    -------------------------------------------------------------------------- */
 
 #currency-modal {
@@ -152,7 +152,7 @@
   background: rgba(0, 0, 0, 0.5);
 }
 
-/* Hidden state — toggled by JS adding/removing [open] or a utility class */
+/* Hidden state - toggled by JS adding/removing [open] or a utility class */
 #currency-modal:not([open]) {
   display: none;
 }
@@ -522,7 +522,7 @@
 
 
 /* --------------------------------------------------------------------------
-   13. RESPONSIVE — MOBILE BOTTOM SHEET (max-width: 640px)
+   13. RESPONSIVE - MOBILE BOTTOM SHEET (max-width: 640px)
    -------------------------------------------------------------------------- */
 
 @media (max-width: 640px) {

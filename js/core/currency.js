@@ -1,7 +1,7 @@
 /**
- * currency.js — ZIGVIN Central Currency Engine
+ * currency.js - ZIGVIN Central Currency Engine
  * Pure ES Module. No dynamic imports.
- * All errors handled gracefully — this module never crashes the page.
+ * All errors handled gracefully - this module never crashes the page.
  */
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -98,7 +98,7 @@ export const COUNTRY_CURRENCY_MAP = {
   US: 'USD',
   CA: 'CAD',
   BR: 'BRL',
-  // Europe — EUR zone
+  // Europe - EUR zone
   DE: 'EUR',
   FR: 'EUR',
   IT: 'EUR',
@@ -118,7 +118,7 @@ export const COUNTRY_CURRENCY_MAP = {
   EE: 'EUR',
   LV: 'EUR',
   LT: 'EUR',
-  // Europe — non-EUR
+  // Europe - non-EUR
   GB: 'GBP',
   CH: 'CHF',
   // Asia-Pacific
@@ -176,7 +176,7 @@ export async function fetchLiveRates() {
 
     try {
       localStorage.setItem(LS_RATES_KEY, JSON.stringify({ rates, ts: Date.now() }));
-    } catch (_) { /* storage quota or private mode — ignore */ }
+    } catch (_) { /* storage quota or private mode - ignore */ }
 
     _rates = rates;
     _ratesTs = new Date();
@@ -224,7 +224,7 @@ export async function initRates() {
     }
     await fetchLiveRates();
   } catch (_) {
-    // Safety net — should never reach here given fetchLiveRates never throws
+    // Safety net - should never reach here given fetchLiveRates never throws
     _rates = { ...DEFAULT_RATES };
     _ratesTs = null;
   }
@@ -336,7 +336,7 @@ export function setUserCurrency(code, isManual = true) {
     _savePrefs(prefs);
     try {
       window.dispatchEvent(new CustomEvent('currency:changed', { detail: { currency: code } }));
-    } catch (_) { /* non-browser environment — ignore */ }
+    } catch (_) { /* non-browser environment - ignore */ }
   } catch (_) { /* ignore */ }
 }
 
@@ -374,14 +374,14 @@ export async function detectCountryAndSuggestCurrency() {
     if (!country) throw new Error('No country in response');
 
     const suggestedCode = COUNTRY_CURRENCY_MAP[country];
-    if (!suggestedCode) return; // No mapping — leave as is
+    if (!suggestedCode) return; // No mapping - leave as is
 
     const current = getUserCurrency();
     if (suggestedCode !== current) {
       setUserCurrency(suggestedCode, false); // auto-detected, NOT manual
     }
   } catch (_) {
-    // Fall back silently — do not change currency
+    // Fall back silently - do not change currency
   }
 }
 

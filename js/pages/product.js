@@ -12,7 +12,7 @@ const swatches = { black: '#171717', 'midnight-black': '#171717', 'triple-black'
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 function setImage(index) {
   const image = product.images[index];
-  $('#product-main-image').innerHTML = `<img src="${escape(image)}" alt="${escape(product.name)} — view ${index + 1}" class="product-main-image" data-main-product-image loading="lazy">`;
+  $('#product-main-image').innerHTML = `<img src="${escape(image)}" alt="${escape(product.name)} - view ${index + 1}" class="product-main-image" data-main-product-image loading="lazy">`;
   const img = $('[data-main-product-image]'); img.addEventListener('error', () => { const node = document.createElement('div'); node.className = 'product-image-fallback'; node.textContent = product.name; node.setAttribute('role', 'img'); node.setAttribute('aria-label', `${product.name} product image`); img.replaceWith(node); }, { once: true });
   document.querySelectorAll('[data-image-index]').forEach((button) => button.classList.toggle('is-active', Number(button.dataset.imageIndex) === index));
 }
@@ -171,7 +171,7 @@ function init() {
   }
   $('#product-loading').hidden = true; $('#product-detail').hidden = false; $('#product-tabs').hidden = false;
   $('[data-product-crumb]').textContent = product.name; document.title = `${product.name} | ZIGVIN`;
-  const description = `${product.name} — ${product.shortDescription} | ZIGVIN Electronics Ghana`;
+  const description = `${product.name} - ${product.shortDescription} | ZIGVIN Electronics Ghana`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', description);
   document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);

@@ -1,12 +1,12 @@
 /* =================================================================
-   ZIGVIN MOBILE.CSS — Comprehensive mobile fixes (≤ 768 px)
+   ZIGVIN MOBILE.CSS - Comprehensive mobile fixes (≤ 768 px)
    Applied globally on top of all page-specific stylesheets.
    ================================================================= */
 
-/* ── 1. SHOP PAGE — collapsible sidebar filter on mobile ────────── */
+/* ── 1. SHOP PAGE - collapsible sidebar filter on mobile ────────── */
 @media (max-width: 700px) {
 
-  /* Filter toggle button — shown only on mobile */
+  /* Filter toggle button - shown only on mobile */
   .shop-filter-toggle {
     display: flex;
     align-items: center;
@@ -74,7 +74,7 @@
   }
 }
 
-/* ── 2. SHOP PAGE — 2-col grid on mobile ──────────────────────── */
+/* ── 2. SHOP PAGE - 2-col grid on mobile ──────────────────────── */
 @media (max-width: 480px) {
   .shop-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -94,7 +94,7 @@
   }
 }
 
-/* ── 3. PRODUCT PAGE — full-width gallery + sticky buy bar ──────── */
+/* ── 3. PRODUCT PAGE - full-width gallery + sticky buy bar ──────── */
 @media (max-width: 760px) {
 
   /* Gallery thumbs scroll horizontally */
@@ -163,7 +163,7 @@
   }
 }
 
-/* ── 4. PRODUCT PAGE — sticky "Add to Cart" bar on mobile ────────── */
+/* ── 4. PRODUCT PAGE - sticky "Add to Cart" bar on mobile ────────── */
 @media (max-width: 760px) {
   .product-sticky-bar {
     position: fixed;
@@ -203,7 +203,7 @@
   }
 }
 
-/* ── 5. HOMEPAGE — hero on small phones ──────────────────────────── */
+/* ── 5. HOMEPAGE - hero on small phones ──────────────────────────── */
 @media (max-width: 420px) {
   .hero {
     height: 620px;
@@ -301,7 +301,7 @@
   }
 }
 
-/* ── 6. HOMEPAGE — product cards horizontal scroll snap ──────────── */
+/* ── 6. HOMEPAGE - product cards horizontal scroll snap ──────────── */
 @media (max-width: 560px) {
   .products-scroll-row {
     display: flex;
@@ -330,7 +330,7 @@
   }
 }
 
-/* ── 7. HOMEPAGE — newsletter section on mobile ───────────────────── */
+/* ── 7. HOMEPAGE - newsletter section on mobile ───────────────────── */
 @media (max-width: 560px) {
   .newsletter-signup {
     flex-direction: column;
@@ -375,7 +375,7 @@
   }
 }
 
-/* ── 8. CART PAGE — sticky order summary on mobile ───────────────── */
+/* ── 8. CART PAGE - sticky order summary on mobile ───────────────── */
 @media (max-width: 760px) {
   .cart-layout {
     grid-template-columns: 1fr;
@@ -424,7 +424,7 @@
   }
 }
 
-/* ── 9. CHECKOUT PAGE — form & steps ─────────────────────────────── */
+/* ── 9. CHECKOUT PAGE - form & steps ─────────────────────────────── */
 @media (max-width: 620px) {
   .checkout-step .step-label {
     display: none;
@@ -479,7 +479,7 @@
   }
 }
 
-/* ── 11. FOOTER — mobile stacking ────────────────────────────────── */
+/* ── 11. FOOTER - mobile stacking ────────────────────────────────── */
 @media (max-width: 640px) {
   .footer-main {
     grid-template-columns: 1fr 1fr;
@@ -530,7 +530,7 @@
   }
 }
 
-/* ── 12. NAVBAR — search bar full-width on mobile ────────────────── */
+/* ── 12. NAVBAR - search bar full-width on mobile ────────────────── */
 @media (max-width: 767px) {
 
   /* Search bar fills a second row below logo+actions */
@@ -600,7 +600,7 @@
   }
 }
 
-/* ── 15. GENERAL — tap target minimum size (HCI) ─────────────────── */
+/* ── 15. GENERAL - tap target minimum size (HCI) ─────────────────── */
 @media (max-width: 768px) {
 
   /* Primary action controls keep at least 44px tap height without distorting circular icon/swatch buttons */
@@ -638,7 +638,7 @@
   }
 }
 
-/* ── 16. BRANDS SLIDESHOW — mobile already in home.css; reinforce ── */
+/* ── 16. BRANDS SLIDESHOW - mobile already in home.css; reinforce ── */
 @media (max-width: 480px) {
   .brand-logo-item {
     padding: 0 22px;

@@ -35,8 +35,8 @@ async function init() {
   const otherWayLink = document.querySelector('#pay-other-way-link');
   const successActionsEl = document.querySelector('#success-actions');
 
-  if (orderIdElement) orderIdElement.textContent = orderId || '—';
-  if (trackingElement) trackingElement.textContent = trackingNumber || '—';
+  if (orderIdElement) orderIdElement.textContent = orderId || '-';
+  if (trackingElement) trackingElement.textContent = trackingNumber || '-';
   if (estimatedElement) {
     estimatedElement.textContent = estimatedDelivery
       ? `Estimated delivery: ${estimatedDelivery}`
@@ -80,7 +80,7 @@ async function init() {
         if (verifyRes?.latePayment) {
           if (checkEl) checkEl.hidden = true;
           if (eyebrowEl) eyebrowEl.textContent = 'ZIGVIN / ADMIN REVIEW';
-          if (titleEl) titleEl.textContent = 'Payment Received — Review Needed';
+          if (titleEl) titleEl.textContent = 'Payment Received - Review Needed';
           if (copyEl) {
             copyEl.textContent = verifyRes.message || 'Your payment arrived after this order was cancelled. Our team has been alerted to reinstate your order or issue a refund.';
           }

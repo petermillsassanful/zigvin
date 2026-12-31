@@ -385,7 +385,7 @@ export function initCurrencySelector() {
       <button type="button" id="mobile-currency-btn" aria-haspopup="dialog">
         <span class="currency-trigger-flag">${meta.flag}</span>
         <span class="currency-trigger-code">${meta.code}</span>
-        — <span class="currency-trigger-name">${meta.name}</span>
+        - <span class="currency-trigger-name">${meta.name}</span>
         ${chevronSVG()}
       </button>
     `;

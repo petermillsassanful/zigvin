@@ -116,7 +116,7 @@ function updateUrl() {
 function renderFilters() {
   const filters = [];
   if (state.category !== 'all') filters.push(['category', categoryLabels[state.category], () => { state.category='all'; }]);
-  if (state.minPrice !== null || state.maxPrice !== null) filters.push(['price', `${state.minPrice === null ? 'GH₵ 0.00' : formatPrice(state.minPrice)} – ${state.maxPrice === null ? 'Any price' : formatPrice(state.maxPrice)}`, () => { state.minPrice=null; state.maxPrice=null; }]);
+  if (state.minPrice !== null || state.maxPrice !== null) filters.push(['price', `${state.minPrice === null ? 'GH₵ 0.00' : formatPrice(state.minPrice)} - ${state.maxPrice === null ? 'Any price' : formatPrice(state.maxPrice)}`, () => { state.minPrice=null; state.maxPrice=null; }]);
   state.brands.forEach((brand) => filters.push([`brand:${brand}`, brand, () => state.brands=state.brands.filter((item)=>item!==brand)]));
   if (state.minRating) filters.push(['rating', `${state.minRating} & up`, () => state.minRating=0]);
   if (state.inStock) filters.push(['stock', 'In stock', () => state.inStock=false]); if (state.onSale) filters.push(['sale', 'On sale', () => state.onSale=false]); if (state.isNew) filters.push(['new', 'New arrivals', () => state.isNew=false]);
@@ -206,7 +206,7 @@ function render() {
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', metaDescription);
   document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', document.title);
   document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', metaDescription);
-  byId('results-count').textContent=results.length?`Showing ${start+1}–${Math.min(start+pageSize,results.length)} of ${results.length} products`:'Showing 0 products';
+  byId('results-count').textContent=results.length?`Showing ${start+1}-${Math.min(start+pageSize,results.length)} of ${results.length} products`:'Showing 0 products';
   const grid=byId('product-grid');
   byId('shop-empty').hidden = true;
   grid.hidden = false;

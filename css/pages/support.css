@@ -136,7 +136,7 @@
 .help-card-icon svg{width:23px;height:23px;fill:none;stroke:var(--color-primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .contact-detail-icon svg{width:21px;height:21px;fill:none;stroke:var(--color-primary);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .contact-social>div{flex-wrap:wrap}.contact-social a{width:auto;min-width:44px;padding:0 12px;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600}
-.check-list li::before{content:'–';color:var(--color-text-muted);font-weight:400}.cross-list li::before{content:'–';color:var(--color-text-muted);font-weight:400}
+.check-list li::before{content:'-';color:var(--color-text-muted);font-weight:400}.cross-list li::before{content:'-';color:var(--color-text-muted);font-weight:400}
 .warranty-check-list li,.warranty-cross-list li{display:flex;align-items:flex-start;gap:10px;padding-left:0}.warranty-check-list li::before,.warranty-cross-list li::before{display:none}.warranty-check-list svg,.warranty-cross-list svg{width:16px;height:16px;flex:0 0 16px;margin-top:3px;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.warranty-check-list svg{stroke:#22C55E}.warranty-cross-list svg{stroke:#EF4444}
 .faq-icon{display:grid;width:24px;height:24px;flex:0 0 24px;place-items:center;color:currentColor;font-size:24px;font-weight:400;line-height:1;transition:none}.faq-item.open .faq-icon{transform:none}
 @media(max-width:900px){.contact-social a{min-width:44px;padding-inline:10px}}

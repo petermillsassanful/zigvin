@@ -1,7 +1,7 @@
 {
   "name": "ZIGVIN Electronics",
   "short_name": "ZIGVIN",
-  "description": "Premium electronics for every need — headphones, laptops, smartwatches and more.",
+  "description": "Premium electronics for every need - headphones, laptops, smartwatches and more.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

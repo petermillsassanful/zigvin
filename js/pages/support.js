@@ -56,11 +56,11 @@ function renderTrackingResult(order) {
       <div class="track-header">
         <div>
           <p class="track-label">Order ID</p>
-          <p class="track-value">${escapeHtml(order.orderId || '—')}</p>
+          <p class="track-value">${escapeHtml(order.orderId || '-')}</p>
         </div>
         <div>
           <p class="track-label">Tracking Number</p>
-          <p class="track-value">${escapeHtml(order.trackingNumber || '—')}</p>
+          <p class="track-value">${escapeHtml(order.trackingNumber || '-')}</p>
         </div>
         <div>
           <p class="track-label">Status</p>
@@ -68,7 +68,7 @@ function renderTrackingResult(order) {
         </div>
         <div>
           <p class="track-label">Estimated Delivery</p>
-          <p class="track-value track-delivery-date">${escapeHtml(order.estimatedDelivery || '5–7 business days')}</p>
+          <p class="track-value track-delivery-date">${escapeHtml(order.estimatedDelivery || '5-7 business days')}</p>
         </div>
       </div>
       
@@ -148,7 +148,7 @@ async function trackOrder(trackingNumber, email) {
       `;
     }
   } catch (err) {
-    // Server offline — try localStorage
+    // Server offline - try localStorage
     const orders = JSON.parse(
       localStorage.getItem('zigvin_orders') || '[]'
     );

@@ -37,12 +37,12 @@
   z-index: 0;
 }
 
-/* Slide 1 — light gray circle */
+/* Slide 1 - light gray circle */
 .hero-slide:nth-child(1) .hero-bg-circle {
   background: #E8E8E8;
 }
 
-/* Slide 2 — dark slide circle */
+/* Slide 2 - dark slide circle */
 .hero-slide:nth-child(2) .hero-bg-circle {
   width: 530px;
   height: 530px;
@@ -51,7 +51,7 @@
   box-shadow: 0 0 80px rgba(255, 255, 255, 0.03);
 }
 
-/* Slide 3 — red slide circle */
+/* Slide 3 - red slide circle */
 .hero-slide:nth-child(3) .hero-bg-circle {
   background: rgba(255, 255, 255, 0.09);
 }
@@ -64,7 +64,7 @@
   height: 460px;
   object-fit: contain;
   
-  /* CRITICAL: clip to circle — removes white corners */
+  /* CRITICAL: clip to circle - removes white corners */
   border-radius: 50%;
   
   /* Remove any white background bleeding */
@@ -81,7 +81,7 @@
   animation: heroFloat 3s ease-in-out infinite alternate;
 }
 
-/* Dark slide — multiply doesn't work on dark bg */
+/* Dark slide - multiply doesn't work on dark bg */
 /* Use different blend for dark slides */
 .hero-slide:nth-child(2) .hero-product-img {
   width: 480px;
@@ -322,7 +322,7 @@
 
 /* ============================================
    BRAND LOGO SLIDESHOW
-   Infinite auto-scroll — like telefonika.com
+   Infinite auto-scroll - like telefonika.com
    ============================================ */
 
 .brands-section {
@@ -343,14 +343,14 @@
   margin-bottom: var(--space-6);
 }
 
-/* Wrapper — clips the scrolling track */
+/* Wrapper - clips the scrolling track */
 .brands-track-wrapper {
   position: relative;
   overflow: hidden;
   width: 100%;
 }
 
-/* The moving track — holds two sets of logos */
+/* The moving track - holds two sets of logos */
 .brands-track {
   display: flex;
   width: max-content;
@@ -380,7 +380,7 @@
   flex-shrink: 0;
 }
 
-/* The logo image — original full brand colours */
+/* The logo image - original full brand colours */
 .brand-img {
   height: 36px;
   width: auto;
@@ -447,7 +447,7 @@
   }
 }
 
-/* Mobile — same behavior, slightly smaller logos */
+/* Mobile - same behavior, slightly smaller logos */
 @media (max-width: 768px) {
   .brand-logo-item {
     padding: 0 32px;
@@ -459,7 +459,7 @@
   .brands-fade {
     width: 60px;
   }
-  /* Faster on mobile — less screen space */
+  /* Faster on mobile - less screen space */
   .brands-track {
     animation-duration: 20s;
   }
