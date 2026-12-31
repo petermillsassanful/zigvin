@@ -74,9 +74,10 @@ function statusClass(status) {
 
 function renderOrders(filter = 'All') {
   const orders = readOrders();
+  const activeOrders = orders.filter((order) => String(order.status || '').toLowerCase() !== 'cancelled');
   $('#stat-orders').textContent = String(orders.length);
-  $('#stat-spent').textContent = formatPrice(orders.reduce((sum, order) => sum + (Number(order.total) || 0), 0));
-  $('#stat-items').textContent = String(orders.reduce((sum, order) => sum + itemCount(order), 0));
+  $('#stat-spent').textContent = formatPrice(activeOrders.reduce((sum, order) => sum + (Number(order.total) || 0), 0));
+  $('#stat-items').textContent = String(activeOrders.reduce((sum, order) => sum + itemCount(order), 0));
   const visible = filter === 'All' ? orders : orders.filter((order) => order.status === filter);
   const list = $('#account-orders-list');
 
