@@ -159,7 +159,7 @@ const products = [
       Connectivity: '5G, Wi-Fi 7, Bluetooth 5.3, USB-C',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68 (6m up to 30 minutes)',
-      'Operating System': 'iOS 18',
+      'Operating System': 'iOS 18, upgradeable to iOS 27',
       Build: 'Aerospace-grade aluminum frame, latest-gen Ceramic Shield, color-infused glass back'
     },
     variants: [
@@ -263,7 +263,7 @@ const products = [
       Connectivity: '5G, Wi-Fi 7, Bluetooth 5.3',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68 - 6m for 30 minutes',
-      'Operating System': 'iOS 18',
+      'Operating System': 'iOS 18, upgradeable to iOS 27',
       Build: 'Titanium frame, textured matte glass'
     },
     variants: [
@@ -444,7 +444,7 @@ const products = [
       Connectivity: '5G, Wi-Fi 6, Bluetooth 5.3, USB-C',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68',
-      'Operating System': 'iOS 17, upgradeable to iOS 18',
+      'Operating System': 'iOS 17, upgradeable to iOS 27',
       Build: 'Aluminum frame, color-infused glass'
     },
     variants: [
@@ -495,7 +495,7 @@ const products = [
       'Water Resistance': 'IP68',
       'Crash Detection': 'Yes',
       'Emergency SOS': 'Via satellite',
-      'Operating System': 'iOS 16, upgradeable to iOS 18',
+      'Operating System': 'iOS 16, upgradeable to iOS 27',
       Build: 'Aerospace-grade aluminum, glass back'
     },
     variants: [
@@ -729,7 +729,7 @@ const products = [
       Connectivity: '5G, Wi-Fi 6E, Bluetooth 5.3, USB-C 3.0',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68',
-      'Operating System': 'iOS 17, upgradeable to iOS 18',
+      'Operating System': 'iOS 17, upgradeable to iOS 27',
       Build: 'Titanium frame, textured matte glass back'
     },
     variants: [
@@ -781,7 +781,7 @@ const products = [
       Connectivity: '5G, Wi-Fi 6, Bluetooth 5.3',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68',
-      'Operating System': 'iOS 16, upgradeable to iOS 18',
+      'Operating System': 'iOS 16, upgradeable to iOS 27',
       Build: 'Surgical-grade stainless steel, textured matte glass'
     },
     variants: [
@@ -830,7 +830,7 @@ const products = [
       Connectivity: '5G, Wi-Fi 6, Bluetooth 5.0',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68',
-      'Operating System': 'iOS 15, upgradeable to iOS 18',
+      'Operating System': 'iOS 15, upgradeable to iOS 27',
       Build: 'Stainless steel frame, ceramic shield front'
     },
     variants: [
@@ -879,7 +879,7 @@ const products = [
       Connectivity: '5G, Wi-Fi 6, Bluetooth 5.0',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68',
-      'Operating System': 'iOS 15, upgradeable to iOS 18',
+      'Operating System': 'iOS 15, upgradeable to iOS 27',
       Build: 'Stainless steel frame, textured matte glass'
     },
     variants: [
@@ -926,7 +926,7 @@ const products = [
       Connectivity: '5G, Wi-Fi 6, Bluetooth 5.0',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68',
-      'Operating System': 'iOS 15, upgradeable to iOS 18',
+      'Operating System': 'iOS 15, upgradeable to iOS 27',
       Build: 'Aluminum frame, glass back'
     },
     variants: [
@@ -976,7 +976,7 @@ const products = [
       Connectivity: '5G, Wi-Fi 6, Bluetooth 5.0',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68',
-      'Operating System': 'iOS 14, upgradeable to iOS 18',
+      'Operating System': 'iOS 14, upgradeable to iOS 27',
       Build: 'Stainless steel frame, textured matte glass'
     },
     variants: [
@@ -1024,7 +1024,7 @@ const products = [
       Connectivity: '5G, Wi-Fi 6, Bluetooth 5.0',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68',
-      'Operating System': 'iOS 14, upgradeable to iOS 18',
+      'Operating System': 'iOS 14, upgradeable to iOS 27',
       Build: 'Aluminum frame, glass back'
     },
     variants: [
@@ -1077,7 +1077,7 @@ const products = [
       Connectivity: '4G LTE, Wi-Fi 6, Bluetooth 5.0',
       'Face ID': 'Yes',
       'Water Resistance': 'IP68',
-      'Operating System': 'iOS 13, upgradeable to iOS 18',
+      'Operating System': 'iOS 13, upgradeable to iOS 27',
       Build: 'Aluminum and glass design'
     },
     variants: [
