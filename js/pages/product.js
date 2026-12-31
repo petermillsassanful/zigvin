@@ -179,7 +179,9 @@ function init() {
   document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', `product.html?id=${encodeURIComponent(product.id)}`);
   $('[data-product-brand]').textContent = product.brand; $('[data-product-brand]').href = `shop.html?brand=${encodeURIComponent(product.brand)}`;
-  $('[data-product-name]').textContent = product.name; $('[data-product-rating]').innerHTML = getStarRating(product.rating) + `<strong>${product.rating.toFixed(1)}</strong>`; $('[data-product-review-count]').textContent = `(${product.reviewCount.toLocaleString()} reviews)`;
+  $('[data-product-name]').textContent = product.name;
+  $('[data-product-rating]').innerHTML = getStarRating(0) + '<strong>0.0</strong>';
+  $('[data-product-review-count]').textContent = '(0 reviews)';
   let availableStock = product.stock > 0 ? Math.min(10, product.stock) : 0;
   const stockEl = $('[data-stock-status]');
   const qty = $('#product-quantity');
@@ -289,10 +291,12 @@ function init() {
     return [[5, Math.round(counts[0] / total * 100)], [4, Math.round(counts[1] / total * 100)], [3, Math.round(counts[2] / total * 100)], [2, Math.round(counts[3] / total * 100)], [1, Math.round(counts[4] / total * 100)]];
   }
   function renderReviewsList(reviews, avg, count) {
-    const displayAvg = count ? avg : product.rating;
-    const displayCount = count || product.reviewCount || 0;
-    const breakdown = reviews.length ? calcBreakdown(reviews) : [[5, 78], [4, 15], [3, 5], [2, 1], [1, 1]];
-    $('[data-review-summary]').innerHTML = `<strong>${Number(displayAvg).toFixed(1)}</strong>${getStarRating(displayAvg)}<span>Based on ${displayCount.toLocaleString()} review${displayCount !== 1 ? 's' : ''}</span><div class="rating-breakdown">${breakdown.map(([star, pct]) => `<div>${star} <span><i style="width:${pct}%"></i></span> ${pct}%</div>`).join('')}</div>`;
+    const displayCount = Number(count) || 0;
+    const displayAvg = displayCount ? Number(avg) || 0 : 0;
+    const breakdown = reviews.length ? calcBreakdown(reviews) : [[5, 0], [4, 0], [3, 0], [2, 0], [1, 0]];
+    $('[data-product-rating]').innerHTML = getStarRating(displayAvg) + `<strong>${displayAvg.toFixed(1)}</strong>`;
+    $('[data-product-review-count]').textContent = `(${displayCount.toLocaleString()} review${displayCount !== 1 ? 's' : ''})`;
+    $('[data-review-summary]').innerHTML = `<strong>${displayAvg.toFixed(1)}</strong>${getStarRating(displayAvg)}<span>Based on ${displayCount.toLocaleString()} review${displayCount !== 1 ? 's' : ''}</span><div class="rating-breakdown">${breakdown.map(([star, pct]) => `<div>${star} <span><i style="width:${pct}%"></i></span> ${pct}%</div>`).join('')}</div>`;
     if (!reviews.length) {
       $('[data-sample-reviews]').innerHTML = '<div class="reviews-empty"><p>No reviews yet. Be the first to share your thoughts.</p></div>';
     } else {
