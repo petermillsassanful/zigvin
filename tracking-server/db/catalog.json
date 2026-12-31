@@ -1211,6 +1211,13 @@
     "stock": 30,
     "variants": [
       {
+        "id": "teal",
+        "type": "color",
+        "label": "Green (Teal)",
+        "priceModifier": 0,
+        "available": true
+      },
+      {
         "id": "black",
         "type": "color",
         "label": "Black",
@@ -1225,9 +1232,9 @@
         "available": true
       },
       {
-        "id": "teal",
+        "id": "purple",
         "type": "color",
-        "label": "Teal / Green",
+        "label": "Purple",
         "priceModifier": 0,
         "available": true
       },
@@ -1239,14 +1246,7 @@
         "available": true
       },
       {
-        "id": "purple",
-        "type": "color",
-        "label": "Purple",
-        "priceModifier": 0,
-        "available": true
-      },
-      {
-        "id": "product-red",
+        "id": "red",
         "type": "color",
         "label": "Product Red",
         "priceModifier": 0,

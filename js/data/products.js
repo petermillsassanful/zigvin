@@ -270,7 +270,7 @@ const products = [
       { id: 'black-titanium', label: 'Black Titanium', type: 'color', available: true, priceModifier: 0 },
       { id: 'white-titanium', label: 'White Titanium', type: 'color', available: true, priceModifier: 0 },
       { id: 'natural-titanium', label: 'Natural Titanium', type: 'color', available: true, priceModifier: 0 },
-      { id: 'desert-titanium', label: 'Desert Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: 'desert-titanium', label: 'Desert Titanium', type: 'color', available: true, priceModifier: 0, image: 'assets/products/iphones/Apple iPhone 16 Pro 256 GB_.jpeg' },
       { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
       { id: '256gb', label: '256GB', type: 'storage', available: true, priceModifier: 300 },
       { id: '512gb', label: '512GB', type: 'storage', available: false, priceModifier: 0 },
@@ -452,7 +452,7 @@ const products = [
       { id: 'yellow', label: 'Yellow', type: 'color', available: true, priceModifier: 0 },
       { id: 'green', label: 'Green', type: 'color', available: true, priceModifier: 0 },
       { id: 'pink', label: 'Pink', type: 'color', available: true, priceModifier: 0 },
-      { id: 'blue', label: 'Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'blue', label: 'Blue', type: 'color', available: true, priceModifier: 0, image: 'assets/products/iphones/Apple iPhone 15 (256 GB) - Blue.jpeg' },
       { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
       { id: '256gb', label: '256GB', type: 'storage', available: false, priceModifier: 0 },
       { id: '512gb', label: '512GB', type: 'storage', available: false, priceModifier: 0 }
@@ -733,7 +733,7 @@ const products = [
       Build: 'Titanium frame, textured matte glass back'
     },
     variants: [
-      { id: 'black-titanium', label: 'Black Titanium', type: 'color', available: true, priceModifier: 0 },
+      { id: 'black-titanium', label: 'Black Titanium', type: 'color', available: true, priceModifier: 0, image: 'assets/products/iphones/Apple iPhone 15 Pro Max (256 GB) - Black Titanium.jpeg' },
       { id: 'white-titanium', label: 'White Titanium', type: 'color', available: true, priceModifier: 0 },
       { id: 'natural-titanium', label: 'Natural Titanium', type: 'color', available: true, priceModifier: 0 },
       { id: 'blue', label: 'Blue Titanium', type: 'color', available: true, priceModifier: 0 },
@@ -834,7 +834,7 @@ const products = [
       Build: 'Stainless steel frame, ceramic shield front'
     },
     variants: [
-      { id: 'sierra-blue', label: 'Sierra Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'sierra-blue', label: 'Sierra Blue', type: 'color', available: true, priceModifier: 0, image: 'assets/products/iphones/iPhone 13 Pro Max - Starter Pack - Blue _ 128GB _ Excellent.jpeg' },
       { id: 'graphite', label: 'Graphite', type: 'color', available: true, priceModifier: 0 },
       { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
       { id: 'gold', label: 'Gold', type: 'color', available: true, priceModifier: 0 },
@@ -883,7 +883,7 @@ const products = [
       Build: 'Stainless steel frame, textured matte glass'
     },
     variants: [
-      { id: 'sierra-blue', label: 'Sierra Blue', type: 'color', available: true, priceModifier: 0 },
+      { id: 'sierra-blue', label: 'Sierra Blue', type: 'color', available: true, priceModifier: 0, image: 'assets/products/iphones/iPhone 13 Pro, Sierra Blue, 128gb.jpeg' },
       { id: 'graphite', label: 'Graphite', type: 'color', available: true, priceModifier: 0 },
       { id: 'silver', label: 'Silver', type: 'color', available: true, priceModifier: 0 },
       { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 0 },
@@ -1028,7 +1028,7 @@ const products = [
       Build: 'Aluminum frame, glass back'
     },
     variants: [
-      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0, image: 'assets/products/iphones/iPhone 12 - Like New - The iOutlet - Ireland.jpeg' },
       { id: 'white', label: 'White', type: 'color', available: true, priceModifier: 0 },
       { id: 'blue', label: 'Blue', type: 'color', available: true, priceModifier: 0 },
       { id: 'green', label: 'Green', type: 'color', available: true, priceModifier: 0 },
@@ -1081,12 +1081,12 @@ const products = [
       Build: 'Aluminum and glass design'
     },
     variants: [
-      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0 },
+      { id: 'teal', label: 'Green (Teal)', type: 'color', available: true, priceModifier: 0, image: 'assets/products/iphones/256GB iPhone 11 Teal.jpeg' },
+      { id: 'black', label: 'Black', type: 'color', available: true, priceModifier: 0, image: 'assets/products/iphones/pple iPhone 11 (64 GB).jpeg' },
       { id: 'white', label: 'White', type: 'color', available: true, priceModifier: 0 },
-      { id: 'teal', label: 'Teal / Green', type: 'color', available: true, priceModifier: 0 },
-      { id: 'yellow', label: 'Yellow', type: 'color', available: true, priceModifier: 0 },
       { id: 'purple', label: 'Purple', type: 'color', available: true, priceModifier: 0 },
-      { id: 'product-red', label: 'Product Red', type: 'color', available: true, priceModifier: 0 },
+      { id: 'yellow', label: 'Yellow', type: 'color', available: true, priceModifier: 0 },
+      { id: 'red', label: 'Product Red', type: 'color', available: true, priceModifier: 0 },
       { id: '64gb', label: '64GB', type: 'storage', available: true, priceModifier: 0 },
       { id: '128gb', label: '128GB', type: 'storage', available: true, priceModifier: 200 },
       { id: '256gb', label: '256GB', type: 'storage', available: false, priceModifier: 0 }
