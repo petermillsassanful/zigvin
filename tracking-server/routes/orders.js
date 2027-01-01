@@ -18,6 +18,7 @@ const { restoreOrderStock, cancelUnpaidOrderAndRestock, expireStaleHolds } = req
 const { getProvider, getProviderForMethod, isPaystackMethod, getEnabledPaymentMethods, getHoldHours } = require('../utils/payments');
 const { getPaystackHoldMinutes } = require('../utils/payments/paystack');
 const { onPaymentConfirmed } = require('../utils/payment-events');
+const { notifyTelegramOrderPlaced } = require('../utils/telegram');
 const renderOrderConfirmationEmail = require('../emails/order-confirmation');
 const renderOrderStatusEmail = require('../emails/order-status');
 const {
@@ -488,6 +489,16 @@ router.post('/', async (req, res, next) => {
     } catch (smsErr) {
       console.warn('Order confirmation SMS skipped:', smsErr.message);
     }
+
+    notifyTelegramOrderPlaced({
+      orderNumber,
+      trackingNumber,
+      customerName: data.customerName,
+      shippingAddress: data.shippingAddress,
+      items: resolvedItems,
+      total: serverTotal,
+      paymentMethod
+    });
 
     return res.status(201).json({
       success: true,

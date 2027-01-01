@@ -1756,6 +1756,78 @@ async function main() {
         else process.env.MAIL_REPLY_TO = prevReplyTo;
       }
     });
+
+    await check('57. Analytics events record to SQLite and Telegram digest + alerts send over HTTPS without breaking orders', async () => {
+      const { getDb } = require('../db');
+      const { sendTelegramMessage, buildTrafficDigest, notifyTelegramOrderPlaced } = require('../utils/telegram');
+      const db = getDb();
+      const sinceIso = new Date(Date.now() - 60000).toISOString();
+
+      const ev1 = await fetch(`${base}/api/analytics/event`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          visitorId: 'smoke-visitor-1',
+          eventType: 'page_view',
+          page: 'shop'
+        })
+      });
+      assert(ev1.status === 200, `Expected 200 from analytics/event, got ${ev1.status}`);
+
+      const ev2 = await fetch(`${base}/api/analytics/event`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          visitorId: 'smoke-visitor-1',
+          eventType: 'search',
+          page: 'shop',
+          searchQuery: 'iphone 16'
+        })
+      });
+      assert(ev2.status === 200, `Expected 200 from analytics/event search, got ${ev2.status}`);
+
+      const untilIso = new Date(Date.now() + 60000).toISOString();
+      const digest = buildTrafficDigest(db, sinceIso, untilIso);
+      assert(digest && digest.includes('ZIGVIN Activity Summary') && digest.includes('iphone 16'), `Unexpected digest: ${digest}`);
+
+      const prevToken = process.env.TELEGRAM_BOT_TOKEN;
+      const prevChat = process.env.TELEGRAM_CHAT_ID;
+      const origFetch = global.fetch;
+      const tgMessages = [];
+
+      global.fetch = async (url, opts = {}) => {
+        if (String(url).includes('api.telegram.org/bot')) {
+          tgMessages.push({ url: String(url), body: JSON.parse(opts.body) });
+          return { ok: true, status: 200, json: async () => ({ ok: true }) };
+        }
+        return origFetch(url, opts);
+      };
+
+      try {
+        process.env.TELEGRAM_BOT_TOKEN = '123456:SMOKE_DUMMY_TOKEN';
+        process.env.TELEGRAM_CHAT_ID = '99887766';
+        const res = await sendTelegramMessage(digest);
+        assert(res.ok === true, `Expected Telegram send ok, got ${JSON.stringify(res)}`);
+        notifyTelegramOrderPlaced({
+          orderNumber: '#ZGV-TG1',
+          trackingNumber: 'ZGV-20270101-TG1',
+          customerName: 'TG Buyer',
+          total: 2500,
+          paymentMethod: 'paystack',
+          items: [{ quantity: 1 }],
+          shippingAddress: { region: 'Greater Accra' }
+        });
+        await new Promise((r) => setTimeout(r, 20));
+        assert(tgMessages.length === 2, `Expected 2 Telegram messages, got ${tgMessages.length}`);
+        assert(tgMessages[0].body.chat_id === '99887766', 'Chat ID mismatch');
+      } finally {
+        global.fetch = origFetch;
+        if (prevToken === undefined) delete process.env.TELEGRAM_BOT_TOKEN;
+        else process.env.TELEGRAM_BOT_TOKEN = prevToken;
+        if (prevChat === undefined) delete process.env.TELEGRAM_CHAT_ID;
+        else process.env.TELEGRAM_CHAT_ID = prevChat;
+      }
+    });
   } finally {
     await new Promise((resolve) => server.close(resolve));
     closeDb();

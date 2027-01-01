@@ -4,6 +4,7 @@ const bcrypt = require('bcryptjs');
 const { rateLimit } = require('express-rate-limit');
 const { z } = require('zod');
 const { getDb } = require('../db');
+const { notifyTelegramUserRegistered } = require('../utils/telegram');
 const {
   formatUser,
   setAuthCookie,
@@ -142,10 +143,12 @@ router.post('/register', authLimiter, async (req, res, next) => {
        FROM users WHERE id = ?`
     ).get(userId);
 
+    const formattedUser = formatUser(userRow);
     setAuthCookie(res, userRow);
+    notifyTelegramUserRegistered(formattedUser);
     return res.status(201).json({
       success: true,
-      user: formatUser(userRow)
+      user: formattedUser
     });
   } catch (err) {
     next(err);

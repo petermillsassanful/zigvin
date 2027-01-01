@@ -6,6 +6,7 @@ const { getProvider } = require('../utils/payments');
 const { getPaystackHoldMinutes } = require('../utils/payments/paystack');
 const { cancelUnpaidOrderAndRestock } = require('../utils/holds');
 const { onPaymentConfirmed, alertAdminLatePayment } = require('../utils/payment-events');
+const { notifyTelegramPaymentFailed } = require('../utils/telegram');
 const { formatOrderResponse } = require('../utils/order-helpers');
 
 const router = express.Router();
@@ -90,6 +91,7 @@ router.get('/paystack/verify', async (req, res, next) => {
           description: `Paystack payment failed${gatewayResponse ? ` (${gatewayResponse})` : ''} and the order was cancelled.`
         });
       }
+      notifyTelegramPaymentFailed(orderRow?.order_number || reference, gatewayResponse);
       return res.status(400).json({
         success: false,
         status: 'failed',

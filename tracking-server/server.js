@@ -8,6 +8,7 @@ const cookieParser = require('cookie-parser');
 const { initDb, getDb, checkpointAndCloseDb } = require('./db');
 const { validateMailConfig } = require('./utils/mailer');
 const { validateSmsConfig, startDailySmsScheduler } = require('./utils/sms');
+const { startTelegramDigestScheduler } = require('./utils/telegram');
 const { expireStaleHolds } = require('./utils/holds');
 const { expireStalePaystackHolds } = require('./utils/paystack-holds');
 const authRoutes = require('./routes/auth');
@@ -22,6 +23,7 @@ const configRoutes = require('./routes/config');
 const smsRoutes = require('./routes/sms');
 const { router: paymentRoutes, handlePaystackWebhook } = require('./routes/payments');
 const adminRoutes = require('./routes/admin');
+const analyticsRoutes = require('./routes/analytics');
 
 function validateStartupEnv() {
   if (process.env.NODE_ENV === 'production') {
@@ -95,6 +97,7 @@ function createApp(options = {}) {
   app.use('/api/sms', smsRoutes);
   app.use('/api/payments', paymentRoutes);
   app.use('/api/admin', adminRoutes);
+  app.use('/api/analytics', analyticsRoutes);
 
   app.use((req, res) => {
     res.status(404).json({
@@ -149,6 +152,7 @@ if (require.main === module) {
   holdExpiryTimer.unref();
 
   const dailySmsTimer = startDailySmsScheduler(getDb());
+  const telegramDigestTimer = startTelegramDigestScheduler(getDb());
 
   const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`ZIGVIN API server listening on 0.0.0.0:${PORT}`);
@@ -161,6 +165,7 @@ if (require.main === module) {
     console.log(`Received ${signal}. Stopping timers and closing database...`);
     clearInterval(holdExpiryTimer);
     if (dailySmsTimer) clearInterval(dailySmsTimer);
+    if (telegramDigestTimer) clearInterval(telegramDigestTimer);
 
     const forceTimer = setTimeout(() => {
       checkpointAndCloseDb();

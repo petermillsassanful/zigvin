@@ -2,6 +2,7 @@ import { runPageInit } from '../core/page-safety.js';
 import ZigvinStore, { getStorageItem, removeStorageItem, setStorageItem } from '../core/store.js';
 import { apiPost } from '../core/api.js';
 import { showToast } from '../components/toast.js';
+import { initCookieConsent } from '../components/cookie-consent.js';
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -460,6 +461,7 @@ function init() {
   initPasswordToggles();
   initForgotPassword();
   initResetPassword();
+  initCookieConsent();
 }
 
 runPageInit('auth', init);

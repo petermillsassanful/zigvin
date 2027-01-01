@@ -234,6 +234,17 @@ CREATE TABLE IF NOT EXISTS sms_campaigns (
   completed_at TEXT NULL
 );
 
+CREATE TABLE IF NOT EXISTS analytics_events (
+  id TEXT PRIMARY KEY,
+  visitor_id TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  page TEXT NULL,
+  product_id TEXT NULL,
+  search_query TEXT NULL,
+  meta_json TEXT NULL,
+  created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 CREATE INDEX IF NOT EXISTS idx_orders_user_id ON orders(user_id);
 CREATE INDEX IF NOT EXISTS idx_orders_tracking_number ON orders(tracking_number);
@@ -248,6 +259,7 @@ CREATE INDEX IF NOT EXISTS idx_stock_movements_order ON stock_movements(order_id
 CREATE INDEX IF NOT EXISTS idx_delivery_zones_region_city ON delivery_zones(region, city);
 CREATE INDEX IF NOT EXISTS idx_promo_redemptions_code_email ON promo_redemptions(code, email);
 CREATE INDEX IF NOT EXISTS idx_payments_order_id ON payments(order_id);
+CREATE INDEX IF NOT EXISTS idx_analytics_events_created_at ON analytics_events(created_at);
 CREATE INDEX IF NOT EXISTS idx_payments_reference ON payments(reference);
 CREATE INDEX IF NOT EXISTS idx_admin_log_order_id ON admin_log(order_id);
 CREATE INDEX IF NOT EXISTS idx_sms_subscribers_phone ON sms_subscribers(phone);

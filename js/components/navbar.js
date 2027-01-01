@@ -6,6 +6,7 @@ import { initCartDrawer } from './cart-drawer.js';
 import { initQuickViewModal } from './modal.js';
 import { showToast } from './toast.js';
 import { initCurrencySelector } from './currency-selector.js';
+import { initCookieConsent } from './cookie-consent.js';
 
 const initNavbar = () => {
   const header = document.querySelector('#site-header');
@@ -262,6 +263,7 @@ const initNavbar = () => {
   initSearch();
   initCartDrawer();
   initQuickViewModal();
+  initCookieConsent();
 };
 
 if (document.readyState === 'loading') {

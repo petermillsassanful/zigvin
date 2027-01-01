@@ -1,7 +1,9 @@
 const { sendMail } = require('./mailer');
+const { notifyTelegramPaymentConfirmed } = require('./telegram');
 
 function onPaymentConfirmed(order) {
   console.log(`[payment-events] Payment confirmed for order ${order.orderNumber} (${order.trackingNumber})`);
+  notifyTelegramPaymentConfirmed(order);
 }
 
 async function alertAdminLatePayment(order, payment) {

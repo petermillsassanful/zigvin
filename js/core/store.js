@@ -1,4 +1,5 @@
 import { apiGet, apiPost } from './api.js';
+import { trackAnalyticsEvent } from './analytics.js';
 
 const readArray = (key) => {
   try {
@@ -51,14 +52,18 @@ const ZigvinStore = (() => {
     const item = cart.find((entry) => entry.id === product.id && sameVariant(entry.variant, variant));
     if (item) item.quantity += Math.max(1, Number(quantity) || 1);
     else cart.push({ ...product, quantity: Math.max(1, Number(quantity) || 1), variant });
-    saveCart(cart); return cart;
+    saveCart(cart);
+    trackAnalyticsEvent('add_to_cart', { productId: product.id, meta: { qty, variant: variant || '' } });
+    return cart;
   };
   const removeFromCart = (id, variant = '') => saveCart(getCart().filter((item) => !(item.id === id && sameVariant(item.variant, variant))));
   const updateQuantity = (id, variant = '', quantity = 1) => {
     const next = Number(quantity);
     const cart = getCart().flatMap((item) => item.id === id && sameVariant(item.variant, variant)
       ? (next > 0 ? [{ ...item, quantity: Math.floor(next) }] : []) : [item]);
-    saveCart(cart); return cart;
+    saveCart(cart);
+    trackAnalyticsEvent('add_to_cart', { productId: product.id, meta: { qty, variant: variant || '' } });
+    return cart;
   };
   const clearCart = () => saveCart([]);
   const getCartCount = () => getCart().reduce((count, item) => count + (Number(item.quantity) || 0), 0);
