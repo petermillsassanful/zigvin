@@ -261,12 +261,35 @@ function init() {
     ZigvinStore.addToCart({ ...product, price: currentPrice, stock: availableStock }, quantity, selectedVariant());
     return true;
   };
+  const addConfirmation = (() => {
+    const actions = addBtn?.closest('.product-actions');
+    if (!actions) return null;
+    const note = document.createElement('p');
+    note.className = 'product-added-note';
+    note.setAttribute('aria-live', 'polite');
+    note.hidden = true;
+    note.style.cssText = 'margin:10px 0 0;padding:10px 14px;border-radius:8px;background:rgba(34,197,94,.12);color:#15803d;font-size:13px;font-weight:600;display:none;align-items:center;justify-content:space-between;gap:10px;';
+    actions.insertAdjacentElement('afterend', note);
+    return note;
+  })();
+
+  let addedNoteTimer = null;
   addBtn.addEventListener('click', (event) => {
     if (!add()) return;
     const button = event.currentTarget;
     button.textContent = 'Added to cart';
     button.classList.add('btn-added');
-    showToast('Added to cart', 'success');
+    showToast(`Added ${product.name} to cart`, 'success');
+    if (addConfirmation) {
+      addConfirmation.innerHTML = `<span>Added to your cart.</span><a href="cart.html" style="color:inherit;text-decoration:underline;font-weight:700;">View Cart</a>`;
+      addConfirmation.hidden = false;
+      addConfirmation.style.display = 'flex';
+      clearTimeout(addedNoteTimer);
+      addedNoteTimer = window.setTimeout(() => {
+        addConfirmation.hidden = true;
+        addConfirmation.style.display = 'none';
+      }, 4000);
+    }
     window.setTimeout(() => {
       if (!button.disabled) {
         button.textContent = 'Add to Cart';
@@ -275,7 +298,7 @@ function init() {
     }, 2000);
   });
   buyBtn.addEventListener('click', () => {
-    if (add()) location.href = 'cart.html';
+    if (add()) location.href = 'checkout.html';
   });
   const wish = $('[data-product-wishlist]'); const updateWish = () => { const saved = ZigvinStore.isInWishlist(product.id); wish.classList.toggle('is-saved', saved); wish.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" style="width:18px!important;height:18px!important;min-width:18px!important;max-width:18px!important;display:inline-block!important;vertical-align:middle!important;" aria-hidden="true"><path d="M20.8 8.8c0 5.4-8.8 11-8.8 11s-8.8-5.6-8.8-11a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z"/></svg><span>${saved ? 'Saved to Wishlist' : 'Add to Wishlist'}</span>`; }; updateWish(); wish.addEventListener('click', () => { ZigvinStore.toggleWishlist(product); wish.classList.remove('heart-pop'); void wish.offsetWidth; wish.classList.add('heart-pop'); updateWish(); showToast(ZigvinStore.isInWishlist(product.id) ? 'Saved to your wishlist.' : 'Removed from your wishlist.', 'success'); });
   $('[data-panel="description"]').textContent = product.description;

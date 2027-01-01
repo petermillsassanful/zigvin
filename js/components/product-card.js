@@ -142,7 +142,7 @@ export function initProductActions(root = document) {
     const cached = stockCache.get(product.id);
     if (cached && (cached.status === 'out_of_stock' || cached.stock <= 0)) return;
     ZigvinStore.addToCart(product, 1, '');
-    showToast('Added to cart', 'success');
+    showToast(`Added ${product.name} to cart`, 'success');
     button.classList.add('btn-added');
     button.textContent = 'Added to cart';
     window.setTimeout(() => {
