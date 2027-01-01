@@ -13,11 +13,11 @@ function saveConsent(choice) {
 }
 
 function injectStyles() {
-  if (document.getElementById('zigvin-cookie-banner-style')) return;
+  if (document.getElementById('zgv-consent-style')) return;
   const style = document.createElement('style');
-  style.id = 'zigvin-cookie-banner-style';
+  style.id = 'zgv-consent-style';
   style.textContent = `
-    .zigvin-cookie-banner {
+    .zgv-consent-bar {
       position: fixed;
       left: 16px;
       right: 16px;
@@ -38,11 +38,11 @@ function injectStyles() {
       font-size: 13px;
       line-height: 1.5;
     }
-    .zigvin-cookie-copy { flex: 1 1 320px; }
-    .zigvin-cookie-copy strong { display: block; font-size: 14px; margin-bottom: 4px; color: #fff; }
-    .zigvin-cookie-copy a { color: #ff6b78; text-decoration: underline; }
-    .zigvin-cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .zigvin-cookie-btn {
+    .zgv-consent-copy { flex: 1 1 320px; }
+    .zgv-consent-copy strong { display: block; font-size: 14px; margin-bottom: 4px; color: #fff; }
+    .zgv-consent-copy a { color: #ff6b78; text-decoration: underline; }
+    .zgv-consent-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .zgv-consent-btn {
       padding: 9px 15px;
       border-radius: 999px;
       font-size: 12px;
@@ -52,14 +52,14 @@ function injectStyles() {
       background: transparent;
       color: #fff;
     }
-    .zigvin-cookie-btn--accept {
+    .zgv-consent-btn--accept {
       background: #e8192c;
       border-color: #e8192c;
     }
     @media (max-width: 600px) {
-      .zigvin-cookie-banner { left: 10px; right: 10px; bottom: 10px; padding: 15px; }
-      .zigvin-cookie-actions { width: 100%; }
-      .zigvin-cookie-btn { flex: 1; text-align: center; }
+      .zgv-consent-bar { left: 10px; right: 10px; bottom: 10px; padding: 15px; }
+      .zgv-consent-actions { width: 100%; }
+      .zgv-consent-btn { flex: 1; text-align: center; }
     }
   `;
   document.head.appendChild(style);
@@ -74,29 +74,29 @@ export function initCookieConsent() {
   if (existing === 'essential') {
     return;
   }
-  if (document.getElementById('zigvin-cookie-banner')) return;
+  if (document.getElementById('zgv-consent-bar')) return;
 
   injectStyles();
 
   const banner = document.createElement('aside');
-  banner.id = 'zigvin-cookie-banner';
-  banner.className = 'zigvin-cookie-banner';
-  banner.setAttribute('aria-label', 'Cookie consent');
+  banner.id = 'zgv-consent-bar';
+  banner.className = 'zgv-consent-bar';
+  banner.setAttribute('aria-label', 'Site preferences');
   banner.innerHTML = `
-    <div class="zigvin-cookie-copy">
+    <div class="zgv-consent-copy">
       <strong>Cookies on ZIGVIN</strong>
       We use essential cookies for your cart and account, and optional analytics cookies to understand what shoppers view and search so we can improve the store.
       <a href="cookies.html">Cookie Policy</a>
     </div>
-    <div class="zigvin-cookie-actions">
-      <button type="button" class="zigvin-cookie-btn" data-cookie-choice="essential">Essential Only</button>
-      <button type="button" class="zigvin-cookie-btn zigvin-cookie-btn--accept" data-cookie-choice="all">Accept All</button>
+    <div class="zgv-consent-actions">
+      <button type="button" class="zgv-consent-btn" data-consent-choice="essential">Essential Only</button>
+      <button type="button" class="zgv-consent-btn zgv-consent-btn--accept" data-consent-choice="all">Accept All</button>
     </div>
   `;
 
-  banner.querySelectorAll('[data-cookie-choice]').forEach((btn) => {
+  banner.querySelectorAll('[data-consent-choice]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const choice = btn.dataset.cookieChoice;
+      const choice = btn.dataset.consentChoice;
       saveConsent(choice);
       banner.remove();
       if (choice === 'all') {
