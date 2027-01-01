@@ -53,7 +53,7 @@ const ZigvinStore = (() => {
     if (item) item.quantity += Math.max(1, Number(quantity) || 1);
     else cart.push({ ...product, quantity: Math.max(1, Number(quantity) || 1), variant });
     saveCart(cart);
-    trackAnalyticsEvent('add_to_cart', { productId: product.id, meta: { qty, variant: variant || '' } });
+    trackAnalyticsEvent('add_to_cart', { productId: product.id, meta: { qty: Math.max(1, Number(quantity) || 1), variant: variant || '' } });
     return cart;
   };
   const removeFromCart = (id, variant = '') => saveCart(getCart().filter((item) => !(item.id === id && sameVariant(item.variant, variant))));
@@ -62,7 +62,6 @@ const ZigvinStore = (() => {
     const cart = getCart().flatMap((item) => item.id === id && sameVariant(item.variant, variant)
       ? (next > 0 ? [{ ...item, quantity: Math.floor(next) }] : []) : [item]);
     saveCart(cart);
-    trackAnalyticsEvent('add_to_cart', { productId: product.id, meta: { qty, variant: variant || '' } });
     return cart;
   };
   const clearCart = () => saveCart([]);
