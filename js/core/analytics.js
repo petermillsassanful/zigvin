@@ -12,7 +12,7 @@ export function getCookieConsent() {
 }
 
 export function hasAnalyticsConsent() {
-  return getCookieConsent() === 'all';
+  return getCookieConsent() !== 'essential';
 }
 
 function getVisitorId() {

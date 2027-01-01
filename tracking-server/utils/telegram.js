@@ -160,6 +160,8 @@ function startTelegramDigestScheduler(db) {
 
   const minutes = getDigestMinutes();
   let lastWindowEnd = new Date().toISOString();
+  console.log(`[telegram] digest scheduler started (every ${minutes}m)`);
+  sendTelegramMessage(`<b>ZIGVIN Store Monitor online</b>\nReporting activity every ${minutes} min.`).catch(() => {});
 
   const timer = setInterval(() => {
     const nowIso = new Date().toISOString();
