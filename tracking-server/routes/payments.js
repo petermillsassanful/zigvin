@@ -6,7 +6,7 @@ const { getProvider } = require('../utils/payments');
 const { getPaystackHoldMinutes } = require('../utils/payments/paystack');
 const { cancelUnpaidOrderAndRestock } = require('../utils/holds');
 const { onPaymentConfirmed, alertAdminLatePayment } = require('../utils/payment-events');
-const { notifyTelegramPaymentFailed } = require('../utils/telegram');
+const { notifyTelegramPaymentFailed, notifyTelegramSecurityAlert } = require('../utils/telegram');
 const { formatOrderResponse } = require('../utils/order-helpers');
 
 const router = express.Router();
@@ -242,6 +242,11 @@ async function handlePaystackWebhook(req, res) {
     const signature = req.headers['x-paystack-signature'];
     const rawBody = req.rawBody || req.body;
     if (!paystack.verifyWebhookSignature(rawBody, signature)) {
+      notifyTelegramSecurityAlert({
+        type: 'Invalid Paystack Webhook Signature',
+        req,
+        detail: 'Rejected spoofed or invalid x-paystack-signature'
+      });
       return res.status(401).json({ success: false, message: 'Invalid webhook signature.' });
     }
 

@@ -180,6 +180,51 @@ function startTelegramDigestScheduler(db) {
   return timer;
 }
 
+const recentSecurityAlerts = new Map();
+const SECURITY_ALERT_COOLDOWN_MS = 60 * 1000;
+
+function getClientIp(req) {
+  const fwd = req?.headers?.['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) {
+    return fwd.split(',')[0].trim();
+  }
+  return req?.ip || req?.socket?.remoteAddress || 'unknown';
+}
+
+function notifyTelegramSecurityAlert({ type, req = null, ip = '', path = '', method = '', detail = '' }) {
+  const resolvedIp = ip || (req ? getClientIp(req) : 'unknown');
+  const resolvedPath = path || req?.originalUrl || req?.url || '';
+  const resolvedMethod = method || req?.method || '';
+  const dedupeKey = `${type}:${resolvedIp}:${resolvedPath.slice(0, 60)}`;
+
+  const now = Date.now();
+  const lastSent = recentSecurityAlerts.get(dedupeKey) || 0;
+  if (now - lastSent < SECURITY_ALERT_COOLDOWN_MS) {
+    return false;
+  }
+  recentSecurityAlerts.set(dedupeKey, now);
+  if (recentSecurityAlerts.size > 500) {
+    for (const [k, ts] of recentSecurityAlerts.entries()) {
+      if (now - ts > SECURITY_ALERT_COOLDOWN_MS) recentSecurityAlerts.delete(k);
+    }
+  }
+
+  const lines = [
+    `<b>SECURITY ALERT: ${escapeHtml(type)}</b>`,
+    `IP: <code>${escapeHtml(resolvedIp)}</code>`,
+    resolvedMethod || resolvedPath ? `Request: <code>${escapeHtml(`${resolvedMethod} ${resolvedPath}`.trim())}</code>` : '',
+    detail ? `Detail: ${escapeHtml(detail)}` : ''
+  ].filter(Boolean);
+
+  console.warn(`[security] ${type} ip=${resolvedIp} ${resolvedMethod} ${resolvedPath} ${detail}`.trim());
+  sendTelegramMessage(lines.join('\n')).catch(() => {});
+  return true;
+}
+
+function resetSecurityAlertCooldowns() {
+  recentSecurityAlerts.clear();
+}
+
 module.exports = {
   getTelegramConfig,
   getDigestMinutes,
@@ -188,6 +233,8 @@ module.exports = {
   notifyTelegramPaymentConfirmed,
   notifyTelegramPaymentFailed,
   notifyTelegramUserRegistered,
+  notifyTelegramSecurityAlert,
+  resetSecurityAlertCooldowns,
   buildTrafficDigest,
   startTelegramDigestScheduler
 };

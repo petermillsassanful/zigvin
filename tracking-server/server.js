@@ -8,7 +8,7 @@ const cookieParser = require('cookie-parser');
 const { initDb, getDb, checkpointAndCloseDb } = require('./db');
 const { validateMailConfig } = require('./utils/mailer');
 const { validateSmsConfig, startDailySmsScheduler } = require('./utils/sms');
-const { startTelegramDigestScheduler } = require('./utils/telegram');
+const { startTelegramDigestScheduler, notifyTelegramSecurityAlert } = require('./utils/telegram');
 const { expireStaleHolds } = require('./utils/holds');
 const { expireStalePaystackHolds } = require('./utils/paystack-holds');
 const authRoutes = require('./routes/auth');
@@ -67,10 +67,35 @@ function createApp(options = {}) {
   const allowedOrigins = getAllowedOrigins();
 
   app.use(helmet());
+  app.use((req, res, next) => {
+    const rawUrl = String(req.originalUrl || req.url || '');
+    const probePattern = /(\/\.env|\/\.git|\/wp-admin|\/wp-login|\/phpmyadmin|\/etc\/passwd|\.\.\/|<script|union\s+select|information_schema|eval\()/i;
+    if (probePattern.test(rawUrl)) {
+      notifyTelegramSecurityAlert({
+        type: 'Suspicious Probe / Exploit Attempt',
+        req,
+        detail: 'Blocked suspicious URL or payload pattern'
+      });
+    }
+    res.on('finish', () => {
+      if (res.statusCode === 429) {
+        notifyTelegramSecurityAlert({
+          type: 'Rate Limit / Brute-Force Triggered (429)',
+          req,
+          detail: 'Client exceeded request rate limit'
+        });
+      }
+    });
+    next();
+  });
   app.use(cors({
     origin(origin, callback) {
       if (!origin) return callback(null, true);
       if (allowedOrigins.includes(origin)) return callback(null, true);
+      notifyTelegramSecurityAlert({
+        type: 'Blocked Cross-Origin Request (CORS)',
+        detail: `Origin: ${origin}`
+      });
       const err = new Error('Origin not allowed by CORS.');
       err.status = 403;
       return callback(err);

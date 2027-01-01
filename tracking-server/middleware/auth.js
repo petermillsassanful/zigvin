@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const { getDb } = require('../db');
+const { notifyTelegramSecurityAlert } = require('../utils/telegram');
 
 const COOKIE_NAME = 'zigvin_token';
 const DEV_EPHEMERAL_SECRET = crypto.randomBytes(32).toString('hex');
@@ -107,6 +108,11 @@ function requireAdmin(req, res, next) {
   const expected = process.env.ADMIN_API_KEY;
   const provided = req.headers['x-admin-key'];
   if (!expected || typeof provided !== 'string') {
+    notifyTelegramSecurityAlert({
+      type: 'Unauthorized Admin Access Attempt',
+      req,
+      detail: 'Missing or invalid x-admin-key header'
+    });
     return res.status(401).json({
       success: false,
       message: 'Unauthorized.'
@@ -115,6 +121,11 @@ function requireAdmin(req, res, next) {
   const a = Buffer.from(provided);
   const b = Buffer.from(expected);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    notifyTelegramSecurityAlert({
+      type: 'Invalid Admin Key Attempt',
+      req,
+      detail: 'Rejected x-admin-key mismatch'
+    });
     return res.status(401).json({
       success: false,
       message: 'Unauthorized.'

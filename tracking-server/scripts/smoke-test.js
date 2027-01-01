@@ -1828,6 +1828,59 @@ async function main() {
         else process.env.TELEGRAM_CHAT_ID = prevChat;
       }
     });
+
+    await check('58. Security monitor sends instant Telegram alerts on invalid admin key, webhook signature, and attack probes', async () => {
+      const { resetSecurityAlertCooldowns } = require('../utils/telegram');
+      resetSecurityAlertCooldowns();
+      const prevToken = process.env.TELEGRAM_BOT_TOKEN;
+      const prevChat = process.env.TELEGRAM_CHAT_ID;
+      const prevPaystack = process.env.PAYSTACK_SECRET_KEY;
+      const origFetch = global.fetch;
+      const alerts = [];
+
+      global.fetch = async (url, opts = {}) => {
+        if (String(url).includes('api.telegram.org/bot')) {
+          alerts.push(JSON.parse(opts.body).text);
+          return { ok: true, status: 200, json: async () => ({ ok: true }) };
+        }
+        return origFetch(url, opts);
+      };
+
+      try {
+        process.env.TELEGRAM_BOT_TOKEN = '123456:SMOKE_DUMMY_TOKEN';
+        process.env.TELEGRAM_CHAT_ID = '99887766';
+        process.env.PAYSTACK_SECRET_KEY = 'sk_test_smoke_dummy_key_0000000000';
+
+        const adminAttempt = await fetch(`${base}/api/admin/users`, {
+          headers: { 'x-admin-key': 'wrong-attacker-key' }
+        });
+        assert(adminAttempt.status === 401, `Expected 401 on wrong admin key, got ${adminAttempt.status}`);
+
+        const probeAttempt = await fetch(`${base}/.env`);
+        assert(probeAttempt.status === 404, `Expected 404 on /.env probe, got ${probeAttempt.status}`);
+
+        const webhookAttempt = await fetch(`${base}/api/payments/paystack/webhook`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-paystack-signature': 'bad-signature' },
+          body: JSON.stringify({ event: 'charge.success' })
+        });
+        assert(webhookAttempt.status === 401, `Expected 401 on bad webhook signature, got ${webhookAttempt.status}`);
+
+        await new Promise((r) => setTimeout(r, 20));
+        const combined = alerts.join('\n');
+        assert(combined.includes('Invalid Admin Key Attempt'), 'Missing admin key security alert');
+        assert(combined.includes('Suspicious Probe / Exploit Attempt'), 'Missing probe security alert');
+        assert(combined.includes('Invalid Paystack Webhook Signature'), 'Missing webhook signature security alert');
+      } finally {
+        global.fetch = origFetch;
+        if (prevToken === undefined) delete process.env.TELEGRAM_BOT_TOKEN;
+        else process.env.TELEGRAM_BOT_TOKEN = prevToken;
+        if (prevChat === undefined) delete process.env.TELEGRAM_CHAT_ID;
+        else process.env.TELEGRAM_CHAT_ID = prevChat;
+        if (prevPaystack === undefined) delete process.env.PAYSTACK_SECRET_KEY;
+        else process.env.PAYSTACK_SECRET_KEY = prevPaystack;
+      }
+    });
   } finally {
     await new Promise((resolve) => server.close(resolve));
     closeDb();
