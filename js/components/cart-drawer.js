@@ -49,7 +49,7 @@ export const initCartDrawer = () => {
             </div>
             <div class="drawer-item-total">
               <strong>${formatPrice(Number(item.price) * Number(item.quantity))}</strong>
-              <button class="drawer-remove" type="button" data-remove-item="${escape(item.id)}" data-variant="${escape(item.variant || '')}">Remove</button>
+              <button class="drawer-remove" type="button" data-remove-item="${escape(item.id)}" data-variant="${escape(item.variant || '')}" aria-label="Remove ${escape(item.name)} from cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg><span>Remove</span></button>
             </div>
           </article>`;
         }).join('')

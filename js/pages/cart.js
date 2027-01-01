@@ -90,7 +90,10 @@ function renderSummaryAndItems() {
         ${stockNote}
         <div class="cart-item-links">
           <button type="button" data-save-item="${escape(item.id)}" data-save-variant="${escape(item.variant || '')}">Save for Later</button>
-          <button type="button" data-remove-item="${escape(item.id)}" data-remove-variant="${escape(item.variant || '')}">Remove</button>
+          <button type="button" class="cart-remove-btn" data-remove-item="${escape(item.id)}" data-remove-variant="${escape(item.variant || '')}" aria-label="Remove ${escape(item.name)} from cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            <span>Remove</span>
+          </button>
         </div>
       </div>
       <div class="cart-quantity" aria-label="Quantity">
